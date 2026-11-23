@@ -5,6 +5,7 @@ generation. Parts that are only planned are drawn with dashed lines and labelled
 *planned*. Explanations are in [`BACKEND_ARCHITECTURE.md`](BACKEND_ARCHITECTURE.md).
 The diagrams use Mermaid, which GitHub renders inline.
 
+- [Simple overview: input → output](#simple-overview-input--output)
 0. [Big picture (built + planned)](#0-big-picture-built--planned)
 1. [System context](#1-system-context)
 2. [Containers and deployment](#2-containers-and-deployment-docker-compose)
@@ -17,6 +18,36 @@ The diagrams use Mermaid, which GitHub renders inline.
 9. [Data model](#9-data-model-er-diagram)
 10. [Failure handling](#10-failure-handling-and-degradation)
 11. [Roadmap view](#11-roadmap-view)
+
+---
+
+## Simple overview: input → output
+
+```mermaid
+flowchart LR
+    IN["🔎 INPUT<br/>Research question<br/>e.g. 'sparse attention'"]
+    S1["1 · Find papers<br/>OpenAlex"]
+    S2["2 · Clean up<br/>remove duplicates"]
+    S3[("3 · Save<br/>database")]
+    OUT1["📄 OUTPUT 1 (instant)<br/>List of real papers<br/>title · authors · year · link"]
+    S4["4 · Write profile card<br/>in the background"]
+    OUT2["💘 OUTPUT 2 (seconds later)<br/>Paper profile card<br/>backed by quotes from the abstract"]
+
+    IN --> S1 --> S2 --> S3 --> OUT1
+    S3 --> S4 --> OUT2
+
+    classDef io fill:#3a2f5b,stroke:#b39ddb,color:#f3eaff;
+    classDef step fill:#0b3a66,stroke:#5aa9ff,color:#e8f2ff;
+    class IN,OUT1,OUT2 io;
+    class S1,S2,S3,S4 step;
+```
+
+| | What goes in | What comes out |
+|---|---|---|
+| **Search** | A research question (plus optional year range, newest-first, open-access only) | Up to 20 real papers, immediately |
+| **Profile card** | One saved paper and its abstract | A short card (about me, contribution, method, best result, limitations), every claim backed by a quote. A paper with no abstract gets a basic card built from its details only. |
+
+For more detail, see the diagrams below.
 
 ---
 

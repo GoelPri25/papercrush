@@ -22,7 +22,7 @@ Phase 1: Expo mobile UI with 20 mock paper cards and local persistence. No backe
 5. Run mobile app following current Expo documentation.
 
 ## Backend (paper ingestion + grounded profiles)
-Design: `docs/BACKEND_ARCHITECTURE.md`. Diagrams (system context, deployment, components, sequences, job state machine, grounding pipeline, ER model): `docs/SYSTEM_DESIGN.md`. Code lives in `backend/`. Requires Docker. For running tests locally you also need Python 3.12+.
+Design: `docs/BACKEND_ARCHITECTURE.md`. Diagrams (a simple input → output overview, then system context, deployment, components, sequences, job state machine, grounding pipeline, ER model): `docs/SYSTEM_DESIGN.md`. Code lives in `backend/`. Requires Docker. For running tests locally you also need Python 3.12+.
 
 Run the whole stack (Postgres, migrations, API and worker):
 ```bash
