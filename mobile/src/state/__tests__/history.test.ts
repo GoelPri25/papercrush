@@ -1,0 +1,31 @@
+import { makePaper } from '@/test/fixtures';
+
+import { deckHistory, emptyLibrary, recordDecision, undoDecision } from '../library';
+
+const meta = { at: '2026-01-01T00:00:00Z', algorithmVersion: 'v', surface: 'deck' as const };
+
+test('history holds OpenAlex ids only: matches oldest-first, passes, everything seen', () => {
+  let lib = emptyLibrary;
+  lib = recordDecision(lib, makePaper({ id: 'a', openalex_id: 'W1' }), 'match', meta);
+  lib = recordDecision(lib, makePaper({ id: 'b', openalex_id: 'W2' }), 'pass', meta);
+  lib = recordDecision(lib, makePaper({ id: 'c', openalex_id: 'W3' }), 'match', meta);
+  lib = recordDecision(lib, makePaper({ id: 'b', openalex_id: 'W2' }), 'pass', meta);
+  const h = deckHistory(lib);
+  expect(h).toEqual({ matchedIds: ['W1', 'W3'], passedIds: ['W2'], seenIds: ['W1', 'W3', 'W2'] });
+  expect(JSON.stringify(h)).not.toMatch(/2026|deck|title/);
+});
+
+test('a pass later matched counts as a match, and undo removes it from history', () => {
+  let lib = emptyLibrary;
+  const p = makePaper({ id: 'a', openalex_id: 'W1' });
+  lib = recordDecision(lib, p, 'pass', meta);
+  lib = recordDecision(lib, p, 'match', meta);
+  expect(deckHistory(lib)).toMatchObject({ matchedIds: ['W1'], passedIds: [] });
+  lib = undoDecision(lib, 'a');
+  expect(deckHistory(lib)).toMatchObject({ matchedIds: [], passedIds: ['W1'] });
+});
+
+test('older interactions without an OpenAlex id are skipped', () => {
+  const lib = { ...emptyLibrary, interactions: [{ paperId: 'x', title: 't', decision: 'pass' as const, ...meta }] };
+  expect(deckHistory(lib)).toEqual({ matchedIds: [], passedIds: [], seenIds: [] });
+});

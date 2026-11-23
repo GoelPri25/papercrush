@@ -4,8 +4,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button, Chip } from '@/components/ui';
-import { INTERESTS } from '@/data';
-import { hasIntent, intentQuery, MAX_INTENT_CHARS } from '@/lib/intent';
+import { hasIntent, MAX_INTENT_CHARS } from '@/lib/intent';
 import { useApp } from '@/state/AppStore';
 import { minTouch, radius, space, type } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -16,8 +15,8 @@ export default function LookingFor() {
   const { prefs, setLookingFor, finishOnboarding } = useApp();
   const [text, setText] = useState(prefs.lookingFor);
 
-  const chosen = INTERESTS.filter((i) => prefs.interests.includes(i.key));
-  const suggestions = (chosen.length ? chosen : INTERESTS).flatMap((i) => i.examples).slice(0, 6);
+  // Ideas come from the picked topics' own OpenAlex keywords, not a hand-written list.
+  const suggestions = [...new Set(prefs.interests.flatMap((t) => t.keywords))].slice(0, 8);
   const usable = hasIntent(text);
 
   const save = (value: string) => {
@@ -51,19 +50,22 @@ export default function LookingFor() {
             accessibilityHint="Papers in your deck will be chosen to match this text"
             style={[styles.input, { color: c.text, backgroundColor: c.surface, borderColor: c.border }]}
           />
-          {text.length > 0 ? (
-            <Text style={[type.small, { color: usable ? c.textMuted : c.red }]} accessibilityLiveRegion="polite">
-              {usable
-                ? `We’ll search for: ${intentQuery(text)}`
-                : 'Add a topic or method so we know what to search for.'}
+          {text.length > 0 && !usable ? (
+            <Text style={[type.small, { color: c.red }]} accessibilityLiveRegion="polite">
+              Tell us a little more so we know what to look for.
             </Text>
           ) : null}
-          <Text style={[type.heading, { color: c.secondary, marginTop: space.md }]}>Need ideas?</Text>
-          <View style={styles.chips}>
-            {suggestions.map((s) => (
-              <Chip key={s} label={s} selected={text === s} onPress={() => setText(s)} accessibilityHint="Fills in this example" />
-            ))}
-          </View>
+          {suggestions.length ? (
+            <>
+              <Text style={[type.heading, { color: c.secondary, marginTop: space.md }]}>Need ideas?</Text>
+              <Text style={[type.small, { color: c.textMuted }]}>Keywords from the topics you picked</Text>
+              <View style={styles.chips}>
+                {suggestions.map((s) => (
+                  <Chip key={s} label={s} selected={text === s} onPress={() => setText(s)} accessibilityHint="Fills in this keyword" />
+                ))}
+              </View>
+            </>
+          ) : null}
         </ScrollView>
         <View style={styles.footer}>
           <Button label={edit ? 'Update my deck' : 'Find my matches'} onPress={() => save(text)} disabled={!usable} />

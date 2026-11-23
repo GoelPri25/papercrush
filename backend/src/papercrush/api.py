@@ -1,5 +1,6 @@
 """FastAPI application. Run: ``uvicorn papercrush.api:app``."""
 
+import dataclasses
 import logging
 import time
 import uuid
@@ -14,18 +15,33 @@ from sqlalchemy.orm import Session
 
 from papercrush.config import Settings, get_settings
 from papercrush.db import Database
+from papercrush.embeddings import Embedder, OllamaEmbedder, embedder_from_settings
+from papercrush.ingestion.cache import DbResponseCache
 from papercrush.ingestion.openalex import (
     OpenAlexClient,
     OpenAlexError,
+    OpenAlexRateLimited,
     OpenAlexUnavailable,
     client_from_settings,
 )
 from papercrush.ingestion.search import SearchService
+from papercrush.ingestion.topics import parse_topic
 from papercrush.logging_setup import configure_logging, request_id_var
 from papercrush.models import Paper
 from papercrush.profiles.jobs import latest_profiles
 from papercrush.profiles.llm import provider_identity
-from papercrush.schemas import ErrorResponse, PaperOut, ProfileOut, SearchParams, SearchResponse
+from papercrush.recommend.service import RecommendationService
+from papercrush.schemas import (
+    DeckRequest,
+    DeckResponse,
+    ErrorResponse,
+    PaperOut,
+    ProfileOut,
+    SearchParams,
+    SearchResponse,
+    TopicOut,
+    TopicsResponse,
+)
 
 logger = logging.getLogger("papercrush.api")
 
@@ -40,6 +56,7 @@ def create_app(
     *,
     database: Database | None = None,
     openalex: OpenAlexClient | None = None,
+    embedder: Embedder | None = None,
     configure_logs: bool = True,
 ) -> FastAPI:
     settings = settings or get_settings()
@@ -49,11 +66,16 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         db = database or Database(settings.database_url)
-        client = openalex or client_from_settings(settings)
+        client = openalex or client_from_settings(settings, DbResponseCache(db))
         provider, model = provider_identity(settings)
         app.state.db = db
         app.state.search = SearchService(client, provider, model)
+        app.state.openalex = client
+        embed = embedder or embedder_from_settings(settings)
+        app.state.recommend = RecommendationService(client, embed, provider, model)
         yield
+        if embedder is None and isinstance(embed, OllamaEmbedder):
+            embed.close()
         if openalex is None:
             client.close()
         if database is None:
@@ -85,6 +107,15 @@ def create_app(
             },
         )
         return response
+
+    @app.exception_handler(OpenAlexRateLimited)
+    async def _openalex_budget(_: Request, exc: OpenAlexRateLimited) -> JSONResponse:
+        hours = max(1, round(exc.retry_after_s / 3600))
+        return _error(
+            503,
+            "upstream_rate_limited",
+            f"Today's free paper-search budget is used up. Try again in about {hours} h.",
+        )
 
     @app.exception_handler(OpenAlexUnavailable)
     async def _openalex_down(_: Request, exc: OpenAlexUnavailable) -> JSONResponse:
@@ -121,11 +152,38 @@ def create_app(
         service: SearchService = request.app.state.search
         return service.search(session, params)
 
+    @app.post(
+        "/v1/recommendations/deck",
+        response_model=DeckResponse,
+        responses={502: {"model": ErrorResponse}, 503: {"model": ErrorResponse}},
+    )
+    def recommend_deck(request: Request, session: SessionDep, body: DeckRequest) -> DeckResponse:
+        service: RecommendationService = request.app.state.recommend
+        return service.deck(session, body)
+
     def _load(session: Session, paper_id: uuid.UUID) -> Paper:
         paper = session.scalar(select(Paper).where(Paper.id == paper_id))
         if paper is None:
             raise HTTPException(status_code=404, detail="paper not found")
         return paper
+
+    @app.get(
+        "/v1/topics",
+        response_model=TopicsResponse,
+        responses={502: {"model": ErrorResponse}, 503: {"model": ErrorResponse}},
+    )
+    def search_topics(
+        request: Request,
+        q: Annotated[str, Query(max_length=100, description="Empty = largest topics")] = "",
+        limit: Annotated[int, Query(ge=1, le=30)] = 12,
+    ) -> TopicsResponse:
+        """Interests come from OpenAlex's topic taxonomy, so any field can be picked."""
+        client: OpenAlexClient = request.app.state.openalex
+        raw = client.search_topics(q, per_page=limit)
+        topics = [t for t in (parse_topic(r) for r in raw) if t]
+        return TopicsResponse(
+            query=q.strip(), results=[TopicOut(**dataclasses.asdict(t)) for t in topics]
+        )
 
     @app.get("/v1/papers/{paper_id}", response_model=PaperOut)
     def get_paper(paper_id: uuid.UUID, session: SessionDep) -> PaperOut:

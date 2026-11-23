@@ -112,6 +112,36 @@ export interface Paper {
   provenance: { metadata_source: string; source_record_url: string; retrieved_at: string };
   profile: ProfileOut;
   match?: MatchExplanation | null;
+  /** Why the live recommender served this card (decks only). */
+  why?: RecommendationWhy | null;
+}
+
+export type RecommendationKind =
+  | 'looking_for'
+  | 'similar_to_match'
+  | 'interest'
+  | 'impact'
+  | 'recent'
+  | 'search_rank';
+
+export interface RecommendationWhy {
+  kind: RecommendationKind;
+  text: string;
+  related_openalex_id: string | null;
+  score: number;
+  features: Record<string, number>;
+}
+
+/** An interest = a topic from OpenAlex's taxonomy (or, offline, a topic found in the bundled papers). */
+export interface Topic {
+  id: string;
+  name: string;
+  description?: string | null;
+  /** OpenAlex keywords for the topic; used as "looking for" ideas. */
+  keywords: string[];
+  field?: string | null;
+  subfield?: string | null;
+  works_count?: number;
 }
 
 export type SearchMode = 'relevance' | 'latest' | 'most_cited';
@@ -124,6 +154,10 @@ export interface DeckResult {
   notice?: string;
   /** Search text actually used (cleaned "looking for"), if any. */
   query?: string;
+  /** Short, user-facing note when ranking ran in a degraded mode. */
+  rankingNotice?: string;
+  /** Server-side deck log id (live recommender only). */
+  deckId?: string;
 }
 
 export function paperLink(p: Paper): string {

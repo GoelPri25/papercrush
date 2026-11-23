@@ -3,6 +3,7 @@ import { useEffect, useReducer, useState } from 'react';
 import type { DeckResult, Paper } from '@/models/paper';
 import { useApp } from '@/state/AppStore';
 import { currentId, deckReducer, emptyDeck, lastDecision, type Decision } from '@/state/deck';
+import { deckHistory } from '@/state/library';
 
 type Load = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; result: DeckResult };
 
@@ -10,7 +11,7 @@ export function useDeck() {
   const app = useApp();
   const [deck, dispatch] = useReducer(deckReducer, emptyDeck);
   const [nonce, setNonce] = useState(0);
-  const interestsKey = app.prefs.interests.join(',');
+  const interestsKey = app.prefs.interests.map((t) => t.id).join(',');
   const lookingFor = app.prefs.lookingFor;
   const requestKey = `${interestsKey}|${lookingFor}|${nonce}`;
   // Results are tagged with the request that produced them; a stale tag means "loading".
@@ -21,7 +22,13 @@ export function useDeck() {
   useEffect(() => {
     let alive = true;
     app.repository
-      .getDeck({ interests: interestsKey ? interestsKey.split(',') : [], lookingFor })
+      // History is read once per load: swiping doesn't reshuffle the deck mid-stack,
+      // but the next deck (refresh, new interests) learns from everything so far.
+      .getDeck({
+        interests: app.prefs.interests,
+        lookingFor,
+        history: deckHistory(app.library),
+      })
       .then((result) => {
         if (!alive) return;
         app.rememberPapers(result.papers);

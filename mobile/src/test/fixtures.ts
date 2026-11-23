@@ -21,3 +21,8 @@ export function paperWithFlags(): Paper {
     },
   };
 }
+
+/** A real bundled paper with test-only overrides (ids etc.). */
+export function makePaper(overrides: Partial<Paper>): Paper {
+  return { ...realPapers[0], ...overrides };
+}

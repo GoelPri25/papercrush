@@ -56,6 +56,14 @@ def _stem_hit(term: str, text: str) -> bool:
     return re.search(rf"\b{re.escape(stem)}", text) is not None
 
 
+def term_coverage(terms: Sequence[str], text: str) -> float:
+    """Share of query terms present in the text (lexical fallback when embeddings are down)."""
+    if not terms:
+        return 0.0
+    lowered = text.casefold()
+    return sum(1 for t in terms if _stem_hit(t, lowered)) / len(terms)
+
+
 def explain_match(
     query: str, *, title: str, abstract: str | None, topics: Sequence[str]
 ) -> MatchExplanation:

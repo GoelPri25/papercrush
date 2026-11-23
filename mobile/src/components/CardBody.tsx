@@ -1,7 +1,7 @@
 /** Static content of a swipe card (kept free of gesture/animation code so it is easy to test). */
 import { StyleSheet, Text, View } from 'react-native';
 
-import { authorLine, type Paper } from '@/models/paper';
+import { authorLine, type Paper, type RecommendationKind } from '@/models/paper';
 import { radius, space, type } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -21,6 +21,15 @@ export function Section({ title, emoji, children }: { title: string; emoji: stri
   );
 }
 
+const WHY_EMOJI: Record<RecommendationKind, string> = {
+  looking_for: '🔭',
+  similar_to_match: '💞',
+  interest: '✨',
+  impact: '📈',
+  recent: '🆕',
+  search_rank: '🔎',
+};
+
 export function CardBody({ paper }: { paper: Paper }) {
   const { c } = useTheme();
   const p = paper.profile.personality;
@@ -35,6 +44,17 @@ export function CardBody({ paper }: { paper: Paper }) {
         <Text style={[type.small, { color: c.textMuted }]} numberOfLines={1}>
           {[paper.publication_year, authorLine(paper)].filter(Boolean).join(' · ')}
         </Text>
+        {paper.why ? (
+          <View
+            style={[styles.why, { backgroundColor: c.chipBg }]}
+            accessible
+            accessibilityLabel={`Why you're seeing this: ${paper.why.text}`}
+          >
+            <Text style={[type.small, { color: c.chipText }]} numberOfLines={2}>
+              {WHY_EMOJI[paper.why.kind]} {paper.why.text}
+            </Text>
+          </View>
+        ) : null}
         {interests.length ? (
           <View style={styles.chips} accessibilityLabel={`Interests: ${interests.join(', ')}`}>
             {interests.slice(0, 3).map((t) => (
@@ -78,6 +98,7 @@ export function CardBody({ paper }: { paper: Paper }) {
 }
 
 const styles = StyleSheet.create({
+  why: { borderRadius: radius.md, paddingHorizontal: space.sm, paddingVertical: space.xs },
   card: { flex: 1, borderRadius: radius.lg, overflow: 'hidden' },
   body: { padding: space.lg, gap: space.sm, flex: 1 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },

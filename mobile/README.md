@@ -4,7 +4,7 @@ Run steps live in the root `README.md`. Layout:
 
 | Path | What |
 | --- | --- |
-| `src/app/` | Expo Router screens: `welcome`, `interests`, `(tabs)/discover · search · matches · profile`, `paper/[id]` |
+| `src/app/` | Expo Router screens: `welcome`, `interests` (topic search), `looking-for`, `(tabs)/discover · search · matches · profile`, `paper/[id]` |
 | `src/components/` | `SwipeCard` (gesture + animation), `CardBody`, `ProfileSections`, `ClaimBlock`, `PaperGraphic`, UI primitives |
 | `src/models/paper.ts` | Types mirroring the backend API and personality schema v2 |
 | `src/data/` | `PaperRepository` interface, bundled real-paper repository, live API repository |

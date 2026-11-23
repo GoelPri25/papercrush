@@ -15,4 +15,4 @@ export function createRepository(apiUrl = process.env.EXPO_PUBLIC_API_URL): Pape
   return apiUrl ? new ApiPaperRepository(apiUrl) : new BundledPaperRepository(BUNDLED_DECKS);
 }
 
-export { INTERESTS, type Interest, type PaperRepository } from './repository';
+export type { PaperRepository } from './repository';

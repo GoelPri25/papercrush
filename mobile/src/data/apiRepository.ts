@@ -1,11 +1,13 @@
 /** Live repository: talks to the PaperCrush FastAPI backend. Holds no API keys. */
-import type { DeckResult, Paper, SearchMode } from '@/models/paper';
+import type { DeckResult, Paper, SearchMode, Topic } from '@/models/paper';
 
-import { hasIntent, intentQuery } from '@/lib/intent';
+import { cleanIntent, hasIntent } from '@/lib/intent';
 
-import { INTERESTS, type DeckRequest, type PaperRepository } from './repository';
+import type { DeckRequest, PaperRepository } from './repository';
 
 const TIMEOUT_MS = 12_000;
+// Deck requests embed new candidates on the server the first time they are seen.
+const DECK_TIMEOUT_MS = 45_000;
 const DECK_SIZE = 20;
 
 export class ApiError extends Error {
@@ -19,6 +21,13 @@ export class ApiError extends Error {
 
 type Fetch = typeof fetch;
 
+interface DeckResponse {
+  deck_id: string;
+  algorithm_version: string;
+  embedding_mode: 'semantic' | 'lexical';
+  results: Paper[];
+}
+
 export class ApiPaperRepository implements PaperRepository {
   readonly kind = 'api' as const;
   readonly label: string;
@@ -30,13 +39,23 @@ export class ApiPaperRepository implements PaperRepository {
     this.label = `Live · ${baseUrl.replace(/^https?:\/\//, '')}`;
   }
 
-  private async get<T>(path: string): Promise<T> {
+  private get<T>(path: string): Promise<T> {
+    return this.request<T>(path);
+  }
+
+  private async request<T>(path: string, json?: unknown): Promise<T> {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    const timer = setTimeout(() => controller.abort(), json === undefined ? TIMEOUT_MS : DECK_TIMEOUT_MS);
     try {
       const res = await this.fetchImpl(`${this.baseUrl.replace(/\/$/, '')}${path}`, {
         signal: controller.signal,
-        headers: { Accept: 'application/json' },
+        ...(json === undefined
+          ? { headers: { Accept: 'application/json' } }
+          : {
+              method: 'POST',
+              headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+              body: JSON.stringify(json),
+            }),
       });
       if (!res.ok) {
         const body = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
@@ -59,28 +78,33 @@ export class ApiPaperRepository implements PaperRepository {
     return { papers: body.results, algorithmVersion: body.algorithm_version, sourceLabel: this.label, query };
   }
 
-  async getDeck({ interests, lookingFor }: DeckRequest): Promise<DeckResult> {
-    if (hasIntent(lookingFor)) {
-      // The user's own words drive the deck; the server's match explanation quotes them.
-      const res = await this.search(intentQuery(lookingFor), 'relevance', DECK_SIZE);
-      return { ...res, algorithmVersion: `intent:${res.algorithmVersion}` };
-    }
-    const chosen = INTERESTS.filter((i) => interests.includes(i.key));
-    const queries = (chosen.length ? chosen : INTERESTS.slice(0, 1)).map((i) => i.query);
-    const per = Math.ceil(DECK_SIZE / queries.length);
-    const results = await Promise.all(queries.map((q) => this.search(q, 'relevance', per)));
-    const seen = new Set<string>();
-    const papers: Paper[] = [];
-    for (let i = 0; i < per; i++) {
-      for (const r of results) {
-        const p = r.papers[i];
-        if (p && !seen.has(p.id)) {
-          seen.add(p.id);
-          papers.push(p);
-        }
-      }
-    }
-    return { papers, algorithmVersion: `interests:${results[0].algorithmVersion}`, sourceLabel: this.label };
+  async getDeck({ interests, lookingFor, history }: DeckRequest): Promise<DeckResult> {
+    const intent = hasIntent(lookingFor) ? cleanIntent(lookingFor) : undefined;
+    const body = await this.request<DeckResponse>('/v1/recommendations/deck', {
+      looking_for: intent ?? null,
+      topic_ids: interests.map((t) => t.id),
+      matched_ids: history?.matchedIds ?? [],
+      passed_ids: history?.passedIds ?? [],
+      exclude_ids: history?.seenIds ?? [],
+      limit: DECK_SIZE,
+    });
+    return {
+      papers: body.results,
+      algorithmVersion: body.algorithm_version,
+      sourceLabel: this.label,
+      query: intent,
+      deckId: body.deck_id,
+      rankingNotice:
+        body.embedding_mode === 'lexical'
+          ? 'Smart ranking is offline right now, so this deck is matched by keywords.'
+          : undefined,
+    };
+  }
+
+  async searchTopics(query: string): Promise<Topic[]> {
+    const qs = new URLSearchParams({ q: query.trim(), limit: '12' });
+    const body = await this.get<{ results: Topic[] }>(`/v1/topics?${qs.toString()}`);
+    return body.results;
   }
 
   async getPaper(id: string): Promise<Paper | null> {

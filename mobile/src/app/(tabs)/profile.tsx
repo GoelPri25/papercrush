@@ -3,7 +3,6 @@ import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Section } from '@/components/CardBody';
 import { Banner, Button, Chip } from '@/components/ui';
-import { INTERESTS } from '@/data';
 import { useApp } from '@/state/AppStore';
 import { radius, space, type } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -31,8 +30,8 @@ export default function Profile() {
     <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={styles.wrap}>
       <Section title="My interests" emoji="✨">
         <View style={styles.chips}>
-          {INTERESTS.filter((i) => app.prefs.interests.includes(i.key)).map((i) => (
-            <Chip key={i.key} label={`${i.emoji} ${i.label}`} />
+          {app.prefs.interests.map((t) => (
+            <Chip key={t.id} label={t.name} />
           ))}
         </View>
         <Button label="Edit interests" variant="ghost" onPress={() => router.push('/interests?edit=1')} />

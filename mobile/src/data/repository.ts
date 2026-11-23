@@ -1,10 +1,14 @@
-import type { DeckResult, Paper, SearchMode } from '@/models/paper';
+import type { DeckResult, Paper, SearchMode, Topic } from '@/models/paper';
+import type { DeckHistory } from '@/state/library';
 
 /** Data access boundary: screens never fetch or read JSON directly. */
 export interface DeckRequest {
-  interests: string[];
+  /** Topics the user picked (from searchTopics, never a hard-coded list). */
+  interests: Topic[];
   /** Free text: what the user says they are looking for. Empty = just browsing. */
   lookingFor?: string;
+  /** Swipe history (stays on the phone; sent per request to personalise the live deck). */
+  history?: DeckHistory;
 }
 
 export interface PaperRepository {
@@ -13,52 +17,7 @@ export interface PaperRepository {
   getDeck(req: DeckRequest): Promise<DeckResult>;
   search(query: string, mode?: SearchMode): Promise<DeckResult>;
   getPaper(id: string): Promise<Paper | null>;
+  /** Find interests by name. Empty query = the biggest topics. */
+  searchTopics(query: string): Promise<Topic[]>;
 }
 
-export interface Interest {
-  key: string;
-  label: string;
-  emoji: string;
-  /** Query used against the live API for this interest. */
-  query: string;
-  /** Example "looking for" prompts shown as suggestions. */
-  examples: string[];
-}
-
-export const INTERESTS: Interest[] = [
-  {
-    key: 'language-models',
-    label: 'Language models',
-    emoji: '💬',
-    query: 'transformer language models',
-    examples: ['How transformers handle long context', 'Pretrained language models for speech recognition'],
-  },
-  {
-    key: 'vision',
-    label: 'Image generation',
-    emoji: '🎨',
-    query: 'image generation diffusion models',
-    examples: ['Controllable text-to-image diffusion', 'Generating video from text'],
-  },
-  {
-    key: 'robotics',
-    label: 'RL & robotics',
-    emoji: '🤖',
-    query: 'reinforcement learning robotics',
-    examples: ['Safe reinforcement learning on real robots', 'Robots learning from imitation'],
-  },
-  {
-    key: 'biology',
-    label: 'Protein & biology AI',
-    emoji: '🧬',
-    query: 'protein structure prediction deep learning',
-    examples: ['Predicting protein structure from sequence', 'Protein–RNA interaction prediction'],
-  },
-  {
-    key: 'graphs',
-    label: 'Graph learning',
-    emoji: '🕸️',
-    query: 'graph neural networks',
-    examples: ['Graph neural networks for recommendation', 'Explaining graph neural network predictions'],
-  },
-];

@@ -10,6 +10,8 @@ export const LIBRARY_VERSION = 1;
 
 export interface Interaction {
   paperId: string;
+  /** OpenAlex work id (sent to the recommender as history; older entries may lack it). */
+  openalexId?: string;
   title: string;
   decision: Decision;
   at: string;
@@ -42,7 +44,7 @@ export function recordDecision(
 ): Library {
   const interactions = [
     ...lib.interactions,
-    { paperId: paper.id, title: paper.title, decision, ...meta },
+    { paperId: paper.id, openalexId: paper.openalex_id, title: paper.title, decision, ...meta },
   ].slice(-MAX_INTERACTIONS);
   const already = lib.matches.some((m) => m.paper.id === paper.id);
   const matches =
@@ -83,4 +85,37 @@ export function parseLibrary(raw: string | null): Library {
   } catch {
     return emptyLibrary;
   }
+}
+
+/** What the recommender may see: OpenAlex ids only, never titles, times or queries. */
+export interface DeckHistory {
+  /** Saved matches, oldest first (the server uses the most recent ones as seeds). */
+  matchedIds: string[];
+  /** Recent passes (a light "less like this", not a ban). */
+  passedIds: string[];
+  /** Everything already swiped, so it is not pitched again. */
+  seenIds: string[];
+}
+
+const MAX_HISTORY_MATCHES = 50;
+const MAX_HISTORY_PASSES = 100;
+const MAX_HISTORY_SEEN = 300;
+
+export function deckHistory(lib: Library): DeckHistory {
+  const matched = lib.matches.map((m) => m.paper.openalex_id).filter(Boolean).reverse();
+  const matchedSet = new Set(matched);
+  const passed: string[] = [];
+  const seen: string[] = [];
+  for (const i of [...lib.interactions].reverse()) {
+    if (!i.openalexId) continue;
+    if (!seen.includes(i.openalexId)) seen.push(i.openalexId);
+    if (i.decision === 'pass' && !matchedSet.has(i.openalexId) && !passed.includes(i.openalexId)) {
+      passed.push(i.openalexId);
+    }
+  }
+  return {
+    matchedIds: matched.slice(-MAX_HISTORY_MATCHES),
+    passedIds: passed.slice(0, MAX_HISTORY_PASSES).reverse(),
+    seenIds: seen.slice(0, MAX_HISTORY_SEEN).reverse(),
+  };
 }

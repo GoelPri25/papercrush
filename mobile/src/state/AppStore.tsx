@@ -2,7 +2,7 @@ import { createContext, use, useEffect, useRef, useState, type ReactNode } from 
 
 import { createRepository, type PaperRepository } from '@/data';
 import { MAX_INTENT_CHARS } from '@/lib/intent';
-import type { Paper } from '@/models/paper';
+import type { Paper, Topic } from '@/models/paper';
 import * as persist from '@/storage/persist';
 
 import type { Decision } from './deck';
@@ -13,7 +13,7 @@ interface AppStore {
   repository: PaperRepository;
   prefs: persist.Prefs;
   library: lib.Library;
-  setInterests(keys: string[]): void;
+  setInterests(topics: Topic[]): void;
   setLookingFor(text: string): void;
   finishOnboarding(): void;
   decide(
@@ -69,7 +69,7 @@ export function AppStoreProvider({ children, repository }: { children: ReactNode
     repository: repo,
     prefs,
     library,
-    setInterests: (keys) => updatePrefs((p) => ({ ...p, interests: keys })),
+    setInterests: (topics) => updatePrefs((p) => ({ ...p, interests: topics })),
     setLookingFor: (text) => updatePrefs((p) => ({ ...p, lookingFor: text.trim().slice(0, MAX_INTENT_CHARS) })),
     finishOnboarding: () => updatePrefs((p) => ({ ...p, onboarded: true })),
     decide: (paper, decision, meta) =>

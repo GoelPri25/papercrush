@@ -53,6 +53,11 @@ def migrated_db_url() -> str:
 def database(migrated_db_url: str) -> Iterator[Database]:
     db = Database(migrated_db_url)
     with db.engine.begin() as conn:
-        conn.execute(text("TRUNCATE search_logs, paper_profiles, papers CASCADE"))
+        conn.execute(
+            text(
+                "TRUNCATE openalex_cache, deck_logs, search_logs, paper_profiles,"
+                " paper_embeddings, papers CASCADE"
+            )
+        )
     yield db
     db.dispose()

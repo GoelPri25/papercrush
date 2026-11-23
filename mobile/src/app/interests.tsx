@@ -1,20 +1,51 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button, Chip } from '@/components/ui';
-import { INTERESTS } from '@/data';
+import type { Topic } from '@/models/paper';
 import { useApp } from '@/state/AppStore';
-import { space, type } from '@/theme/tokens';
+import { minTouch, radius, space, type } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+
+const MAX_TOPICS = 5;
+const DEBOUNCE_MS = 350;
+
+type Results = { query: string; topics: Topic[] } | { query: string; error: string };
 
 export default function Interests() {
   const { c } = useTheme();
   const { edit } = useLocalSearchParams<{ edit?: string }>();
-  const { prefs, setInterests } = useApp();
-  const [picked, setPicked] = useState<string[]>(prefs.interests);
-  const toggle = (k: string) => setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
+  const { prefs, setInterests, repository } = useApp();
+  const [picked, setPicked] = useState<Topic[]>(prefs.interests);
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState<Results | null>(null);
+  const loading = results?.query !== query.trim();
+
+  // Topics come from OpenAlex's taxonomy (or the offline sample), searched as the user types.
+  useEffect(() => {
+    const q = query.trim();
+    let alive = true;
+    const timer = setTimeout(
+      () =>
+        repository
+          .searchTopics(q)
+          .then((topics) => alive && setResults({ query: q, topics }))
+          .catch((e: unknown) =>
+            alive && setResults({ query: q, error: e instanceof Error ? e.message : 'Topic search failed' }),
+          ),
+      q ? DEBOUNCE_MS : 0,
+    );
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+    };
+  }, [query, repository]);
+
+  const isPicked = (t: Topic) => picked.some((p) => p.id === t.id);
+  const toggle = (t: Topic) =>
+    setPicked((p) => (isPicked(t) ? p.filter((x) => x.id !== t.id) : p.length < MAX_TOPICS ? [...p, t] : p));
 
   const done = () => {
     setInterests(picked);
@@ -25,25 +56,59 @@ export default function Interests() {
     }
   };
 
+  const shown = results && 'topics' in results ? results.topics.filter((t) => !isPicked(t)) : [];
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.background }} edges={['bottom']}>
-      <ScrollView contentContainerStyle={styles.wrap}>
+      <ScrollView contentContainerStyle={styles.wrap} keyboardShouldPersistTaps="handled">
         <Text style={[type.hero, { color: c.text }]} accessibilityRole="header">
           What’s your type?
         </Text>
         <Text style={[type.body, { color: c.textMuted }]}>
-          Pick one or more topics. Your first deck mixes them. You can change this any time.
+          Search any research field and pick up to {MAX_TOPICS}. You can change this any time.
         </Text>
-        <View style={styles.chips}>
-          {INTERESTS.map((i) => (
-            <Chip
-              key={i.key}
-              label={`${i.emoji}  ${i.label}`}
-              selected={picked.includes(i.key)}
-              onPress={() => toggle(i.key)}
-            />
-          ))}
-        </View>
+        {picked.length ? (
+          <View style={styles.chips} accessibilityLabel="Your picks">
+            {picked.map((t) => (
+              <Chip key={t.id} label={`✓ ${t.name}`} selected onPress={() => toggle(t)} accessibilityHint="Removes this interest" />
+            ))}
+          </View>
+        ) : null}
+        <TextInput
+          value={query}
+          onChangeText={setQuery}
+          placeholder="Try “graph learning”, “proteins”, “robots”…"
+          placeholderTextColor={c.textMuted}
+          autoCorrect={false}
+          returnKeyType="search"
+          accessibilityLabel="Search research topics"
+          style={[styles.input, { color: c.text, backgroundColor: c.surface, borderColor: c.border }]}
+        />
+        <Text style={[type.heading, { color: c.secondary }]}>
+          {query.trim() ? 'Matching topics' : 'Popular topics'}
+        </Text>
+        {loading ? (
+          <ActivityIndicator color={c.secondary} accessibilityLabel="Searching topics" />
+        ) : results && 'error' in results ? (
+          <Text style={[type.small, { color: c.red }]} accessibilityLiveRegion="polite">
+            {results.error}
+          </Text>
+        ) : shown.length === 0 ? (
+          <Text style={[type.small, { color: c.textMuted }]} accessibilityLiveRegion="polite">
+            No topics found. Try a broader word.
+          </Text>
+        ) : (
+          <View style={styles.chips}>
+            {shown.map((t) => (
+              <Chip
+                key={t.id}
+                label={t.field ? `${t.name} · ${t.field}` : t.name}
+                onPress={() => toggle(t)}
+                accessibilityHint={picked.length >= MAX_TOPICS ? `You can pick up to ${MAX_TOPICS}` : 'Adds this interest'}
+              />
+            ))}
+          </View>
+        )}
       </ScrollView>
       <View style={styles.footer}>
         <Button
@@ -58,6 +123,7 @@ export default function Interests() {
 
 const styles = StyleSheet.create({
   wrap: { padding: space.xl, gap: space.md },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.md },
+  input: { minHeight: minTouch, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.md, fontSize: 17 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   footer: { padding: space.xl },
 });

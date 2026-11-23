@@ -1,18 +1,39 @@
 import { ApiError, ApiPaperRepository } from '../apiRepository';
 import { BundledPaperRepository } from '../bundledRepository';
 import { BUNDLED_DECKS } from '../index';
+import { realPapers } from '@/test/fixtures';
 
 describe('BundledPaperRepository', () => {
   const repo = new BundledPaperRepository(BUNDLED_DECKS);
+  const topic = async (q: string) => (await repo.searchTopics(q))[0];
 
-  test('deck interleaves the chosen interests without duplicates', async () => {
-    const deck = await repo.getDeck({ interests: ['graphs', 'biology'] });
+  test('interests are the topics found in the bundled papers, searchable by name', async () => {
+    const popular = await repo.searchTopics('');
+    expect(popular.length).toBe(12);
+    const all = new Set(realPapers.flatMap((p) => p.topics));
+    expect(popular.every((t) => all.has(t.name))).toBe(true);
+    const graph = await repo.searchTopics('graph neural');
+    expect(graph.length).toBeGreaterThan(0);
+    expect(graph.every((t) => /graph neural/i.test(t.name))).toBe(true);
+    expect(graph[0].keywords.length).toBeGreaterThan(0); // co-occurring topics as ideas
+    expect(await repo.searchTopics('zzzz')).toEqual([]);
+  });
+
+  test('deck interleaves the chosen topics without duplicates', async () => {
+    const g = await topic('Advanced Graph Neural Networks');
+    const b = await topic('Protein Structure and Dynamics');
+    const deck = await repo.getDeck({ interests: [g, b] });
     const ids = deck.papers.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
-    const g = new Set(BUNDLED_DECKS.graphs.results.map((p) => p.id));
-    expect(g.has(ids[0])).toBe(true);
-    expect(g.has(ids[1])).toBe(false);
+    expect(deck.papers[0].topics).toContain(g.name);
+    expect(deck.papers[1].topics).toContain(b.name);
+    expect(deck.algorithmVersion).toBe('offline-topics-v1');
     expect(deck.sourceLabel).toMatch(/real papers/);
+  });
+
+  test('topics the snapshot does not have fall back to the whole sample', async () => {
+    const deck = await repo.getDeck({ interests: [{ id: 'T1', name: 'Volcanology', keywords: [] }] });
+    expect(deck.papers.length).toBe(new Set(realPapers.map((p) => p.id)).size);
   });
 
   test('search filters locally and explains matches honestly', async () => {
@@ -22,12 +43,10 @@ describe('BundledPaperRepository', () => {
     expect((await repo.search('zzzz qqqq')).papers).toEqual([]);
   });
 
-  test('deck follows what the user is looking for, best matches first', async () => {
-    const deck = await repo.getDeck({
-      interests: ['vision'],
-      lookingFor: 'I want papers about graph neural networks for recommendation',
-    });
-    expect(deck.query).toBe('graph neural networks recommendation');
+  test('deck follows what the user is looking for, in their own words', async () => {
+    const text = 'I want papers about graph neural networks for recommendation';
+    const deck = await repo.getDeck({ interests: [await topic('Generative')], lookingFor: text });
+    expect(deck.query).toBe(text);
     expect(deck.algorithmVersion).toBe('offline-intent-keyword-v1');
     expect(deck.papers[0].title).toMatch(/Graph Neural Networks/i);
     expect(deck.papers[0].match?.matched_terms).toEqual(expect.arrayContaining(['graph', 'recommendation']));
@@ -35,15 +54,15 @@ describe('BundledPaperRepository', () => {
   });
 
   test('few hits are topped up from interests with honest match text', async () => {
-    const deck = await repo.getDeck({ interests: ['biology'], lookingFor: 'volcano eruption forecasting' });
+    const deck = await repo.getDeck({ interests: [await topic('Protein Structure')], lookingFor: 'volcano eruption forecasting' });
     expect(deck.papers.length).toBeGreaterThanOrEqual(BundledPaperRepository.MIN_INTENT_HITS);
     const topUp = deck.papers.find((p) => p.match?.strength === 'weak');
     expect(topUp?.match?.text).toMatch(/don't use your exact words/);
   });
 
-  test('filler-only text falls back to browsing interests', async () => {
-    const deck = await repo.getDeck({ interests: ['graphs'], lookingFor: 'I want some good papers' });
-    expect(deck.algorithmVersion).toBe('offline-interleave-v1');
+  test('blank text falls back to browsing interests', async () => {
+    const deck = await repo.getDeck({ interests: [await topic('graph')], lookingFor: '   ' });
+    expect(deck.algorithmVersion).toBe('offline-topics-v1');
   });
 
   test('getPaper returns null for unknown ids', async () => {
@@ -71,26 +90,58 @@ describe('ApiPaperRepository', () => {
     await expect(down.search('abc')).rejects.toBeInstanceOf(ApiError);
   });
 
-  test('deck uses the cleaned looking-for text as the query', async () => {
-    const fetchMock = jest.fn(() => ok({ algorithm_version: 'v1', results: [] }));
-    const repo = new ApiPaperRepository('http://x', fetchMock as unknown as typeof fetch);
-    const res = await repo.getDeck({ interests: ['graphs'], lookingFor: 'Looking for efficient attention for long documents!' });
-    const url = (fetchMock.mock.calls[0] as unknown[])[0] as string;
-    expect(url).toBe('http://x/v1/papers/search?q=efficient+attention+long+documents&mode=relevance&limit=20');
-    expect(res.algorithmVersion).toBe('intent:v1');
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+  test('deck POSTs looking-for, interests and swipe history to the recommender', async () => {
+    const fetchMock = jest.fn((_url: string, _init?: RequestInit) =>
+      ok({ deck_id: 'd1', algorithm_version: 'rerank-v1+semantic', embedding_mode: 'semantic', results: [] }),
+    );
+    const repo = new ApiPaperRepository('http://x/', fetchMock as unknown as typeof fetch);
+    const res = await repo.getDeck({
+      interests: [{ id: 'T10064', name: 'Graph Neural Network Models', keywords: [] }],
+      lookingFor: '  Looking for efficient attention\n for long documents! ',
+      history: { matchedIds: ['W1'], passedIds: ['W2'], seenIds: ['W1', 'W2'] },
+    });
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe('http://x/v1/recommendations/deck');
+    expect(init?.method).toBe('POST');
+    expect(JSON.parse(String(init?.body))).toEqual({
+      looking_for: 'Looking for efficient attention for long documents!',
+      topic_ids: ['T10064'],
+      matched_ids: ['W1'],
+      passed_ids: ['W2'],
+      exclude_ids: ['W1', 'W2'],
+      limit: 20,
+    });
+    expect(res).toMatchObject({
+      algorithmVersion: 'rerank-v1+semantic',
+      deckId: 'd1',
+      query: 'Looking for efficient attention for long documents!',
+    });
+    expect(res.rankingNotice).toBeUndefined();
   });
 
-  test('without looking-for text, every chosen interest is searched and interleaved', async () => {
-    const paper = (id: string) => ({ id });
-    const fetchMock = jest.fn((url: string) =>
-      ok({ algorithm_version: 'v1', results: url.includes('graph') ? [paper('g1'), paper('g2')] : [paper('b1'), paper('g1')] }),
+  test('browsing deck sends interests only and flags keyword-only ranking', async () => {
+    const fetchMock = jest.fn((_url: string, _init?: RequestInit) =>
+      ok({ deck_id: 'd2', algorithm_version: 'rerank-v1+lexical', embedding_mode: 'lexical', results: [] }),
     );
     const repo = new ApiPaperRepository('http://x', fetchMock as unknown as typeof fetch);
-    const res = await repo.getDeck({ interests: ['graphs', 'biology'] });
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect((fetchMock.mock.calls[0] as unknown[])[0]).toContain('mode=relevance&limit=10');
-    expect(res.papers.map((p) => p.id)).toEqual(['b1', 'g1', 'g2']); // interest order, deduped
+    const topics = [
+      { id: 'T1', name: 'A', keywords: [] },
+      { id: 'T2', name: 'B', keywords: [] },
+    ];
+    const res = await repo.getDeck({ interests: topics, lookingFor: ' ' });
+    const sent = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
+    expect(sent.looking_for).toBeNull();
+    expect(sent.topic_ids).toEqual(['T1', 'T2']);
+    expect(sent.matched_ids).toEqual([]);
+    expect(res.rankingNotice).toMatch(/keywords/);
+  });
+
+  test('topics are searched on the server (OpenAlex taxonomy)', async () => {
+    const fetchMock = jest.fn((_url: string) => ok({ query: 'graph', results: [{ id: 'T1', name: 'Graphs', keywords: ['GNN'] }] }));
+    const repo = new ApiPaperRepository('http://x', fetchMock as unknown as typeof fetch);
+    const topics = await repo.searchTopics(' graph ');
+    expect(fetchMock.mock.calls[0][0]).toBe('http://x/v1/topics?q=graph&limit=12');
+    expect(topics[0]).toMatchObject({ id: 'T1', keywords: ['GNN'] });
   });
 
   test('404 on a paper maps to null', async () => {

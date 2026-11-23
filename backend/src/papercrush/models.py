@@ -4,6 +4,7 @@ import uuid
 from datetime import date, datetime
 from typing import Any
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
@@ -124,4 +125,62 @@ class SearchLog(Base):
     algorithm_version: Mapped[str] = mapped_column(String(32))
     served_paper_ids: Mapped[list[str]] = mapped_column(JSONB)
     source_total: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+EMBEDDING_DIM = 768  # nomic-embed-text; a different model needs a migration.
+
+
+class PaperEmbedding(Base):
+    """Cached document embedding for a paper (one per paper; replaced when model/text change)."""
+
+    __tablename__ = "paper_embeddings"
+
+    paper_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("papers.id", ondelete="CASCADE"), primary_key=True
+    )
+    model: Mapped[str] = mapped_column(String(64))
+    text_hash: Mapped[str] = mapped_column(String(64))
+    embedding: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIM))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    __table_args__ = (
+        Index(
+            "ix_paper_embeddings_hnsw",
+            "embedding",
+            postgresql_using="hnsw",
+            postgresql_with={"m": 16, "ef_construction": 64},
+            postgresql_ops={"embedding": "vector_cosine_ops"},
+        ),
+    )
+
+
+class DeckLog(Base):
+    """What a recommendation deck served and why, for offline evaluation.
+
+    Holds no user identifier and no swipe history: only counts of the history the app
+    sent, plus each served paper's position, score and features.
+    """
+
+    __tablename__ = "deck_logs"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    algorithm_version: Mapped[str] = mapped_column(String(64))
+    query: Mapped[str | None] = mapped_column(Text)
+    context: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
+    candidate_count: Mapped[int] = mapped_column(Integer, default=0)
+    served: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list)
+    duration_ms: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class OpenAlexCache(Base):
+    """Raw OpenAlex responses keyed by request, with an expiry (see ingestion/cache.py)."""
+
+    __tablename__ = "openalex_cache"
+
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    path: Mapped[str] = mapped_column(String(64))
+    payload: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

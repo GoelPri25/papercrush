@@ -27,6 +27,14 @@ class Settings(BaseSettings):
     llm_effort: Literal["low", "medium", "high"] = "low"
     llm_timeout_s: float = 90.0
 
+    # Recommendations. Embeddings come from a local Ollama server (free, no account);
+    # "none" (or Ollama being down) falls back to lexical ranking.
+    embedding_provider: Literal["ollama", "none"] = "ollama"
+    ollama_url: str = "http://localhost:11434"
+    embedding_model: str = "nomic-embed-text"
+    embedding_dim: int = 768
+    embedding_timeout_s: float = 20.0
+
     worker_poll_interval_s: float = 2.0
     worker_batch_size: int = 5
     worker_max_attempts: int = 3

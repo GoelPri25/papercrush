@@ -13,6 +13,7 @@ import uuid
 
 from papercrush.config import Settings, get_settings
 from papercrush.db import Database
+from papercrush.ingestion.cache import DbResponseCache
 from papercrush.ingestion.openalex import client_from_settings
 from papercrush.logging_setup import configure_logging
 from papercrush.models import Paper, PaperProfile
@@ -133,7 +134,7 @@ def main(argv: list[str] | None = None) -> None:
     settings = get_settings()
     configure_logging(settings.log_level, settings.log_json)
     db = Database(settings.database_url)
-    openalex = client_from_settings(settings)
+    openalex = client_from_settings(settings, DbResponseCache(db))
     generator = ProfileGenerator(build_llm_client(settings), OpenAlexFamilyTree(openalex))
     worker = Worker(db, generator, settings)
     try:

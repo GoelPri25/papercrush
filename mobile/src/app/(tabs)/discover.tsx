@@ -105,6 +105,11 @@ export default function Discover() {
       <Text style={[type.tiny, { color: c.textMuted, textAlign: 'center' }]} accessibilityLiveRegion="polite">
         {deck.index + 1} / {deck.ids.length} · {load.result.sourceLabel.toUpperCase()}
       </Text>
+      {load.result.rankingNotice ? (
+        <Text style={[type.tiny, { color: c.hypothesis, textAlign: 'center', marginHorizontal: space.lg }]}>
+          {load.result.rankingNotice}
+        </Text>
+      ) : null}
       <View style={styles.stack}>
         {next ? <CardPlaceholder key={`n-${next.id}`} paper={next} /> : null}
         <SwipeCard key={top.id} ref={cardRef} paper={top} onDecision={decide} onOpen={open} />

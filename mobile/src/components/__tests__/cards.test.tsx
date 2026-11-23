@@ -38,3 +38,19 @@ test('metadata-only paper says so and invents nothing', async () => {
   expect(screen.getByText(/still being written/)).toBeTruthy();
   expect(screen.queryByText(/My biggest flex/)).toBeNull();
 });
+
+test('card shows why the recommender served it, with an accessible label', async () => {
+  const paper = {
+    ...realPapers[0],
+    why: {
+      kind: 'similar_to_match' as const,
+      text: 'Similar to “Graph Attention Networks”, which you matched.',
+      related_openalex_id: 'W1',
+      score: 0.7,
+      features: {},
+    },
+  };
+  await render(<CardBody paper={paper} />);
+  expect(screen.getByLabelText(/Why you're seeing this: Similar to/)).toBeTruthy();
+  expect(screen.getByText(/💞 Similar to/)).toBeTruthy();
+});
