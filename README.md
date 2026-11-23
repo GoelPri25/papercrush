@@ -39,7 +39,7 @@ npx expo start            # scan the QR code with Expo Go on your Android phone
 - Refresh the offline decks (needs network, no API key):
   `cd backend && .venv/bin/python scripts/export_sample_deck.py --query "graph neural networks" --mode relevance --limit 15 --require-abstract --out ../mobile/src/data/deck-graphs.json`
 
-Manual test on a phone: onboarding → pick interests → swipe right (match) / left (pass) or use the buttons → Undo → tap a card for the full profile (flags, family tree, links) → Matches tab → You tab → Forget / Clear all data.
+Manual test on a phone: onboarding → pick interests → type what you're looking for (or tap a suggestion / Just browsing) → swipe right (match) / left (pass) or use the buttons → Undo → tap a card for the full profile (flags, family tree, links) → tap the 🔭 pill on Discover to change what you're looking for → Matches tab → You tab → Forget / Clear all data.
 
 ## Backend (paper ingestion + grounded profiles)
 Design: `docs/BACKEND_ARCHITECTURE.md`. Diagrams (a simple input → output overview, then system context, deployment, components, sequences, job state machine, grounding pipeline, ER model): `docs/SYSTEM_DESIGN.md`. Code lives in `backend/`. Requires Docker. For running tests locally you also need Python 3.12+.

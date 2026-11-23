@@ -21,6 +21,7 @@ export default function RootLayout() {
             <Stack.Screen name="index" options={{ headerShown: false }} />
             <Stack.Screen name="welcome" options={{ headerShown: false }} />
             <Stack.Screen name="interests" options={{ title: 'Your interests' }} />
+            <Stack.Screen name="looking-for" options={{ title: 'Looking for' }} />
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="paper/[id]" options={{ title: 'Profile', presentation: 'modal' }} />
           </Stack>

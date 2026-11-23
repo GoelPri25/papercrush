@@ -8,9 +8,11 @@ const PREFS_KEY = 'papercrush:prefs:v1';
 export interface Prefs {
   onboarded: boolean;
   interests: string[];
+  /** Free-text "what I'm looking for". Stored on device; sent only to the PaperCrush API as a search query. */
+  lookingFor: string;
 }
 
-export const defaultPrefs: Prefs = { onboarded: false, interests: [] };
+export const defaultPrefs: Prefs = { onboarded: false, interests: [], lookingFor: '' };
 
 export async function loadAll(): Promise<{ library: Library; prefs: Prefs }> {
   try {
@@ -24,6 +26,7 @@ export async function loadAll(): Promise<{ library: Library; prefs: Prefs }> {
       prefs: {
         onboarded: parsed.onboarded === true,
         interests: Array.isArray(parsed.interests) ? parsed.interests : [],
+        lookingFor: typeof parsed.lookingFor === 'string' ? parsed.lookingFor : '',
       },
     };
   } catch {

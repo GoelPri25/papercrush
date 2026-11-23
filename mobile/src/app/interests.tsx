@@ -12,7 +12,7 @@ import { useTheme } from '@/theme/useTheme';
 export default function Interests() {
   const { c } = useTheme();
   const { edit } = useLocalSearchParams<{ edit?: string }>();
-  const { prefs, setInterests, finishOnboarding } = useApp();
+  const { prefs, setInterests } = useApp();
   const [picked, setPicked] = useState<string[]>(prefs.interests);
   const toggle = (k: string) => setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
 
@@ -21,8 +21,7 @@ export default function Interests() {
     if (edit) {
       router.back();
     } else {
-      finishOnboarding();
-      router.replace('/discover');
+      router.push('/looking-for');
     }
   };
 
@@ -48,7 +47,7 @@ export default function Interests() {
       </ScrollView>
       <View style={styles.footer}>
         <Button
-          label={picked.length ? `Show me ${picked.length === 1 ? 'papers' : 'my mix'}` : 'Pick at least one'}
+          label={picked.length ? (edit ? 'Save interests' : 'Next') : 'Pick at least one'}
           onPress={done}
           disabled={picked.length === 0}
         />

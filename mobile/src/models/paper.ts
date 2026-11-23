@@ -122,6 +122,8 @@ export interface DeckResult {
   algorithmVersion: string;
   sourceLabel: string;
   notice?: string;
+  /** Search text actually used (cleaned "looking for"), if any. */
+  query?: string;
 }
 
 export function paperLink(p: Paper): string {

@@ -1,9 +1,12 @@
 /** Live repository: talks to the PaperCrush FastAPI backend. Holds no API keys. */
 import type { DeckResult, Paper, SearchMode } from '@/models/paper';
 
-import { INTERESTS, type PaperRepository } from './repository';
+import { hasIntent, intentQuery } from '@/lib/intent';
+
+import { INTERESTS, type DeckRequest, type PaperRepository } from './repository';
 
 const TIMEOUT_MS = 12_000;
+const DECK_SIZE = 20;
 
 export class ApiError extends Error {
   constructor(
@@ -48,18 +51,36 @@ export class ApiPaperRepository implements PaperRepository {
     }
   }
 
-  async search(query: string, mode: SearchMode = 'relevance'): Promise<DeckResult> {
-    const qs = new URLSearchParams({ q: query, mode, limit: '20' });
+  async search(query: string, mode: SearchMode = 'relevance', limit = 20): Promise<DeckResult> {
+    const qs = new URLSearchParams({ q: query, mode, limit: String(limit) });
     const body = await this.get<{ algorithm_version: string; results: Paper[] }>(
       `/v1/papers/search?${qs.toString()}`,
     );
-    return { papers: body.results, algorithmVersion: body.algorithm_version, sourceLabel: this.label };
+    return { papers: body.results, algorithmVersion: body.algorithm_version, sourceLabel: this.label, query };
   }
 
-  async getDeck(interestKeys: string[]): Promise<DeckResult> {
-    const chosen = INTERESTS.filter((i) => interestKeys.includes(i.key));
-    const query = (chosen.length ? chosen : INTERESTS.slice(0, 1)).map((i) => i.query)[0];
-    return this.search(query, 'most_cited');
+  async getDeck({ interests, lookingFor }: DeckRequest): Promise<DeckResult> {
+    if (hasIntent(lookingFor)) {
+      // The user's own words drive the deck; the server's match explanation quotes them.
+      const res = await this.search(intentQuery(lookingFor), 'relevance', DECK_SIZE);
+      return { ...res, algorithmVersion: `intent:${res.algorithmVersion}` };
+    }
+    const chosen = INTERESTS.filter((i) => interests.includes(i.key));
+    const queries = (chosen.length ? chosen : INTERESTS.slice(0, 1)).map((i) => i.query);
+    const per = Math.ceil(DECK_SIZE / queries.length);
+    const results = await Promise.all(queries.map((q) => this.search(q, 'relevance', per)));
+    const seen = new Set<string>();
+    const papers: Paper[] = [];
+    for (let i = 0; i < per; i++) {
+      for (const r of results) {
+        const p = r.papers[i];
+        if (p && !seen.has(p.id)) {
+          seen.add(p.id);
+          papers.push(p);
+        }
+      }
+    }
+    return { papers, algorithmVersion: `interests:${results[0].algorithmVersion}`, sourceLabel: this.label };
   }
 
   async getPaper(id: string): Promise<Paper | null> {

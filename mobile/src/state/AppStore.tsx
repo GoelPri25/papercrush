@@ -1,6 +1,7 @@
 import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { createRepository, type PaperRepository } from '@/data';
+import { MAX_INTENT_CHARS } from '@/lib/intent';
 import type { Paper } from '@/models/paper';
 import * as persist from '@/storage/persist';
 
@@ -13,8 +14,13 @@ interface AppStore {
   prefs: persist.Prefs;
   library: lib.Library;
   setInterests(keys: string[]): void;
+  setLookingFor(text: string): void;
   finishOnboarding(): void;
-  decide(paper: Paper, decision: Decision, meta: { algorithmVersion: string; surface: lib.Interaction['surface'] }): void;
+  decide(
+    paper: Paper,
+    decision: Decision,
+    meta: { algorithmVersion: string; surface: lib.Interaction['surface']; query?: string },
+  ): void;
   undo(paperId: string): void;
   removeMatch(paperId: string): void;
   clearAllData(): Promise<void>;
@@ -64,6 +70,7 @@ export function AppStoreProvider({ children, repository }: { children: ReactNode
     prefs,
     library,
     setInterests: (keys) => updatePrefs((p) => ({ ...p, interests: keys })),
+    setLookingFor: (text) => updatePrefs((p) => ({ ...p, lookingFor: text.trim().slice(0, MAX_INTENT_CHARS) })),
     finishOnboarding: () => updatePrefs((p) => ({ ...p, onboarded: true })),
     decide: (paper, decision, meta) =>
       updateLibrary((l) => lib.recordDecision(l, paper, decision, { at: new Date().toISOString(), ...meta })),

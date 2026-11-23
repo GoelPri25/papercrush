@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CardPlaceholder, SwipeCard, type SwipeCardHandle } from '@/components/SwipeCard';
 import { Button, CenteredState, LoadingState } from '@/components/ui';
 import { useDeck } from '@/hooks/useDeck';
+import { useApp } from '@/state/AppStore';
 import { currentId, deckSummary, isFinished } from '@/state/deck';
 import { minTouch, radius, space, type } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -38,6 +39,20 @@ function RoundButton({ glyph, label, onPress, disabled, color, big }: {
 export default function Discover() {
   const { c } = useTheme();
   const { load, deck, byId, decide, undo, reload } = useDeck();
+  const { prefs } = useApp();
+  const editIntent = () => router.push('/looking-for?edit=1');
+  const intentPill = (
+    <Pressable
+      onPress={editIntent}
+      accessibilityRole="button"
+      accessibilityLabel={prefs.lookingFor ? `Looking for ${prefs.lookingFor}. Edit` : 'Just browsing. Tell us what you are looking for'}
+      style={({ pressed }) => [styles.pill, { backgroundColor: c.chipBg, opacity: pressed ? 0.75 : 1 }]}>
+      <Text style={[type.small, { color: c.chipText, fontWeight: '700', flexShrink: 1 }]} numberOfLines={1}>
+        {prefs.lookingFor ? `🔭 ${prefs.lookingFor}` : '🔭 Just browsing · tell us what you want'}
+      </Text>
+      <Text style={[type.small, { color: c.chipText }]} accessible={false}>✎</Text>
+    </Pressable>
+  );
   const cardRef = useRef<SwipeCardHandle>(null);
 
   if (load.status === 'loading') return <LoadingState label="Finding papers you might like…" />;
@@ -50,8 +65,8 @@ export default function Discover() {
       <CenteredState
         emoji="🫥"
         title="No new papers right now"
-        body="You've matched everything in this deck. Try other interests or search."
-        action={<Button label="Edit interests" onPress={() => router.push('/interests?edit=1')} />}
+        body="No unseen papers match right now. Try describing it differently."
+        action={<Button label="Change what I'm looking for" onPress={editIntent} />}
       />
     );
 
@@ -74,6 +89,7 @@ export default function Discover() {
         <Button label="See my matches" onPress={() => router.push('/matches')} />
         <Button label="Undo last swipe" variant="ghost" onPress={undo} />
         <Button label="Shuffle a new deck" variant="ghost" onPress={reload} />
+        <Button label="Look for something else" variant="ghost" onPress={editIntent} />
       </ScrollView>
     );
   }
@@ -85,6 +101,7 @@ export default function Discover() {
 
   return (
     <View style={[styles.screen, { backgroundColor: c.background }]}>
+      {intentPill}
       <Text style={[type.tiny, { color: c.textMuted, textAlign: 'center' }]} accessibilityLiveRegion="polite">
         {deck.index + 1} / {deck.ids.length} · {load.result.sourceLabel.toUpperCase()}
       </Text>
@@ -108,4 +125,14 @@ const styles = StyleSheet.create({
   controls: { flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center', paddingBottom: space.lg },
   round: { borderRadius: radius.pill, borderWidth: 2, alignItems: 'center', justifyContent: 'center', minWidth: minTouch },
   summary: { padding: space.xl, gap: space.md },
+  pill: {
+    marginHorizontal: space.lg,
+    marginBottom: space.xs,
+    minHeight: 40,
+    borderRadius: radius.pill,
+    paddingHorizontal: space.lg,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+  },
 });

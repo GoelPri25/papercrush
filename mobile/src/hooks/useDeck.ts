@@ -11,7 +11,8 @@ export function useDeck() {
   const [deck, dispatch] = useReducer(deckReducer, emptyDeck);
   const [nonce, setNonce] = useState(0);
   const interestsKey = app.prefs.interests.join(',');
-  const requestKey = `${interestsKey}|${nonce}`;
+  const lookingFor = app.prefs.lookingFor;
+  const requestKey = `${interestsKey}|${lookingFor}|${nonce}`;
   // Results are tagged with the request that produced them; a stale tag means "loading".
   const [loaded, setLoaded] = useState<{ key: string; load: Load } | null>(null);
   const load: Load = loaded?.key === requestKey ? loaded.load : { status: 'loading' };
@@ -20,7 +21,7 @@ export function useDeck() {
   useEffect(() => {
     let alive = true;
     app.repository
-      .getDeck(interestsKey ? interestsKey.split(',') : [])
+      .getDeck({ interests: interestsKey ? interestsKey.split(',') : [], lookingFor })
       .then((result) => {
         if (!alive) return;
         app.rememberPapers(result.papers);
@@ -39,13 +40,14 @@ export function useDeck() {
   // React Compiler memoizes this; no manual useMemo needed.
   const byId = new Map<string, Paper>(load.status === 'ready' ? load.result.papers.map((p) => [p.id, p]) : []);
   const algorithmVersion = load.status === 'ready' ? load.result.algorithmVersion : 'unknown';
+  const query = load.status === 'ready' ? load.result.query : undefined;
 
   const decide = (decision: Decision) => {
     const id = currentId(deck);
     const paper = id ? byId.get(id) : undefined;
     if (!paper) return;
     dispatch({ type: 'decide', decision });
-    app.decide(paper, decision, { algorithmVersion, surface: 'deck' });
+    app.decide(paper, decision, { algorithmVersion, surface: 'deck', query });
   };
 
   const undo = () => {

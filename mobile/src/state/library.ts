@@ -16,6 +16,8 @@ export interface Interaction {
   /** Which ranking produced the card (for future evaluation). */
   algorithmVersion: string;
   surface: 'deck' | 'search' | 'detail';
+  /** The query that served this card (for future evaluation). */
+  query?: string;
 }
 
 export interface SavedMatch {
@@ -36,7 +38,7 @@ export function recordDecision(
   lib: Library,
   paper: Paper,
   decision: Decision,
-  meta: { at: string; algorithmVersion: string; surface: Interaction['surface'] },
+  meta: { at: string; algorithmVersion: string; surface: Interaction['surface']; query?: string },
 ): Library {
   const interactions = [
     ...lib.interactions,

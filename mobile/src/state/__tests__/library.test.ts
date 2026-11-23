@@ -3,7 +3,7 @@ import { realPapers } from '@/test/fixtures';
 import { emptyLibrary, isMatched, parseLibrary, recordDecision, removeMatch, undoDecision } from '../library';
 
 const [p1, p2] = realPapers;
-const meta = { at: '2026-11-23T00:00:00Z', algorithmVersion: 'test', surface: 'deck' as const };
+const meta = { at: '2026-11-23T00:00:00Z', algorithmVersion: 'test', surface: 'deck' as const, query: 'graph' };
 
 test('match saves once; pass only logs an interaction', () => {
   let lib = recordDecision(emptyLibrary, p1, 'match', meta);
@@ -13,6 +13,7 @@ test('match saves once; pass only logs an interaction', () => {
   expect(isMatched(lib, p2.id)).toBe(false);
   expect(lib.interactions.map((i) => i.decision)).toEqual(['match', 'match', 'pass']);
   expect(lib.interactions[2].algorithmVersion).toBe('test');
+  expect(lib.interactions[2].query).toBe('graph');
 });
 
 test('undo removes the latest interaction and the save', () => {

@@ -38,6 +38,11 @@ export default function Profile() {
         <Button label="Edit interests" variant="ghost" onPress={() => router.push('/interests?edit=1')} />
       </Section>
 
+      <Section title="Looking for" emoji="🔭">
+        <Text style={[type.body, { color: c.text }]}>{app.prefs.lookingFor || 'Just browsing'}</Text>
+        <Button label="Change" variant="ghost" onPress={() => router.push('/looking-for?edit=1')} />
+      </Section>
+
       <Section title="Paper source" emoji="🗂️">
         <Banner>
           {app.repository.label}.{' '}
