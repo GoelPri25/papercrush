@@ -1,0 +1,41 @@
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Runtime configuration. Every field can be set via a PAPERCRUSH_* env var."""
+
+    model_config = SettingsConfigDict(env_prefix="PAPERCRUSH_", env_file=".env", extra="ignore")
+
+    database_url: str = "postgresql+psycopg://papercrush:papercrush@localhost:5433/papercrush"
+
+    # OpenAlex (free, no account required). mailto/api_key are optional politeness/quota settings.
+    openalex_base_url: str = "https://api.openalex.org"
+    openalex_mailto: str | None = None
+    openalex_api_key: SecretStr | None = None
+    openalex_timeout_s: float = 10.0
+    openalex_max_retries: int = 3
+    openalex_requests_per_second: float = 5.0
+
+    # Profile generation. "extractive" is deterministic, offline and free (default);
+    # "anthropic" calls the Claude API and needs ANTHROPIC_API_KEY (opt-in, paid).
+    llm_provider: Literal["extractive", "anthropic"] = "extractive"
+    llm_model: str = "claude-opus-5-5"
+    llm_effort: Literal["low", "medium", "high"] = "low"
+    llm_timeout_s: float = 90.0
+
+    worker_poll_interval_s: float = 2.0
+    worker_batch_size: int = 5
+    worker_max_attempts: int = 3
+    worker_stale_after_s: int = 600
+
+    log_level: str = "INFO"
+    log_json: bool = True
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

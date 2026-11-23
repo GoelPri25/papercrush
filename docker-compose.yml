@@ -1,0 +1,64 @@
+# Local development stack: Postgres + migrations + API + profile worker.
+#   docker compose up --build
+# API: http://localhost:8000/docs   Postgres: localhost:5433 (papercrush/papercrush)
+name: papercrush
+
+x-backend-env: &backend-env
+  PAPERCRUSH_DATABASE_URL: postgresql+psycopg://papercrush:papercrush@db:5432/papercrush
+  PAPERCRUSH_LLM_PROVIDER: ${PAPERCRUSH_LLM_PROVIDER:-extractive}
+  PAPERCRUSH_LLM_MODEL: ${PAPERCRUSH_LLM_MODEL:-claude-opus-5-5}
+  PAPERCRUSH_OPENALEX_MAILTO: ${PAPERCRUSH_OPENALEX_MAILTO:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  PAPERCRUSH_LOG_JSON: "true"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: papercrush
+      POSTGRES_PASSWORD: papercrush  # local-only dev credential
+      POSTGRES_DB: papercrush
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/docker/postgres-init.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U papercrush -d papercrush"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build: ./backend
+    command: ["alembic", "upgrade", "head"]
+    environment: *backend-env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: ./backend
+    environment: *backend-env
+    ports:
+      - "8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  worker:
+    build: ./backend
+    command: ["python", "-m", "papercrush.worker"]
+    environment: *backend-env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  pgdata:

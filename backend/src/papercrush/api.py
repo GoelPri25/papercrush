@@ -1,0 +1,148 @@
+"""FastAPI application. Run: ``uvicorn papercrush.api:app``."""
+
+import logging
+import time
+import uuid
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
+from contextlib import asynccontextmanager
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi.responses import JSONResponse
+from sqlalchemy import select, text
+from sqlalchemy.orm import Session
+
+from papercrush.config import Settings, get_settings
+from papercrush.db import Database
+from papercrush.ingestion.openalex import OpenAlexClient, OpenAlexError, OpenAlexUnavailable
+from papercrush.ingestion.search import SearchService
+from papercrush.logging_setup import configure_logging, request_id_var
+from papercrush.models import Paper
+from papercrush.profiles.jobs import latest_profiles
+from papercrush.profiles.llm import provider_identity
+from papercrush.schemas import ErrorResponse, PaperOut, ProfileOut, SearchParams, SearchResponse
+
+logger = logging.getLogger("papercrush.api")
+
+
+def _error(status: int, code: str, message: str) -> JSONResponse:
+    body = ErrorResponse.model_validate({"error": {"code": code, "message": message}})
+    return JSONResponse(status_code=status, content=body.model_dump())
+
+
+def create_app(
+    settings: Settings | None = None,
+    *,
+    database: Database | None = None,
+    openalex: OpenAlexClient | None = None,
+    configure_logs: bool = True,
+) -> FastAPI:
+    settings = settings or get_settings()
+    if configure_logs:
+        configure_logging(settings.log_level, settings.log_json)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        db = database or Database(settings.database_url)
+        client = openalex or OpenAlexClient(
+            settings.openalex_base_url,
+            mailto=settings.openalex_mailto,
+            api_key=settings.openalex_api_key.get_secret_value()
+            if settings.openalex_api_key
+            else None,
+            timeout_s=settings.openalex_timeout_s,
+            max_retries=settings.openalex_max_retries,
+            requests_per_second=settings.openalex_requests_per_second,
+        )
+        provider, model = provider_identity(settings)
+        app.state.db = db
+        app.state.search = SearchService(client, provider, model)
+        yield
+        if openalex is None:
+            client.close()
+        if database is None:
+            db.dispose()
+
+    app = FastAPI(title="PaperCrush API", version="0.1.0", lifespan=lifespan)
+
+    @app.middleware("http")
+    async def request_context(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex
+        token = request_id_var.set(request_id[:64])
+        started = time.monotonic()
+        try:
+            response = await call_next(request)
+        finally:
+            request_id_var.reset(token)
+        response.headers["X-Request-ID"] = request_id[:64]
+        # Path only: query strings may contain user research intent.
+        logger.info(
+            "http.request",
+            extra={
+                "request_id": request_id[:64],
+                "method": request.method,
+                "path": request.url.path,
+                "status_code": response.status_code,
+                "duration_ms": round((time.monotonic() - started) * 1000),
+            },
+        )
+        return response
+
+    @app.exception_handler(OpenAlexUnavailable)
+    async def _openalex_down(_: Request, exc: OpenAlexUnavailable) -> JSONResponse:
+        return _error(503, "upstream_unavailable", "Paper search is temporarily unavailable.")
+
+    @app.exception_handler(OpenAlexError)
+    async def _openalex_error(_: Request, exc: OpenAlexError) -> JSONResponse:
+        return _error(502, "upstream_error", "Paper search failed upstream.")
+
+    def get_session(request: Request) -> Iterator[Session]:
+        db: Database = request.app.state.db
+        with db.session() as session:
+            yield session
+
+    SessionDep = Annotated[Session, Depends(get_session)]
+
+    @app.get("/healthz")
+    def healthz() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @app.get("/readyz")
+    def readyz(session: SessionDep) -> dict[str, str]:
+        session.execute(text("SELECT 1"))
+        return {"status": "ready"}
+
+    @app.get(
+        "/v1/papers/search",
+        response_model=SearchResponse,
+        responses={502: {"model": ErrorResponse}, 503: {"model": ErrorResponse}},
+    )
+    def search_papers(
+        request: Request, session: SessionDep, params: Annotated[SearchParams, Query()]
+    ) -> SearchResponse:
+        service: SearchService = request.app.state.search
+        return service.search(session, params)
+
+    def _load(session: Session, paper_id: uuid.UUID) -> Paper:
+        paper = session.scalar(select(Paper).where(Paper.id == paper_id))
+        if paper is None:
+            raise HTTPException(status_code=404, detail="paper not found")
+        return paper
+
+    @app.get("/v1/papers/{paper_id}", response_model=PaperOut)
+    def get_paper(paper_id: uuid.UUID, session: SessionDep) -> PaperOut:
+        paper = _load(session, paper_id)
+        return PaperOut.from_row(paper, latest_profiles(session, [paper.id]).get(paper.id))
+
+    @app.get("/v1/papers/{paper_id}/profile", response_model=ProfileOut)
+    def get_profile(paper_id: uuid.UUID, session: SessionDep) -> ProfileOut:
+        paper = _load(session, paper_id)
+        return ProfileOut.from_row(latest_profiles(session, [paper.id]).get(paper.id))
+
+    return app
+
+
+def app_factory() -> FastAPI:
+    return create_app()

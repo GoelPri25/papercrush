@@ -1,0 +1,148 @@
+"""Background worker: drains pending profile jobs. Run with ``python -m papercrush.worker``.
+
+Jobs are claimed in a short transaction, generated with no DB locks held (LLM calls can be
+slow), then written back in a second transaction.
+"""
+
+import argparse
+import logging
+import signal
+import threading
+import time
+import uuid
+
+from papercrush.config import Settings, get_settings
+from papercrush.db import Database
+from papercrush.logging_setup import configure_logging
+from papercrush.models import Paper, PaperProfile
+from papercrush.profiles import jobs
+from papercrush.profiles.generator import ProfileGenerator, compute_input_hash
+from papercrush.profiles.llm import LLMError, build_llm_client
+
+logger = logging.getLogger("papercrush.worker")
+
+
+class Worker:
+    def __init__(self, db: Database, generator: ProfileGenerator, settings: Settings) -> None:
+        self.db = db
+        self.generator = generator
+        self.settings = settings
+
+    def run_once(self) -> int:
+        """Process up to one batch. Returns the number of jobs handled."""
+        with self.db.session() as session:
+            requeued = jobs.requeue_stale(session, self.settings.worker_stale_after_s)
+            claimed = jobs.claim_jobs(session, self.settings.worker_batch_size)
+            claimed_ids = [j.id for j in claimed]
+            session.commit()
+        if requeued:
+            logger.warning("worker.requeued_stale", extra={"count": requeued})
+        for job_id in claimed_ids:
+            self._process(job_id)
+        return len(claimed_ids)
+
+    def _process(self, job_id: uuid.UUID) -> None:
+        started = time.monotonic()
+        with self.db.session() as session:
+            job = session.get(PaperProfile, job_id)
+            paper = session.get(Paper, job.paper_id) if job else None
+            if job is None or paper is None:
+                return
+            snap = jobs.snapshot(paper)
+            current_hash = compute_input_hash(
+                snap, self.generator.llm.provider, self.generator.llm.model
+            )
+            if current_hash != job.input_hash:
+                # Paper changed (or provider switched) since enqueue; a newer job covers it.
+                jobs.mark_superseded(job)
+                session.commit()
+                logger.info("profile.superseded", extra={"job_id": str(job_id)})
+                return
+
+        try:
+            result = self.generator.generate(snap)
+        except LLMError as exc:
+            self._fail(job_id, str(exc), retryable=exc.retryable)
+            return
+        except Exception as exc:  # never let one bad job kill the worker
+            logger.exception("profile.unexpected_error", extra={"job_id": str(job_id)})
+            self._fail(job_id, f"unexpected: {type(exc).__name__}", retryable=True)
+            return
+
+        with self.db.session() as session:
+            job = session.get(PaperProfile, job_id)
+            if job is None:
+                return
+            jobs.mark_complete(job, result)
+            session.commit()
+        logger.info(
+            "profile.generated",
+            extra={
+                "job_id": str(job_id),
+                "paper_id": snap.paper_id,
+                "status": result.status.value,
+                "provider": result.provider,
+                "supported_claim_rate": result.grounding_report.get("supported_claim_rate"),
+                "dropped_claims": len(result.grounding_report.get("dropped_claims", [])),
+                "duration_ms": round((time.monotonic() - started) * 1000),
+            },
+        )
+
+    def _fail(self, job_id: uuid.UUID, error: str, *, retryable: bool) -> None:
+        with self.db.session() as session:
+            job = session.get(PaperProfile, job_id)
+            if job is None:
+                return
+            jobs.mark_failed(
+                job, error, retryable=retryable, max_attempts=self.settings.worker_max_attempts
+            )
+            session.commit()
+            logger.warning(
+                "profile.failed",
+                extra={
+                    "job_id": str(job_id),
+                    "error": error,
+                    "attempts": job.attempts,
+                    "final": job.status == "failed",
+                },
+            )
+
+    def run_forever(self, stop: threading.Event) -> None:
+        logger.info(
+            "worker.started",
+            extra={"provider": self.generator.llm.provider, "model": self.generator.llm.model},
+        )
+        while not stop.is_set():
+            try:
+                handled = self.run_once()
+            except Exception:
+                logger.exception("worker.loop_error")
+                handled = 0
+            if handled == 0:
+                stop.wait(self.settings.worker_poll_interval_s)
+        logger.info("worker.stopped")
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="PaperCrush profile-generation worker")
+    parser.add_argument("--once", action="store_true", help="process one batch and exit")
+    args = parser.parse_args(argv)
+
+    settings = get_settings()
+    configure_logging(settings.log_level, settings.log_json)
+    db = Database(settings.database_url)
+    worker = Worker(db, ProfileGenerator(build_llm_client(settings)), settings)
+    try:
+        if args.once:
+            worker.run_once()
+            return
+        stop = threading.Event()
+        signal.signal(signal.SIGTERM, lambda *_: stop.set())
+        signal.signal(signal.SIGINT, lambda *_: stop.set())
+        worker.run_forever(stop)
+    finally:
+        db.dispose()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,126 @@
+"""SQLAlchemy ORM models. Schema changes must ship with an Alembic migration."""
+
+import uuid
+from datetime import date, datetime
+from typing import Any
+
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    Date,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+    text,
+)
+from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+PROFILE_STATUSES = ("pending", "running", "ready", "insufficient_source", "failed", "superseded")
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Paper(Base):
+    """Canonical paper record. Factual fields come only from the metadata source (OpenAlex)."""
+
+    __tablename__ = "papers"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    openalex_id: Mapped[str] = mapped_column(String(32), unique=True)
+    doi: Mapped[str | None] = mapped_column(String(255))
+    title: Mapped[str] = mapped_column(Text)
+    title_key: Mapped[str] = mapped_column(String(512), index=True)
+    authors: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list)
+    publication_year: Mapped[int | None] = mapped_column(Integer)
+    publication_date: Mapped[date | None] = mapped_column(Date)
+    venue: Mapped[str | None] = mapped_column(Text)
+    abstract: Mapped[str | None] = mapped_column(Text)
+    topics: Mapped[list[str]] = mapped_column(JSONB, default=list)
+    source_url: Mapped[str] = mapped_column(Text)
+    open_access_url: Mapped[str | None] = mapped_column(Text)
+    is_open_access: Mapped[bool] = mapped_column(Boolean, default=False)
+    cited_by_count: Mapped[int] = mapped_column(Integer, default=0)
+    work_type: Mapped[str | None] = mapped_column(String(64))
+    language: Mapped[str | None] = mapped_column(String(16))
+    is_retracted: Mapped[bool] = mapped_column(Boolean, default=False)
+    metadata_source: Mapped[str] = mapped_column(String(32), default="openalex")
+    source_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    retrieved_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+    __table_args__ = (
+        Index("uq_papers_doi", "doi", unique=True, postgresql_where=text("doi IS NOT NULL")),
+    )
+
+
+class PaperProfile(Base):
+    """A versioned, cached AI profile for a paper. Doubles as the worker's job queue.
+
+    One row per (paper, generator_version, input_hash): re-running a search never
+    enqueues duplicate generation work, and changed inputs produce a new row.
+    """
+
+    __tablename__ = "paper_profiles"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    paper_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("papers.id", ondelete="CASCADE"), index=True
+    )
+    generator_version: Mapped[str] = mapped_column(String(32))
+    input_hash: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(24), default="pending")
+    source_basis: Mapped[str | None] = mapped_column(String(24))
+    provider: Mapped[str | None] = mapped_column(String(32))
+    model: Mapped[str | None] = mapped_column(String(64))
+    prompt_version: Mapped[str | None] = mapped_column(String(32))
+    content: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    grounding_report: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    error: Mapped[str | None] = mapped_column(Text)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    next_attempt_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    locked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "paper_id", "generator_version", "input_hash", name="uq_profile_paper_version_input"
+        ),
+        CheckConstraint(
+            "status IN ('pending','running','ready','insufficient_source','failed','superseded')",
+            name="ck_profile_status",
+        ),
+        Index("ix_profiles_queue", "status", "next_attempt_at"),
+    )
+
+
+class SearchLog(Base):
+    """What was served for a search, for later offline evaluation. Not linked to a user."""
+
+    __tablename__ = "search_logs"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    query: Mapped[str] = mapped_column(Text)
+    params: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    algorithm_version: Mapped[str] = mapped_column(String(32))
+    served_paper_ids: Mapped[list[str]] = mapped_column(JSONB)
+    source_total: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

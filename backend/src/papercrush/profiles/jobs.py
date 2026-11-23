@@ -1,0 +1,137 @@
+"""Postgres-backed job queue for profile generation, built on ``paper_profiles``.
+
+- enqueue: INSERT ... ON CONFLICT DO NOTHING on (paper, generator_version, input_hash),
+  so repeated searches never create duplicate work or regenerate cached profiles.
+- claim: SELECT ... FOR UPDATE SKIP LOCKED, so several workers never take the same job.
+- stale RUNNING jobs (crashed worker) are returned to PENDING after a timeout.
+"""
+
+import uuid
+from collections.abc import Iterable
+from datetime import UTC, datetime, timedelta
+
+from sqlalchemy import select, update
+from sqlalchemy.dialects.postgresql import distinct_on, insert
+from sqlalchemy.orm import Session
+
+from papercrush.models import Paper, PaperProfile
+from papercrush.profiles.generator import GenerationResult, compute_input_hash
+from papercrush.profiles.schema import (
+    GENERATOR_VERSION,
+    PROMPT_VERSION,
+    PaperSnapshot,
+    ProfileStatus,
+)
+
+
+def snapshot(paper: Paper) -> PaperSnapshot:
+    return PaperSnapshot(
+        paper_id=str(paper.id),
+        title=paper.title,
+        abstract=paper.abstract,
+        publication_year=paper.publication_year,
+        venue=paper.venue,
+        work_type=paper.work_type,
+        topics=list(paper.topics or []),
+    )
+
+
+def enqueue_profiles(session: Session, papers: Iterable[Paper], provider: str, model: str) -> int:
+    rows = [
+        {
+            "id": uuid.uuid4(),
+            "paper_id": p.id,
+            "generator_version": GENERATOR_VERSION,
+            "input_hash": compute_input_hash(snapshot(p), provider, model),
+            "status": ProfileStatus.PENDING.value,
+            "attempts": 0,
+        }
+        for p in papers
+    ]
+    if not rows:
+        return 0
+    stmt = (
+        insert(PaperProfile)
+        .values(rows)
+        .on_conflict_do_nothing(constraint="uq_profile_paper_version_input")
+        .returning(PaperProfile.id)
+    )
+    return len(session.execute(stmt).all())
+
+
+def latest_profiles(session: Session, paper_ids: list[uuid.UUID]) -> dict[uuid.UUID, PaperProfile]:
+    """Newest profile row of the current generator version for each paper."""
+    if not paper_ids:
+        return {}
+    stmt = (
+        select(PaperProfile)
+        .where(
+            PaperProfile.paper_id.in_(paper_ids),
+            PaperProfile.generator_version == GENERATOR_VERSION,
+        )
+        .ext(distinct_on(PaperProfile.paper_id))
+        .order_by(PaperProfile.paper_id, PaperProfile.created_at.desc())
+    )
+    return {p.paper_id: p for p in session.scalars(stmt)}
+
+
+def requeue_stale(session: Session, stale_after_s: int) -> int:
+    cutoff = datetime.now(UTC) - timedelta(seconds=stale_after_s)
+    result = session.execute(
+        update(PaperProfile)
+        .where(PaperProfile.status == ProfileStatus.RUNNING.value, PaperProfile.locked_at < cutoff)
+        .values(status=ProfileStatus.PENDING.value, locked_at=None)
+        .returning(PaperProfile.id)
+    )
+    return len(result.all())
+
+
+def claim_jobs(session: Session, batch_size: int) -> list[PaperProfile]:
+    now = datetime.now(UTC)
+    jobs = list(
+        session.scalars(
+            select(PaperProfile)
+            .where(
+                PaperProfile.status == ProfileStatus.PENDING.value,
+                PaperProfile.next_attempt_at <= now,
+            )
+            .order_by(PaperProfile.created_at)
+            .limit(batch_size)
+            .with_for_update(skip_locked=True)
+        )
+    )
+    for job in jobs:
+        job.status = ProfileStatus.RUNNING.value
+        job.locked_at = now
+        job.attempts += 1
+    return jobs
+
+
+def mark_complete(job: PaperProfile, result: GenerationResult) -> None:
+    job.status = result.status.value
+    job.content = result.card.model_dump(mode="json")
+    job.source_basis = result.source_basis.value
+    job.provider = result.provider
+    job.model = result.model
+    job.prompt_version = None if result.provider is None else PROMPT_VERSION
+    job.grounding_report = result.grounding_report
+    job.error = None
+    job.locked_at = None
+    job.completed_at = datetime.now(UTC)
+
+
+def mark_failed(job: PaperProfile, error: str, *, retryable: bool, max_attempts: int) -> None:
+    job.error = error[:2000]
+    job.locked_at = None
+    if retryable and job.attempts < max_attempts:
+        job.status = ProfileStatus.PENDING.value
+        job.next_attempt_at = datetime.now(UTC) + timedelta(seconds=30 * 2 ** (job.attempts - 1))
+    else:
+        job.status = ProfileStatus.FAILED.value
+        job.completed_at = datetime.now(UTC)
+
+
+def mark_superseded(job: PaperProfile) -> None:
+    job.status = ProfileStatus.SUPERSEDED.value
+    job.locked_at = None
+    job.completed_at = datetime.now(UTC)
