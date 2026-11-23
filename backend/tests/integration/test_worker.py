@@ -15,7 +15,7 @@ from papercrush.ingestion.openalex import OpenAlexClient
 from papercrush.models import PaperProfile
 from papercrush.profiles.generator import ProfileGenerator
 from papercrush.profiles.llm import ExtractiveProfileClient, LLMError
-from papercrush.profiles.schema import LLMProfileOutput, PaperSnapshot
+from papercrush.profiles.schema import LLMPersonalityOutput, PaperSnapshot
 from papercrush.worker import Worker
 from tests.factories import page, work
 
@@ -31,7 +31,7 @@ class FlakyLLM(ExtractiveProfileClient):
         self.retryable = retryable
         self.calls = 0
 
-    def generate_profile(self, paper: PaperSnapshot) -> LLMProfileOutput:
+    def generate_profile(self, paper: PaperSnapshot) -> LLMPersonalityOutput:
         self.calls += 1
         if self.calls <= self.failures:
             raise LLMError("boom", retryable=self.retryable)
@@ -65,12 +65,17 @@ def test_worker_generates_grounded_and_fallback_profiles(
     assert ready["status"] == "ready"
     assert ready["source_basis"] == "abstract_only"
     assert ready["provider"] == "extractive"
-    assert ready["card"]["about_me"]["evidence"][0]["source"] == "abstract"
+    personality = ready["personality"]
+    assert personality["about_me"]["evidence"][0]["source"] == "abstract"
+    assert personality["source_coverage"] == "abstract_only"
+    assert personality["interests"] == ["Natural Language Processing", "Attention"]
+    assert personality["model"] == "extractive-v2"
 
     fallback = client.get(f"/v1/papers/{without}").json()["profile"]
     assert fallback["status"] == "insufficient_source"
-    assert fallback["card"]["source_basis"] == "metadata_only"
-    assert fallback["card"]["main_contribution"] is None
+    assert fallback["personality"]["source_coverage"] == "metadata_only"
+    assert fallback["personality"]["verification_status"] == "metadata_only"
+    assert fallback["personality"]["biggest_flex"] is None
 
 
 def test_search_after_generation_serves_cached_profile_without_new_job(
@@ -121,7 +126,7 @@ def test_non_retryable_failure_is_final(client: TestClient, database: Database) 
     paper_id = str(job.paper_id)
     body = client.get(f"/v1/papers/{paper_id}").json()
     assert body["title"]  # paper still served with factual metadata
-    assert body["profile"]["status"] == "failed" and body["profile"]["card"] is None
+    assert body["profile"]["status"] == "failed" and body["profile"]["personality"] is None
 
 
 def test_stale_running_jobs_are_requeued(client: TestClient, database: Database) -> None:

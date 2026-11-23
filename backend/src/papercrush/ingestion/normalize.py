@@ -16,6 +16,7 @@ _WS_RE = re.compile(r"\s+")
 _DOI_RE = re.compile(r"^(?:https?://(?:dx\.)?doi\.org/|doi:)", re.IGNORECASE)
 MAX_TOPICS = 5
 MAX_AUTHORS = 100
+MAX_REFERENCES = 500
 
 
 def clean_text(value: Any) -> str | None:
@@ -178,4 +179,12 @@ def normalize_work(raw: dict[str, Any]) -> NormalizedPaper | None:
         language=language if isinstance(language, str) else None,
         is_retracted=bool(raw.get("is_retracted")),
         source_updated_at=_parse_datetime(raw.get("updated_date")),
+        referenced_work_ids=_referenced(raw.get("referenced_works")),
     )
+
+
+def _referenced(value: Any) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    ids = (normalize_openalex_id(v) for v in value)
+    return list(dict.fromkeys(i for i in ids if i))[:MAX_REFERENCES]

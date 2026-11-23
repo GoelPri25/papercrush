@@ -13,9 +13,11 @@ import uuid
 
 from papercrush.config import Settings, get_settings
 from papercrush.db import Database
+from papercrush.ingestion.openalex import client_from_settings
 from papercrush.logging_setup import configure_logging
 from papercrush.models import Paper, PaperProfile
 from papercrush.profiles import jobs
+from papercrush.profiles.family_tree import OpenAlexFamilyTree
 from papercrush.profiles.generator import ProfileGenerator, compute_input_hash
 from papercrush.profiles.llm import LLMError, build_llm_client
 
@@ -131,7 +133,9 @@ def main(argv: list[str] | None = None) -> None:
     settings = get_settings()
     configure_logging(settings.log_level, settings.log_json)
     db = Database(settings.database_url)
-    worker = Worker(db, ProfileGenerator(build_llm_client(settings)), settings)
+    openalex = client_from_settings(settings)
+    generator = ProfileGenerator(build_llm_client(settings), OpenAlexFamilyTree(openalex))
+    worker = Worker(db, generator, settings)
     try:
         if args.once:
             worker.run_once()
@@ -141,6 +145,7 @@ def main(argv: list[str] | None = None) -> None:
         signal.signal(signal.SIGINT, lambda *_: stop.set())
         worker.run_forever(stop)
     finally:
+        openalex.close()
         db.dispose()
 
 

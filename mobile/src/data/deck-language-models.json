@@ -1,0 +1,3098 @@
+{
+  "kind": "offline_snapshot",
+  "notice": "Offline snapshot of REAL papers retrieved from OpenAlex. Metadata and links are unmodified; personalities were produced by the extractive generator (verbatim abstract sentences, no LLM) and the family tree comes from OpenAlex citations.",
+  "query": "transformer language models",
+  "mode": "relevance",
+  "generated_at": "2026-11-23T15:59:52.983488+00:00",
+  "algorithm_version": "offline-snapshot-v1",
+  "result_count": 15,
+  "results": [
+    {
+      "id": "W2949603537",
+      "openalex_id": "W2949603537",
+      "doi": "10.18653/v1/w19-4808",
+      "title": "Analyzing the Structure of Attention in a Transformer Language Model",
+      "authors": [
+        {
+          "name": "Jesse Vig",
+          "orcid": "https://orcid.org/0009-0004-4863-4165"
+        },
+        {
+          "name": "Yonatan Belinkov",
+          "orcid": "https://orcid.org/0000-0002-6280-5045"
+        }
+      ],
+      "publication_year": 2019,
+      "venue": "BlackboxNLP Workshop on Analyzing and Interpreting Neural Networks for NLP (BlackboxNLP)",
+      "abstract": "The Transformer is a fully attention-based alternative to recurrent networks that has achieved state-of-the-art results across a range of NLP tasks. In this paper, we analyze the structure of attention in a Transformer language model, the GPT-2 small pretrained model. We visualize attention for individual instances and analyze the interaction between attention and syntax over a large corpus. We find that attention targets different parts of speech at different layer depths within the model, and that attention aligns with dependency relations most strongly in the middle layers. We also find that the deepest layers of the model capture the most distant relationships. Finally, we extract exemplar sentences that reveal highly specific patterns targeted by particular attention heads.",
+      "topics": [
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Explainable Artificial Intelligence (XAI)",
+        "attention mechanism",
+        "transformer models"
+      ],
+      "source_url": "https://doi.org/10.18653/v1/w19-4808",
+      "open_access_url": "https://www.aclweb.org/anthology/W19-4808.pdf",
+      "is_open_access": true,
+      "cited_by_count": 576,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2949603537",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2949603537",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:52.983551Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this paper, we analyze the structure of attention in a Transformer language model, the GPT-2 small pretrained model.",
+            "fact": "In this paper, we analyze the structure of attention in a Transformer language model, the GPT-2 small pretrained model.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this paper, we analyze the structure of attention in a Transformer language model, the GPT-2 small pretrained model."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "The Transformer is a fully attention-based alternative to recurrent networks that has achieved state-of-the-art results across a range of NLP tasks.",
+            "fact": "The Transformer is a fully attention-based alternative to recurrent networks that has achieved state-of-the-art results across a range of NLP tasks.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "The Transformer is a fully attention-based alternative to recurrent networks that has achieved state-of-the-art results across a range of NLP tasks."
+              }
+            ]
+          },
+          "interests": [
+            "Topic Modeling",
+            "Natural Language Processing Techniques",
+            "Explainable Artificial Intelligence (XAI)",
+            "attention mechanism",
+            "transformer models"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W2963341956",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2019,
+                "url": "https://doi.org/10.18653/v1/n19-1423",
+                "cited_by_count": 100828
+              },
+              {
+                "openalex_id": "W2896457183",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2018,
+                "url": "https://doi.org/10.48550/arxiv.1810.04805",
+                "cited_by_count": 83883
+              },
+              {
+                "openalex_id": "W2133564696",
+                "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+                "year": 2014,
+                "url": "https://doi.org/10.48550/arxiv.1409.0473",
+                "cited_by_count": 32237
+              },
+              {
+                "openalex_id": "W2787560479",
+                "title": "Deep Contextualized Word Representations",
+                "year": 2018,
+                "url": "https://doi.org/10.18653/v1/n18-1202",
+                "cited_by_count": 15737
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3006881356",
+                "title": "A Primer in BERTology: What We Know About How BERT Works",
+                "year": 2020,
+                "url": "https://doi.org/10.1162/tacl_a_00349",
+                "cited_by_count": 2521
+              },
+              {
+                "openalex_id": "W3091156754",
+                "title": "Rethinking Attention with Performers",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2009.14794",
+                "cited_by_count": 2350
+              },
+              {
+                "openalex_id": "W3117576675",
+                "title": "Transformer Feed-Forward Layers Are Key-Value Memories",
+                "year": 2021,
+                "url": "https://doi.org/10.18653/v1/2021.emnlp-main.446",
+                "cited_by_count": 1936
+              },
+              {
+                "openalex_id": "W4391855109",
+                "title": "A Review on Large Language Models: Architectures, Applications, Taxonomies, Open Issues and Challenges",
+                "year": 2024,
+                "url": "https://doi.org/10.1109/access.2024.3365742",
+                "cited_by_count": 1513
+              },
+              {
+                "openalex_id": "W3015575765",
+                "title": "Towards Faithfully Interpretable NLP Systems: How Should We Define and Evaluate Faithfulness?",
+                "year": 2020,
+                "url": "https://doi.org/10.18653/v1/2020.acl-main.386",
+                "cited_by_count": 1381
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques, transformer models; my abstract says: “In this paper, we analyze the structure of attention in a Transformer language model, the GPT-2 small pretrained model.”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques, transformer models"
+          },
+          {
+            "source": "abstract",
+            "quote": "In this paper, we analyze the structure of attention in a Transformer language model, the GPT-2 small pretrained model."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4386043297",
+      "openalex_id": "W4386043297",
+      "doi": "10.48550/arxiv.2308.09124",
+      "title": "Linearity of Relation Decoding in Transformer Language Models",
+      "authors": [
+        {
+          "name": "Evan J. Hernandez",
+          "orcid": "https://orcid.org/0009-0008-9587-2093"
+        },
+        {
+          "name": "Arnab Sen Sharma",
+          "orcid": "https://orcid.org/0000-0002-0407-6526"
+        },
+        {
+          "name": "Tal Haklay",
+          "orcid": null
+        },
+        {
+          "name": "Meng, Kevin",
+          "orcid": null
+        },
+        {
+          "name": "MARTIN P. WATTENBERG",
+          "orcid": "https://orcid.org/0000-0003-0904-4862"
+        },
+        {
+          "name": "Jacob Andreas",
+          "orcid": "https://orcid.org/0000-0002-3141-5845"
+        },
+        {
+          "name": "Yonatan Belinkov",
+          "orcid": "https://orcid.org/0000-0002-6280-5045"
+        },
+        {
+          "name": "David Bau",
+          "orcid": "https://orcid.org/0000-0003-1744-6765"
+        }
+      ],
+      "publication_year": 2024,
+      "venue": "International Conference on Learning Representations",
+      "abstract": "Much of the knowledge encoded in transformer language models (LMs) may be expressed in terms of relations: relations between words and their synonyms, entities and their attributes, etc. We show that, for a subset of relations, this computation is well-approximated by a single linear transformation on the subject representation. Linear relation representations may be obtained by constructing a first-order approximation to the LM from a single prompt, and they exist for a variety of factual, commonsense, and linguistic relations. However, we also identify many cases in which LM predictions capture relational knowledge accurately, but this knowledge is not linearly encoded in their representations. Our results thus reveal a simple, interpretable, but heterogeneously deployed knowledge representation strategy in transformer LMs.",
+      "topics": [
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Multimodal Machine Learning Applications",
+        "transformer language models",
+        "linear representations"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.2308.09124",
+      "open_access_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/2b6d7285306fe896fca9b2e9a02ff6ec-Paper-Conference.pdf",
+      "is_open_access": true,
+      "cited_by_count": 144,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4386043297",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4386043297",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:53.492175Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Much of the knowledge encoded in transformer language models (LMs) may be expressed in terms of relations: relations between words and their synonyms, entities and their attributes, etc.",
+            "fact": "Much of the knowledge encoded in transformer language models (LMs) may be expressed in terms of relations: relations between words and their synonyms, entities and their attributes, etc.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Much of the knowledge encoded in transformer language models (LMs) may be expressed in terms of relations: relations between words and their synonyms, entities and their attributes, etc."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Topic Modeling",
+            "Natural Language Processing Techniques",
+            "Multimodal Machine Learning Applications",
+            "transformer language models",
+            "linear representations"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, we also identify many cases in which LM predictions capture relational knowledge accurately, but this knowledge is not linearly encoded in their representations.",
+              "fact": "However, we also identify many cases in which LM predictions capture relational knowledge accurately, but this knowledge is not linearly encoded in their representations.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, we also identify many cases in which LM predictions capture relational knowledge accurately, but this knowledge is not linearly encoded in their representations."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2970971581",
+                "title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1912.01703",
+                "cited_by_count": 66845
+              },
+              {
+                "openalex_id": "W1614298861",
+                "title": "Efficient Estimation of Word Representations in Vector Space",
+                "year": 2013,
+                "url": "https://doi.org/10.48550/arxiv.1301.3781",
+                "cited_by_count": 44594
+              },
+              {
+                "openalex_id": "W1498436455",
+                "title": "Learning representations by back-propagating errors",
+                "year": 1986,
+                "url": "https://doi.org/10.1038/323533a0",
+                "cited_by_count": 41635
+              },
+              {
+                "openalex_id": "W4322718191",
+                "title": "LLaMA: Open and Efficient Foundation Language Models",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2302.13971",
+                "cited_by_count": 29912
+              },
+              {
+                "openalex_id": "W2081580037",
+                "title": "WordNet: a lexical database for English",
+                "year": 1995,
+                "url": "https://doi.org/10.1145/219717.219748",
+                "cited_by_count": 18454
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4388514540",
+                "title": "The Linear Representation Hypothesis and the Geometry of Large Language Models",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2311.03658",
+                "cited_by_count": 625
+              },
+              {
+                "openalex_id": "W4395065622",
+                "title": "Mechanistic Interpretability for AI Safety -- A Review",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2404.14082",
+                "cited_by_count": 567
+              },
+              {
+                "openalex_id": "W4387356388",
+                "title": "Language Models Represent Space and Time",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2310.02207",
+                "cited_by_count": 476
+              },
+              {
+                "openalex_id": "W4390572883",
+                "title": "A Comprehensive Study of Knowledge Editing for Large Language Models",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2401.01286",
+                "cited_by_count": 413
+              },
+              {
+                "openalex_id": "W4387946951",
+                "title": "Function Vectors in Large Language Models",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2310.15213",
+                "cited_by_count": 310
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques, transformer language models; my abstract says: “Much of the knowledge encoded in transformer language models (LMs) may be expressed in terms of relations: relations between words and their…”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques, transformer language models"
+          },
+          {
+            "source": "abstract",
+            "quote": "Much of the knowledge encoded in transformer language models (LMs) may be expressed in terms of relations: relations between words and their synonyms, entities and their attributes, etc."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2973049837",
+      "openalex_id": "W2973049837",
+      "doi": "10.48550/arxiv.1909.05858",
+      "title": "CTRL: A Conditional Transformer Language Model for Controllable Generation",
+      "authors": [
+        {
+          "name": "Nitish Shirish Keskar",
+          "orcid": "https://orcid.org/0000-0002-2223-8496"
+        },
+        {
+          "name": "McCann, Bryan",
+          "orcid": null
+        },
+        {
+          "name": "Lav R. Varshney",
+          "orcid": "https://orcid.org/0000-0003-2798-5308"
+        },
+        {
+          "name": "Caiming Xiong",
+          "orcid": "https://orcid.org/0000-0003-0349-8628"
+        },
+        {
+          "name": "Richard Socher",
+          "orcid": "https://orcid.org/0000-0002-3577-639X"
+        }
+      ],
+      "publication_year": 2019,
+      "venue": "arXiv (Cornell University)",
+      "abstract": "Large-scale language models show promising text generation capabilities, but users cannot easily control particular aspects of the generated text. We release CTRL, a 1.63 billion-parameter conditional transformer language model, trained to condition on control codes that govern style, content, and task-specific behavior. Control codes were derived from structure that naturally co-occurs with raw text, preserving the advantages of unsupervised learning while providing more explicit control over text generation. These codes also allow CTRL to predict which parts of the training data are most likely given a sequence. This provides a potential method for analyzing large amounts of data via model-based source attribution. We have released multiple full-sized, pretrained versions of CTRL at https://github.com/salesforce/ctrl.",
+      "topics": [
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Generative Adversarial Networks and Image Synthesis",
+        "controllable text generation",
+        "control codes"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.1909.05858",
+      "open_access_url": "https://arxiv.org/pdf/1909.05858",
+      "is_open_access": true,
+      "cited_by_count": 1737,
+      "work_type": "preprint",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2973049837",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2973049837",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:54.085813Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Large-scale language models show promising text generation capabilities, but users cannot easily control particular aspects of the generated text.",
+            "fact": "Large-scale language models show promising text generation capabilities, but users cannot easily control particular aspects of the generated text.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Large-scale language models show promising text generation capabilities, but users cannot easily control particular aspects of the generated text."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Topic Modeling",
+            "Natural Language Processing Techniques",
+            "Generative Adversarial Networks and Image Synthesis",
+            "controllable text generation",
+            "control codes"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2194775991",
+                "title": "Deep Residual Learning for Image Recognition",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.90",
+                "cited_by_count": 292680
+              },
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W1522301498",
+                "title": "Adam: A Method for Stochastic Optimization",
+                "year": 2014,
+                "url": "https://doi.org/10.48550/arxiv.1412.6980",
+                "cited_by_count": 123922
+              },
+              {
+                "openalex_id": "W2896457183",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2018,
+                "url": "https://doi.org/10.48550/arxiv.1810.04805",
+                "cited_by_count": 83883
+              },
+              {
+                "openalex_id": "W1959608418",
+                "title": "Auto-Encoding Variational Bayes",
+                "year": 2013,
+                "url": "https://doi.org/10.48550/arxiv.1312.6114",
+                "cited_by_count": 45017
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2981852735",
+                "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1910.10683",
+                "cited_by_count": 31859
+              },
+              {
+                "openalex_id": "W3177813494",
+                "title": "Evaluating Large Language Models Trained on Code",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2107.03374",
+                "cited_by_count": 15450
+              },
+              {
+                "openalex_id": "W3195577433",
+                "title": "On the Opportunities and Risks of Foundation Models",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2108.07258",
+                "cited_by_count": 12443
+              },
+              {
+                "openalex_id": "W4226278401",
+                "title": "Training language models to follow instructions with human feedback",
+                "year": 2022,
+                "url": "https://doi.org/10.48550/arxiv.2203.02155",
+                "cited_by_count": 11081
+              },
+              {
+                "openalex_id": "W3185341429",
+                "title": "Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing",
+                "year": 2023,
+                "url": "https://doi.org/10.1145/3560815",
+                "cited_by_count": 8299
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques; my abstract says: “We release CTRL, a 1.63 billion-parameter conditional transformer language model, trained to condition on control codes that govern style, content, and task-specific…”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques"
+          },
+          {
+            "source": "abstract",
+            "quote": "We release CTRL, a 1.63 billion-parameter conditional transformer language model, trained to condition on control codes that govern style, content, and task-specific behavior."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4229005866",
+      "openalex_id": "W4229005866",
+      "doi": "10.48550/arxiv.2205.01068",
+      "title": "OPT: Open Pre-trained Transformer Language Models",
+      "authors": [
+        {
+          "name": "Zhang, Susan",
+          "orcid": null
+        },
+        {
+          "name": "Roller, Stephen",
+          "orcid": null
+        },
+        {
+          "name": "Goyal, Naman",
+          "orcid": null
+        },
+        {
+          "name": "Mikel Artetxe",
+          "orcid": null
+        },
+        {
+          "name": "Moya Chen",
+          "orcid": null
+        },
+        {
+          "name": "Shuohui Chen",
+          "orcid": "https://orcid.org/0000-0002-1006-2964"
+        },
+        {
+          "name": "Christopher Dewan",
+          "orcid": null
+        },
+        {
+          "name": "Mona Diab",
+          "orcid": "https://orcid.org/0000-0002-7696-1436"
+        },
+        {
+          "name": "Xian Li",
+          "orcid": "https://orcid.org/0000-0001-5714-3940"
+        },
+        {
+          "name": "Xi Victoria Lin",
+          "orcid": null
+        },
+        {
+          "name": "Todor Mihaylov",
+          "orcid": null
+        },
+        {
+          "name": "Myle Ott",
+          "orcid": null
+        },
+        {
+          "name": "Sam Shleifer",
+          "orcid": null
+        },
+        {
+          "name": "Kurt Shuster",
+          "orcid": null
+        },
+        {
+          "name": "Daniel Simig",
+          "orcid": null
+        },
+        {
+          "name": "Punit Singh Koura",
+          "orcid": null
+        },
+        {
+          "name": "Anjali Sridhar",
+          "orcid": null
+        },
+        {
+          "name": "Tianlu Wang",
+          "orcid": "https://orcid.org/0000-0002-7480-9705"
+        },
+        {
+          "name": "Luke Zettlemoyer",
+          "orcid": "https://orcid.org/0009-0008-8296-0764"
+        }
+      ],
+      "publication_year": 2022,
+      "venue": "arXiv (Cornell University)",
+      "abstract": "Large language models, which are often trained for hundreds of thousands of compute days, have shown remarkable capabilities for zero- and few-shot learning. Given their computational cost, these models are difficult to replicate without significant capital. For the few that are available through APIs, no access is granted to the full model weights, making them difficult to study. We present Open Pre-trained Transformers (OPT), a suite of decoder-only pre-trained transformers ranging from 125M to 175B parameters, which we aim to fully and responsibly share with interested researchers. We show that OPT-175B is comparable to GPT-3, while requiring only 1/7th the carbon footprint to develop. We are also releasing our logbook detailing the infrastructure challenges we faced, along with code for experimenting with all of the released models.",
+      "topics": [
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Domain Adaptation and Few-Shot Learning",
+        "OPT",
+        "decoder-only models"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.2205.01068",
+      "open_access_url": "https://arxiv.org/pdf/2205.01068",
+      "is_open_access": true,
+      "cited_by_count": 5888,
+      "work_type": "preprint",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4229005866",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4229005866",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:54.706156Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "We present Open Pre-trained Transformers (OPT), a suite of decoder-only pre-trained transformers ranging from 125M to 175B parameters, which we aim to fully and responsibly share with interested researchers.",
+            "fact": "We present Open Pre-trained Transformers (OPT), a suite of decoder-only pre-trained transformers ranging from 125M to 175B parameters, which we aim to fully and responsibly share with interested researchers.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We present Open Pre-trained Transformers (OPT), a suite of decoder-only pre-trained transformers ranging from 125M to 175B parameters, which we aim to fully and responsibly share with interested researchers."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Topic Modeling",
+            "Natural Language Processing Techniques",
+            "Domain Adaptation and Few-Shot Learning",
+            "OPT",
+            "decoder-only models"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2194775991",
+                "title": "Deep Residual Learning for Image Recognition",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.90",
+                "cited_by_count": 292680
+              },
+              {
+                "openalex_id": "W2965373594",
+                "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1907.11692",
+                "cited_by_count": 41966
+              },
+              {
+                "openalex_id": "W2981852735",
+                "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1910.10683",
+                "cited_by_count": 31859
+              },
+              {
+                "openalex_id": "W3098425262",
+                "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+                "year": 2020,
+                "url": "https://openalex.org/W3098425262",
+                "cited_by_count": 19976
+              },
+              {
+                "openalex_id": "W3133702157",
+                "title": "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜",
+                "year": 2021,
+                "url": "https://doi.org/10.1145/3442188.3445922",
+                "cited_by_count": 15368
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4327810158",
+                "title": "GPT-4 Technical Report",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2303.08774",
+                "cited_by_count": 56700
+              },
+              {
+                "openalex_id": "W4322718191",
+                "title": "LLaMA: Open and Efficient Foundation Language Models",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2302.13971",
+                "cited_by_count": 29912
+              },
+              {
+                "openalex_id": "W4384918448",
+                "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2307.09288",
+                "cited_by_count": 23150
+              },
+              {
+                "openalex_id": "W4387321091",
+                "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+                "year": 2023,
+                "url": "https://doi.org/10.1145/3600006.3613165",
+                "cited_by_count": 11194
+              },
+              {
+                "openalex_id": "W7133231369",
+                "title": "Large Language Models Are Zero-Shot Reasoners",
+                "year": 2022,
+                "url": "https://doi.org/10.52202/068431-1613",
+                "cited_by_count": 10123
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques; my abstract says: “Large language models, which are often trained for hundreds of thousands of compute days, have shown remarkable capabilities for zero- and few-shot…”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques"
+          },
+          {
+            "source": "abstract",
+            "quote": "Large language models, which are often trained for hundreds of thousands of compute days, have shown remarkable capabilities for zero- and few-shot learning."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3098136301",
+      "openalex_id": "W3098136301",
+      "doi": "10.18653/v1/2020.emnlp-main.748",
+      "title": "On Extractive and Abstractive Neural Document Summarization with Transformer Language Models",
+      "authors": [
+        {
+          "name": "Jonathan Pilault",
+          "orcid": null
+        },
+        {
+          "name": "Raymond Li",
+          "orcid": null
+        },
+        {
+          "name": "Sandeep Subramanian",
+          "orcid": null
+        },
+        {
+          "name": "Christopher Pal",
+          "orcid": "https://orcid.org/0000-0001-6534-2114"
+        }
+      ],
+      "publication_year": 2020,
+      "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "abstract": "We present a method to produce abstractive summaries of long documents that exceed several thousand words via neural abstractive summarization. We perform a simple extractive step before generating a summary, which is then used to condition the transformer language model on relevant information before being tasked with generating a summary. We also show that this approach produces more abstractive summaries compared to prior work that employs a copy mechanism while still achieving higher ROUGE scores. We provide extensive comparisons with strong baseline methods, prior state of the art work as well as multiple variants of our approach including those using only transformers, only extractive techniques and combinations of the two. We examine these models using four different summarization tasks and datasets: arXiv papers, PubMed papers, the Newsroom and BigPatent datasets. We find that transformer based methods produce summaries with fewer n-gram copies, leading to n-gram copying statistics that are more similar to human generated abstracts. We include a human evaluation, finding that transformers are ranked highly for coherence and fluency, but purely extractive methods score higher for informativeness and relevance. We hope that these architectures and experiments may serve as strong points of comparison for future work. Note: The abstract above was collaboratively written by the authors and one of the models presented in this paper based on an earlier draft of this paper.",
+      "topics": [
+        "Topic Modeling",
+        "Advanced Text Analysis Techniques",
+        "Natural Language Processing Techniques",
+        "abstractive summarization",
+        "extractive summarization"
+      ],
+      "source_url": "https://doi.org/10.18653/v1/2020.emnlp-main.748",
+      "open_access_url": "https://www.aclweb.org/anthology/2020.emnlp-main.748.pdf",
+      "is_open_access": true,
+      "cited_by_count": 292,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3098136301",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3098136301",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:55.798286Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "We present a method to produce abstractive summaries of long documents that exceed several thousand words via neural abstractive summarization.",
+            "fact": "We present a method to produce abstractive summaries of long documents that exceed several thousand words via neural abstractive summarization.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We present a method to produce abstractive summaries of long documents that exceed several thousand words via neural abstractive summarization."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "We also show that this approach produces more abstractive summaries compared to prior work that employs a copy mechanism while still achieving higher ROUGE scores.",
+            "fact": "We also show that this approach produces more abstractive summaries compared to prior work that employs a copy mechanism while still achieving higher ROUGE scores.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We also show that this approach produces more abstractive summaries compared to prior work that employs a copy mechanism while still achieving higher ROUGE scores."
+              }
+            ]
+          },
+          "interests": [
+            "Topic Modeling",
+            "Advanced Text Analysis Techniques",
+            "Natural Language Processing Techniques",
+            "abstractive summarization",
+            "extractive summarization"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "We provide extensive comparisons with strong baseline methods, prior state of the art work as well as multiple variants of our approach including those using only transformers, only extractive techniques and combinations of the two.",
+              "fact": "We provide extensive comparisons with strong baseline methods, prior state of the art work as well as multiple variants of our approach including those using only transformers, only extractive techniques and combinations of the two.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "We provide extensive comparisons with strong baseline methods, prior state of the art work as well as multiple variants of our approach including those using only transformers, only extractive techniques and combinations of the two."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [
+            {
+              "text": "We hope that these architectures and experiments may serve as strong points of comparison for future work.",
+              "fact": "We hope that these architectures and experiments may serve as strong points of comparison for future work.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "We hope that these architectures and experiments may serve as strong points of comparison for future work."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W2064675550",
+                "title": "Long Short-Term Memory",
+                "year": 1997,
+                "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+                "cited_by_count": 134075
+              },
+              {
+                "openalex_id": "W2963341956",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2019,
+                "url": "https://doi.org/10.18653/v1/n19-1423",
+                "cited_by_count": 100828
+              },
+              {
+                "openalex_id": "W2896457183",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2018,
+                "url": "https://doi.org/10.48550/arxiv.1810.04805",
+                "cited_by_count": 83883
+              },
+              {
+                "openalex_id": "W2133564696",
+                "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+                "year": 2014,
+                "url": "https://doi.org/10.48550/arxiv.1409.0473",
+                "cited_by_count": 32237
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3015468748",
+                "title": "Longformer: The Long-Document Transformer",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2004.05150",
+                "cited_by_count": 7716
+              },
+              {
+                "openalex_id": "W3045733172",
+                "title": "Big Bird: Transformers for Longer Sequences",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2007.14062",
+                "cited_by_count": 3828
+              },
+              {
+                "openalex_id": "W2996264288",
+                "title": "PEGASUS: Pre-training with Extracted Gap-sentences for Abstractive Summarization",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1912.08777",
+                "cited_by_count": 1505
+              },
+              {
+                "openalex_id": "W3170490008",
+                "title": "Efficient Attentions for Long Document Summarization",
+                "year": 2021,
+                "url": "https://doi.org/10.18653/v1/2021.naacl-main.112",
+                "cited_by_count": 552
+              },
+              {
+                "openalex_id": "W3208821253",
+                "title": "Pretrained Transformers for Text Ranking: BERT and Beyond",
+                "year": 2021,
+                "url": "https://doi.org/10.2200/s01123ed1v01y202108hlt053",
+                "cited_by_count": 453
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques; my abstract says: “We perform a simple extractive step before generating a summary, which is then used to condition the transformer language model on relevant…”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques"
+          },
+          {
+            "source": "abstract",
+            "quote": "We perform a simple extractive step before generating a summary, which is then used to condition the transformer language model on relevant information before being tasked with generating a summary."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3174281149",
+      "openalex_id": "W3174281149",
+      "doi": "10.18653/v1/2021.acl-long.289",
+      "title": "Structural Guidance for Transformer Language Models",
+      "authors": [
+        {
+          "name": "Peng Qian",
+          "orcid": "https://orcid.org/0000-0002-6916-3057"
+        },
+        {
+          "name": "Tahira Naseem",
+          "orcid": "https://orcid.org/0009-0009-0603-2760"
+        },
+        {
+          "name": "Roger Lévy",
+          "orcid": "https://orcid.org/0000-0002-4493-8864"
+        },
+        {
+          "name": "Ramón Fernández Astudillo",
+          "orcid": "https://orcid.org/0000-0001-9443-2346"
+        }
+      ],
+      "publication_year": 2021,
+      "venue": null,
+      "abstract": "Transformer-based language models pre-trained on large amounts of text data have proven remarkably successful in learning generic transferable linguistic representations. Here we study whether structural guidance leads to more human-like systematic linguistic generalization in Transformer language models without resorting to pre-training on very large amounts of data. We explore two general ideas. The “Generative Parsing” idea jointly models the incremental parse and word sequence as part of the same sequence modeling task. The “Structural Scaffold” idea guides the language model’s representation via additional structure loss that separately predicts the incremental constituency parse. We train the proposed models along with a vanilla Transformer language model baseline on a 14 million-token and a 46 million-token subset of the BLLIP dataset, and evaluate models’ syntactic generalization performances on SG Test Suites and sized BLiMP. Experiment results across two benchmarks suggest converging evidence that generative structural supervisions can induce more robust and humanlike linguistic generalization in Transformer language models without the need for data intensive pre-training.",
+      "topics": [
+        "Natural Language Processing Techniques",
+        "Topic Modeling",
+        "Syntax, Semantics, Linguistic Variation",
+        "structural guidance",
+        "transformer language models"
+      ],
+      "source_url": "https://doi.org/10.18653/v1/2021.acl-long.289",
+      "open_access_url": "https://aclanthology.org/2021.acl-long.289.pdf",
+      "is_open_access": true,
+      "cited_by_count": 42,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3174281149",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3174281149",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:56.330627Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Transformer-based language models pre-trained on large amounts of text data have proven remarkably successful in learning generic transferable linguistic representations.",
+            "fact": "Transformer-based language models pre-trained on large amounts of text data have proven remarkably successful in learning generic transferable linguistic representations.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Transformer-based language models pre-trained on large amounts of text data have proven remarkably successful in learning generic transferable linguistic representations."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Natural Language Processing Techniques",
+            "Topic Modeling",
+            "Syntax, Semantics, Linguistic Variation",
+            "structural guidance",
+            "transformer language models"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W2064675550",
+                "title": "Long Short-Term Memory",
+                "year": 1997,
+                "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+                "cited_by_count": 134075
+              },
+              {
+                "openalex_id": "W2963341956",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2019,
+                "url": "https://doi.org/10.18653/v1/n19-1423",
+                "cited_by_count": 100828
+              },
+              {
+                "openalex_id": "W3030163527",
+                "title": "Language Models are Few-Shot Learners",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2005.14165",
+                "cited_by_count": 63280
+              },
+              {
+                "openalex_id": "W2979826702",
+                "title": "Transformers: State-of-the-Art Natural Language Processing",
+                "year": 2020,
+                "url": "https://doi.org/10.18653/v1/2020.emnlp-demos.6",
+                "cited_by_count": 17766
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4387782510",
+                "title": "A taxonomy and review of generalization research in NLP",
+                "year": 2023,
+                "url": "https://doi.org/10.1038/s42256-023-00729-y",
+                "cited_by_count": 247
+              },
+              {
+                "openalex_id": "W4310854123",
+                "title": "Transformer Grammars: Augmenting Transformer Language Models with Syntactic Inductive Biases at Scale",
+                "year": 2022,
+                "url": "https://doi.org/10.1162/tacl_a_00526",
+                "cited_by_count": 80
+              },
+              {
+                "openalex_id": "W3208413651",
+                "title": "Structure-aware Fine-tuning of Sequence-to-sequence Transformers for Transition-based AMR Parsing",
+                "year": 2021,
+                "url": "https://doi.org/10.18653/v1/2021.emnlp-main.507",
+                "cited_by_count": 67
+              },
+              {
+                "openalex_id": "W4389223002",
+                "title": "Contemporary Approaches in Evolving Language Models",
+                "year": 2023,
+                "url": "https://doi.org/10.3390/app132312901",
+                "cited_by_count": 48
+              },
+              {
+                "openalex_id": "W4385569721",
+                "title": "Incorporating Distributions of Discourse Structure for Long Document Abstractive Summarization",
+                "year": 2023,
+                "url": "https://doi.org/10.18653/v1/2023.acl-long.306",
+                "cited_by_count": 39
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques, transformer language models; my abstract says: “Transformer-based language models pre-trained on large amounts of text data have proven remarkably successful in learning generic transferable linguistic representations.”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques, transformer language models"
+          },
+          {
+            "source": "abstract",
+            "quote": "Transformer-based language models pre-trained on large amounts of text data have proven remarkably successful in learning generic transferable linguistic representations."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W7131791867",
+      "openalex_id": "W7131791867",
+      "doi": "10.63317/2y5o98mk2z5m",
+      "title": "A Family of Pretrained Transformer Language Models for Russian",
+      "authors": [
+        {
+          "name": "Dmitry Zmitrovich",
+          "orcid": null
+        },
+        {
+          "name": "Aleksandr Abramov",
+          "orcid": null
+        },
+        {
+          "name": "Андрей Калмыков",
+          "orcid": null
+        },
+        {
+          "name": "Vitaly Kadulin",
+          "orcid": null
+        },
+        {
+          "name": "Maria Tikhonova",
+          "orcid": null
+        },
+        {
+          "name": "Ekaterina Taktasheva",
+          "orcid": null
+        },
+        {
+          "name": "Danil Astafurov",
+          "orcid": null
+        },
+        {
+          "name": "Mark Baushenko",
+          "orcid": null
+        },
+        {
+          "name": "Artem Snegirev",
+          "orcid": null
+        },
+        {
+          "name": "Tatiana Shavrina",
+          "orcid": "https://orcid.org/0000-0002-6976-0185"
+        },
+        {
+          "name": "Sergei Markov",
+          "orcid": "https://orcid.org/0000-0002-0036-8214"
+        },
+        {
+          "name": "Vladislav Mikhailov",
+          "orcid": null
+        },
+        {
+          "name": "Alena Fenogenova",
+          "orcid": "https://orcid.org/0000-0003-3139-1668"
+        }
+      ],
+      "publication_year": 2024,
+      "venue": "Language Resources and Evaluation Conference (LREC)",
+      "abstract": "Transformer language models (LMs) are fundamental to NLP research methodologies and applications in various languages.However, developing such models specifically for the Russian language has received little attention.This paper introduces a collection of 13 Russian Transformer LMs, which spans encoder (ruBERT, ruRoBERTa, ruELECTRA), decoder (ruGPT-3), and encoder-decoder (ruT5, FRED-T5) architectures.We provide a report on the model architecture design and pretraining, and the results of evaluating their generalization abilities on Russian language understanding and generation datasets and benchmarks.By pretraining and releasing these specialized Transformer LMs, we aim to broaden the scope of the NLP research directions and enable the development of industrial solutions for the Russian language.",
+      "topics": [
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Multimodal Machine Learning Applications",
+        "Russian language",
+        "pre-trained language models"
+      ],
+      "source_url": "https://doi.org/10.63317/2y5o98mk2z5m",
+      "open_access_url": "http://www.lrec-conf.org/proceedings/lrec-coling-2024/pdf/2024.main-1.45.pdf",
+      "is_open_access": true,
+      "cited_by_count": 127,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W7131791867",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W7131791867",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:56.873848Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Transformer language models (LMs) are fundamental to NLP research methodologies and applications in various languages.However, developing such models specifically for the Russian language has received little attention.This paper introduces a collection of 13 Russian Transformer LMs, which spans encoder (ruBERT,…",
+            "fact": "Transformer language models (LMs) are fundamental to NLP research methodologies and applications in various languages.However, developing such models specifically for the Russian language has received little attention.This paper introduces a collection of 13 Russian Transformer LMs, which spans encoder (ruBERT, ruRoBERTa, ruELECTRA), decoder (ruGPT-3), and encoder-decoder (ruT5, FRED-T5) architect",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Transformer language models (LMs) are fundamental to NLP research methodologies and applications in various languages.However, developing such models specifically for the Russian language has received little attention.This paper introduces a collection of 13 Russian Transformer LMs, which spans encoder (ruBERT, ruRoBERTa, ruELECTRA), decoder (ruGPT-3), and encoder-decoder (ruT5, FRED-T5) architectures.We provide a report on the model architecture design and pretraining, and the results of evaluating their generalization abilities on Russian language understanding and generation datasets and benchmarks.By pretraining and releasing these specialized Transformer LMs, we aim to broaden the scope of the NLP research directions and enable the development of industrial solutions for the Russian l"
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Topic Modeling",
+            "Natural Language Processing Techniques",
+            "Multimodal Machine Learning Applications",
+            "Russian language",
+            "pre-trained language models"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2963341956",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2019,
+                "url": "https://doi.org/10.18653/v1/n19-1423",
+                "cited_by_count": 100828
+              },
+              {
+                "openalex_id": "W4327810158",
+                "title": "GPT-4 Technical Report",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2303.08774",
+                "cited_by_count": 56700
+              },
+              {
+                "openalex_id": "W2965373594",
+                "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1907.11692",
+                "cited_by_count": 41966
+              },
+              {
+                "openalex_id": "W2101105183",
+                "title": "BLEU: a method for automatic evaluation of machine translation",
+                "year": 2001,
+                "url": "https://doi.org/10.3115/1073083.1073135",
+                "cited_by_count": 34399
+              },
+              {
+                "openalex_id": "W2981852735",
+                "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1910.10683",
+                "cited_by_count": 31859
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4391494850",
+                "title": "mGPT: Few-Shot Learners Go Multilingual",
+                "year": 2024,
+                "url": "https://doi.org/10.1162/tacl_a_00633",
+                "cited_by_count": 278
+              },
+              {
+                "openalex_id": "W4402671598",
+                "title": "MERA: A Comprehensive LLM Evaluation in Russian",
+                "year": 2024,
+                "url": "https://doi.org/10.18653/v1/2024.acl-long.534",
+                "cited_by_count": 77
+              },
+              {
+                "openalex_id": "W4411119637",
+                "title": "The Russian-focused embedders’ exploration: ruMTEB benchmark and Russian embedding model design",
+                "year": 2025,
+                "url": "https://doi.org/10.18653/v1/2025.naacl-long.12",
+                "cited_by_count": 46
+              },
+              {
+                "openalex_id": "W4404782734",
+                "title": "RuBLiMP: Russian Benchmark of Linguistic Minimal Pairs",
+                "year": 2024,
+                "url": "https://doi.org/10.18653/v1/2024.emnlp-main.522",
+                "cited_by_count": 45
+              },
+              {
+                "openalex_id": "W4412888495",
+                "title": "McBE: A Multi-task Chinese Bias Evaluation Benchmark for Large Language Models",
+                "year": 2025,
+                "url": "https://doi.org/10.18653/v1/2025.findings-acl.313",
+                "cited_by_count": 35
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques, Russian language; my abstract says: “Transformer language models (LMs) are fundamental to NLP research methodologies and applications in various languages.However, developing such models specifically for the Russian…”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques, Russian language"
+          },
+          {
+            "source": "abstract",
+            "quote": "Transformer language models (LMs) are fundamental to NLP research methodologies and applications in various languages.However, developing such models specifically for the Russian language has received little attention.This paper introduces a collection of 13 Russian Transformer LMs, which spans encoder (ruBERT, ruRoBERTa, ruELECTRA), decoder (ruGPT-3), and encoder-decoder (ruT5, FRED-T5) architectures.We provide a report on the model architecture design and pretraining, and the results of evaluating their generalization abilities on Russian language understanding and generation datasets and benchmarks.By pretraining and releasing these specialized Transformer LMs, we aim to broaden the scope of the NLP research directions and enable the development of industrial solutions for the Russian"
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3097821138",
+      "openalex_id": "W3097821138",
+      "doi": "10.48550/arxiv.2011.02323",
+      "title": "Indic-Transformers: An Analysis of Transformer Language Models for Indian Languages",
+      "authors": [
+        {
+          "name": "Kushal Jain",
+          "orcid": "https://orcid.org/0000-0001-7259-976X"
+        },
+        {
+          "name": "Deshpande, Adwait",
+          "orcid": null
+        },
+        {
+          "name": "Kumar Shridhar",
+          "orcid": null
+        },
+        {
+          "name": "Felix Laumann",
+          "orcid": "https://orcid.org/0000-0002-2822-6517"
+        },
+        {
+          "name": "Ayushman Dash",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2020,
+      "venue": "arXiv (Cornell University)",
+      "abstract": "Language models based on the Transformer architecture have achieved state-of-the-art performance on a wide range of NLP tasks such as text classification, question-answering, and token classification. However, this performance is usually tested and reported on high-resource languages, like English, French, Spanish, and German. Indian languages, on the other hand, are underrepresented in such benchmarks. Despite some Indian languages being included in training multilingual Transformer models, they have not been the primary focus of such work. In order to evaluate the performance on Indian languages specifically, we analyze these language models through extensive experiments on multiple downstream tasks in Hindi, Bengali, and Telugu language. Here, we compare the efficacy of fine-tuning model parameters of pre-trained models against that of training a language model from scratch. Moreover, we empirically argue against the strict dependency between the dataset size and model performance, but rather encourage task-specific model and method selection. We achieve state-of-the-art performance on Hindi and Bengali languages for text classification task. Finally, we present effective strategies for handling the modeling of Indian languages and we release our model checkpoints for the community : https://huggingface.co/neuralspace-reverie.",
+      "topics": [
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Domain Adaptation and Few-Shot Learning",
+        "transformer language models",
+        "Indian languages"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.2011.02323",
+      "open_access_url": "https://arxiv.org/pdf/2011.02323",
+      "is_open_access": true,
+      "cited_by_count": 71,
+      "work_type": "preprint",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3097821138",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3097821138",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:57.494112Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Finally, we present effective strategies for handling the modeling of Indian languages and we release our model checkpoints for the community : https://huggingface.co/neuralspace-reverie.",
+            "fact": "Finally, we present effective strategies for handling the modeling of Indian languages and we release our model checkpoints for the community : https://huggingface.co/neuralspace-reverie.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Finally, we present effective strategies for handling the modeling of Indian languages and we release our model checkpoints for the community : https://huggingface.co/neuralspace-reverie."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Language models based on the Transformer architecture have achieved state-of-the-art performance on a wide range of NLP tasks such as text classification, question-answering, and token classification.",
+            "fact": "Language models based on the Transformer architecture have achieved state-of-the-art performance on a wide range of NLP tasks such as text classification, question-answering, and token classification.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Language models based on the Transformer architecture have achieved state-of-the-art performance on a wide range of NLP tasks such as text classification, question-answering, and token classification."
+              }
+            ]
+          },
+          "interests": [
+            "Topic Modeling",
+            "Natural Language Processing Techniques",
+            "Domain Adaptation and Few-Shot Learning",
+            "transformer language models",
+            "Indian languages"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "Moreover, we empirically argue against the strict dependency between the dataset size and model performance, but rather encourage task-specific model and method selection.",
+              "fact": "Moreover, we empirically argue against the strict dependency between the dataset size and model performance, but rather encourage task-specific model and method selection.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Moreover, we empirically argue against the strict dependency between the dataset size and model performance, but rather encourage task-specific model and method selection."
+                }
+              ],
+              "kind": "architectural"
+            },
+            {
+              "text": "We achieve state-of-the-art performance on Hindi and Bengali languages for text classification task.",
+              "fact": "We achieve state-of-the-art performance on Hindi and Bengali languages for text classification task.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "We achieve state-of-the-art performance on Hindi and Bengali languages for text classification task."
+                }
+              ],
+              "kind": "experimental"
+            }
+          ],
+          "red_flags": [
+            {
+              "text": "However, this performance is usually tested and reported on high-resource languages, like English, French, Spanish, and German.",
+              "fact": "However, this performance is usually tested and reported on high-resource languages, like English, French, Spanish, and German.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, this performance is usually tested and reported on high-resource languages, like English, French, Spanish, and German."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W2064675550",
+                "title": "Long Short-Term Memory",
+                "year": 1997,
+                "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+                "cited_by_count": 134075
+              },
+              {
+                "openalex_id": "W2963341956",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2019,
+                "url": "https://doi.org/10.18653/v1/n19-1423",
+                "cited_by_count": 100828
+              },
+              {
+                "openalex_id": "W2896457183",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2018,
+                "url": "https://doi.org/10.48550/arxiv.1810.04805",
+                "cited_by_count": 83883
+              },
+              {
+                "openalex_id": "W2965373594",
+                "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1907.11692",
+                "cited_by_count": 41966
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4281690148",
+                "title": "Beyond the Imitation Game: Quantifying and extrapolating the capabilities of language models",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2206.04615",
+                "cited_by_count": 2192
+              },
+              {
+                "openalex_id": "W7113318674",
+                "title": "Beyond the Imitation Game: Quantifying and extrapolating the capabilities of language models",
+                "year": 2023,
+                "url": "https://openalex.org/W7113318674",
+                "cited_by_count": 741
+              },
+              {
+                "openalex_id": "W4309803833",
+                "title": "L3Cube-HindBERT and DevBERT: Pre-Trained BERT Transformer models for Devanagari based Hindi and Marathi Languages",
+                "year": 2022,
+                "url": "https://doi.org/10.48550/arxiv.2211.11418",
+                "cited_by_count": 108
+              },
+              {
+                "openalex_id": "W3173247149",
+                "title": "Distributed Deep Learning in Open Collaborations",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2106.10207",
+                "cited_by_count": 99
+              },
+              {
+                "openalex_id": "W4385574330",
+                "title": "IndicXNLI: Evaluating Multilingual Inference for Indian Languages",
+                "year": 2022,
+                "url": "https://doi.org/10.18653/v1/2022.emnlp-main.755",
+                "cited_by_count": 78
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques, transformer language models; my abstract says: “Language models based on the Transformer architecture have achieved state-of-the-art performance on a wide range of NLP tasks such as text classification,…”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques, transformer language models"
+          },
+          {
+            "source": "abstract",
+            "quote": "Language models based on the Transformer architecture have achieved state-of-the-art performance on a wide range of NLP tasks such as text classification, question-answering, and token classification."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4283691240",
+      "openalex_id": "W4283691240",
+      "doi": "10.18653/v1/2022.naacl-main.225",
+      "title": "Analyzing Encoded Concepts in Transformer Language Models",
+      "authors": [
+        {
+          "name": "Hassan Sajjad",
+          "orcid": "https://orcid.org/0000-0002-8584-6595"
+        },
+        {
+          "name": "Nadir Durrani",
+          "orcid": "https://orcid.org/0000-0002-9378-4128"
+        },
+        {
+          "name": "Fahim Dalvi",
+          "orcid": "https://orcid.org/0000-0003-1183-7837"
+        },
+        {
+          "name": "Firoj Alam",
+          "orcid": "https://orcid.org/0000-0001-7172-1997"
+        },
+        {
+          "name": "Abdul Qadir Khan",
+          "orcid": "https://orcid.org/0009-0002-4037-2071"
+        },
+        {
+          "name": "Jia Xu",
+          "orcid": "https://orcid.org/0000-0002-6000-5271"
+        }
+      ],
+      "publication_year": 2022,
+      "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+      "abstract": "We propose a novel framework ConceptX, to analyze how latent concepts are encoded in representations learned within pre-trained lan-guage models. It uses clustering to discover the encoded concepts and explains them by aligning with a large set of human-defined concepts. Our analysis on seven transformer language models reveal interesting insights: i) the latent space within the learned representations overlap with different linguistic concepts to a varying degree, ii) the lower layers in the model are dominated by lexical concepts (e.g., affixation) and linguistic ontologies (e.g. Word-Net), whereas the core-linguistic concepts (e.g., morphology, syntactic relations) are better represented in the middle and higher layers, iii) some encoded concepts are multi-faceted and cannot be adequately explained using the existing human-defined concepts.",
+      "topics": [
+        "Topic Modeling",
+        "Explainable Artificial Intelligence (XAI)",
+        "Natural Language Processing Techniques",
+        "latent concepts",
+        "transformer language models"
+      ],
+      "source_url": "https://doi.org/10.18653/v1/2022.naacl-main.225",
+      "open_access_url": "https://aclanthology.org/2022.naacl-main.225.pdf",
+      "is_open_access": true,
+      "cited_by_count": 67,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4283691240",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4283691240",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:58.031181Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "We propose a novel framework ConceptX, to analyze how latent concepts are encoded in representations learned within pre-trained lan-guage models.",
+            "fact": "We propose a novel framework ConceptX, to analyze how latent concepts are encoded in representations learned within pre-trained lan-guage models.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We propose a novel framework ConceptX, to analyze how latent concepts are encoded in representations learned within pre-trained lan-guage models."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Topic Modeling",
+            "Explainable Artificial Intelligence (XAI)",
+            "Natural Language Processing Techniques",
+            "latent concepts",
+            "transformer language models"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2896457183",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2018,
+                "url": "https://doi.org/10.48550/arxiv.1810.04805",
+                "cited_by_count": 83883
+              },
+              {
+                "openalex_id": "W2965373594",
+                "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1907.11692",
+                "cited_by_count": 41966
+              },
+              {
+                "openalex_id": "W1987971958",
+                "title": "Silhouettes: A graphical aid to the interpretation and validation of cluster analysis",
+                "year": 1987,
+                "url": "https://doi.org/10.1016/0377-0427(87)90125-7",
+                "cited_by_count": 27090
+              },
+              {
+                "openalex_id": "W2081580037",
+                "title": "WordNet: a lexical database for English",
+                "year": 1995,
+                "url": "https://doi.org/10.1145/219717.219748",
+                "cited_by_count": 18454
+              },
+              {
+                "openalex_id": "W2983040767",
+                "title": "Unsupervised Cross-lingual Representation Learning at Scale",
+                "year": 2020,
+                "url": "https://doi.org/10.18653/v1/2020.acl-main.747",
+                "cited_by_count": 11200
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3136363192",
+                "title": "On the effect of dropping layers of pre-trained transformer models",
+                "year": 2022,
+                "url": "https://doi.org/10.1016/j.csl.2022.101429",
+                "cited_by_count": 339
+              },
+              {
+                "openalex_id": "W4388144297",
+                "title": "LLMs4OL: Large Language Models for Ontology Learning",
+                "year": 2023,
+                "url": "https://doi.org/10.1007/978-3-031-47240-4_22",
+                "cited_by_count": 336
+              },
+              {
+                "openalex_id": "W3196986263",
+                "title": "Neuron-level Interpretation of Deep NLP Models: A Survey",
+                "year": 2022,
+                "url": "https://doi.org/10.1162/tacl_a_00519",
+                "cited_by_count": 115
+              },
+              {
+                "openalex_id": "W4411119742",
+                "title": "On Behalf of the Stakeholders: Trends in NLP Model Interpretability in the Era of LLMs",
+                "year": 2025,
+                "url": "https://doi.org/10.18653/v1/2025.naacl-long.29",
+                "cited_by_count": 52
+              },
+              {
+                "openalex_id": "W4385567355",
+                "title": "Probing for Constituency Structure in Neural Language Models",
+                "year": 2022,
+                "url": "https://doi.org/10.18653/v1/2022.findings-emnlp.502",
+                "cited_by_count": 52
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques, transformer language models; my abstract says: “Our analysis on seven transformer language models reveal interesting insights: i) the latent space within the learned representations overlap with different linguistic…”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques, transformer language models"
+          },
+          {
+            "source": "abstract",
+            "quote": "Our analysis on seven transformer language models reveal interesting insights: i) the latent space within the learned representations overlap with different linguistic concepts to a varying degree, ii) the lower layers in the model are dominated by lexical concepts (e.g., affixation) and linguistic ontologies (e.g."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4225512894",
+      "openalex_id": "W4225512894",
+      "doi": "10.48550/arxiv.2203.06211",
+      "title": "Staged Training for Transformer Language Models",
+      "authors": [
+        {
+          "name": "Sheng Shen",
+          "orcid": "https://orcid.org/0000-0003-4734-1008"
+        },
+        {
+          "name": "Walsh, Pete",
+          "orcid": null
+        },
+        {
+          "name": "Kurt Keutzer",
+          "orcid": "https://orcid.org/0000-0003-3868-8501"
+        },
+        {
+          "name": "Jesse Dodge",
+          "orcid": null
+        },
+        {
+          "name": "Matthew E. Peters",
+          "orcid": "https://orcid.org/0000-0002-2105-2585"
+        },
+        {
+          "name": "Iz Beltagy",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2022,
+      "venue": "International Conference on Machine Learning",
+      "abstract": "The current standard approach to scaling transformer language models trains each model size from a different random initialization. As an alternative, we consider a staged training setup that begins with a small model and incrementally increases the amount of compute used for training by applying a \"growth operator\" to increase the model depth and width. By initializing each stage with the output of the previous one, the training process effectively re-uses the compute from prior stages and becomes more efficient. Our growth operators each take as input the entire training state (including model parameters, optimizer state, learning rate schedule, etc.) and output a new training state from which training continues. We identify two important properties of these growth operators, namely that they preserve both the loss and the \"training dynamics\" after applying the operator. While the loss-preserving property has been discussed previously, to the best of our knowledge this work is the first to identify the importance of preserving the training dynamics (the rate of decrease of the loss during training). To find the optimal schedule for stages, we use the scaling laws from (Kaplan et al., 2020) to find a precise schedule that gives the most compute saving by starting a new stage when training efficiency starts decreasing. We empirically validate our growth operators and staged training for autoregressive language models, showing up to 22% compute savings compared to a strong baseline trained from scratch. Our code is available at https://github.com/allenai/staged-training.",
+      "topics": [
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Domain Adaptation and Few-Shot Learning",
+        "staged training",
+        "transformer language models"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.2203.06211",
+      "open_access_url": "https://arxiv.org/pdf/2203.06211",
+      "is_open_access": true,
+      "cited_by_count": 38,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4225512894",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4225512894",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:58.624869Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "While the loss-preserving property has been discussed previously, to the best of our knowledge this work is the first to identify the importance of preserving the training dynamics (the rate of decrease of the loss during training).",
+            "fact": "While the loss-preserving property has been discussed previously, to the best of our knowledge this work is the first to identify the importance of preserving the training dynamics (the rate of decrease of the loss during training).",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "While the loss-preserving property has been discussed previously, to the best of our knowledge this work is the first to identify the importance of preserving the training dynamics (the rate of decrease of the loss during training)."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Topic Modeling",
+            "Natural Language Processing Techniques",
+            "Domain Adaptation and Few-Shot Learning",
+            "staged training",
+            "transformer language models"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2964121744",
+                "title": "Adam: A Method for Stochastic Optimization",
+                "year": 2015,
+                "url": "https://doi.org/10.48550/arxiv.1412.6980",
+                "cited_by_count": 140919
+              },
+              {
+                "openalex_id": "W2981852735",
+                "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1910.10683",
+                "cited_by_count": 31859
+              },
+              {
+                "openalex_id": "W2787560479",
+                "title": "Deep Contextualized Word Representations",
+                "year": 2018,
+                "url": "https://doi.org/10.18653/v1/n18-1202",
+                "cited_by_count": 15737
+              },
+              {
+                "openalex_id": "W3001279689",
+                "title": "Scaling Laws for Neural Language Models",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2001.08361",
+                "cited_by_count": 12622
+              },
+              {
+                "openalex_id": "W4319988532",
+                "title": "Progressive Neural Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1606.04671",
+                "cited_by_count": 3855
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4404862388",
+                "title": "Resource-efficient Algorithms and Systems of Foundation Models: A Survey",
+                "year": 2025,
+                "url": "https://doi.org/10.1145/3706418",
+                "cited_by_count": 280
+              },
+              {
+                "openalex_id": "W4311252752",
+                "title": "Sparse Upcycling: Training Mixture-of-Experts from Dense Checkpoints",
+                "year": 2022,
+                "url": "https://doi.org/10.48550/arxiv.2212.05055",
+                "cited_by_count": 198
+              },
+              {
+                "openalex_id": "W4403447496",
+                "title": "Survey of Different Large Language Model Architectures: Trends, Benchmarks, and Challenges",
+                "year": 2024,
+                "url": "https://doi.org/10.1109/access.2024.3482107",
+                "cited_by_count": 181
+              },
+              {
+                "openalex_id": "W4416691570",
+                "title": "LongCat-Flash Technical Report",
+                "year": 2025,
+                "url": "https://doi.org/10.48550/arxiv.2509.01322",
+                "cited_by_count": 106
+              },
+              {
+                "openalex_id": "W4323112125",
+                "title": "Learning to Grow Pretrained Models for Efficient Transformer Training",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2303.00980",
+                "cited_by_count": 92
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques, transformer language models; my abstract says: “The current standard approach to scaling transformer language models trains each model size from a different random initialization.”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques, transformer language models"
+          },
+          {
+            "source": "abstract",
+            "quote": "The current standard approach to scaling transformer language models trains each model size from a different random initialization."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3173681001",
+      "openalex_id": "W3173681001",
+      "doi": "10.18653/v1/2021.acl-long.70",
+      "title": "What Context Features Can Transformer Language Models Use?",
+      "authors": [
+        {
+          "name": "Joe O’Connor",
+          "orcid": null
+        },
+        {
+          "name": "Jacob Andreas",
+          "orcid": "https://orcid.org/0000-0002-3141-5845"
+        }
+      ],
+      "publication_year": 2021,
+      "venue": null,
+      "abstract": "Transformer-based language models benefit from conditioning on contexts of hundreds to thousands of previous tokens. What aspects of these contexts contribute to accurate model prediction? We describe a series of experiments that measure usable information by selectively ablating lexical and structural information in transformer language models trained on English Wikipedia. In both mid- and long-range contexts, we find that several extremely destructive context manipulations—including shuffling word order within sentences and deleting all words other than nouns—remove less than 15% of the usable information. Our results suggest that long contexts, but not their detailed syntactic and propositional content, are important for the low perplexity of current transformer language models.",
+      "topics": [
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Multimodal Machine Learning Applications",
+        "context length",
+        "transformer language models"
+      ],
+      "source_url": "https://doi.org/10.18653/v1/2021.acl-long.70",
+      "open_access_url": "https://aclanthology.org/2021.acl-long.70.pdf",
+      "is_open_access": true,
+      "cited_by_count": 87,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3173681001",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3173681001",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:59.101456Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "We describe a series of experiments that measure usable information by selectively ablating lexical and structural information in transformer language models trained on English Wikipedia.",
+            "fact": "We describe a series of experiments that measure usable information by selectively ablating lexical and structural information in transformer language models trained on English Wikipedia.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We describe a series of experiments that measure usable information by selectively ablating lexical and structural information in transformer language models trained on English Wikipedia."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Topic Modeling",
+            "Natural Language Processing Techniques",
+            "Multimodal Machine Learning Applications",
+            "context length",
+            "transformer language models"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W1995875735",
+                "title": "A Mathematical Theory of Communication",
+                "year": 1948,
+                "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+                "cited_by_count": 110693
+              },
+              {
+                "openalex_id": "W2041404167",
+                "title": "A Mathematical Theory of Communication",
+                "year": 1948,
+                "url": "https://doi.org/10.7551/mitpress/12274.003.0014",
+                "cited_by_count": 51035
+              },
+              {
+                "openalex_id": "W2979826702",
+                "title": "Transformers: State-of-the-Art Natural Language Processing",
+                "year": 2020,
+                "url": "https://doi.org/10.18653/v1/2020.emnlp-demos.6",
+                "cited_by_count": 17766
+              },
+              {
+                "openalex_id": "W2110485445",
+                "title": "Finding Structure in Time",
+                "year": 1990,
+                "url": "https://doi.org/10.1207/s15516709cog1402_1",
+                "cited_by_count": 14957
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4391876619",
+                "title": "Lost in the Middle: How Language Models Use Long Contexts",
+                "year": 2024,
+                "url": "https://doi.org/10.1162/tacl_a_00638",
+                "cited_by_count": 7026
+              },
+              {
+                "openalex_id": "W4297412003",
+                "title": "In-context Learning and Induction Heads",
+                "year": 2022,
+                "url": "https://doi.org/10.48550/arxiv.2209.11895",
+                "cited_by_count": 1934
+              },
+              {
+                "openalex_id": "W3203321135",
+                "title": "AI Chains: Transparent and Controllable Human-AI Interaction by Chaining Large Language Model Prompts",
+                "year": 2022,
+                "url": "https://doi.org/10.1145/3491102.3517582",
+                "cited_by_count": 931
+              },
+              {
+                "openalex_id": "W3198599617",
+                "title": "Do Prompt-Based Models Really Understand the Meaning of Their Prompts?",
+                "year": 2022,
+                "url": "https://doi.org/10.18653/v1/2022.naacl-main.167",
+                "cited_by_count": 606
+              },
+              {
+                "openalex_id": "W3100198908",
+                "title": "From Zero to Hero: On the Limitations of Zero-Shot Language Transfer with Multilingual Transformers",
+                "year": 2020,
+                "url": "https://doi.org/10.18653/v1/2020.emnlp-main.363",
+                "cited_by_count": 487
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques, transformer language models; my abstract says: “Transformer-based language models benefit from conditioning on contexts of hundreds to thousands of previous tokens.”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques, transformer language models"
+          },
+          {
+            "source": "abstract",
+            "quote": "Transformer-based language models benefit from conditioning on contexts of hundreds to thousands of previous tokens."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3094852745",
+      "openalex_id": "W3094852745",
+      "doi": "10.21437/interspeech.2020-1164",
+      "title": "LVCSR with Transformer Language Models",
+      "authors": [
+        {
+          "name": "Eugen Beck",
+          "orcid": "https://orcid.org/0000-0003-1641-6628"
+        },
+        {
+          "name": "Ralf Schlüter",
+          "orcid": "https://orcid.org/0000-0003-2839-9247"
+        },
+        {
+          "name": "Hermann Ney",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2020,
+      "venue": "Interspeech (USB)",
+      "abstract": "Neural network language models (LMs) based on self-attention have recently outperformed the previous state of the art, LSTM LMs. Transformer LMs today are often used as a postprocessing step in lattice or n-best list rescoring. In this work the main focus is on using them in one-pass recognition. We show that by a simple reduction of redundant computations in batched self-attention we can obtain a 15% reduction in overall RTF on a well-tuned system. We also show that through proper initialization the layer normalization inside the residual blocks can be removed, yielding a further increase in forwarding speed. This is done under the constraint of staying close to state-of-the-art in terms of word-error rate (5.4% on LibriSpeech test-other) and achieving a real-time factor of around 1. Last but not least we also present an approach to speed up classic push-forward rescoring by mixing it with n-best list rescoring to better utilize the inherent parallelizability of Transformer language models, cutting the time needed for rescoring in half.",
+      "topics": [
+        "Speech Recognition and Synthesis",
+        "Natural Language Processing Techniques",
+        "Speech and Audio Processing",
+        "large vocabulary continuous speech recognition",
+        "transformer language models"
+      ],
+      "source_url": "https://doi.org/10.21437/interspeech.2020-1164",
+      "open_access_url": null,
+      "is_open_access": false,
+      "cited_by_count": 14,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3094852745",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3094852745",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:59.568593Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this work the main focus is on using them in one-pass recognition.",
+            "fact": "In this work the main focus is on using them in one-pass recognition.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this work the main focus is on using them in one-pass recognition."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "We show that by a simple reduction of redundant computations in batched self-attention we can obtain a 15% reduction in overall RTF on a well-tuned system.",
+            "fact": "We show that by a simple reduction of redundant computations in batched self-attention we can obtain a 15% reduction in overall RTF on a well-tuned system.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We show that by a simple reduction of redundant computations in batched self-attention we can obtain a 15% reduction in overall RTF on a well-tuned system."
+              }
+            ]
+          },
+          "interests": [
+            "Speech Recognition and Synthesis",
+            "Natural Language Processing Techniques",
+            "Speech and Audio Processing",
+            "large vocabulary continuous speech recognition",
+            "transformer language models"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "Last but not least we also present an approach to speed up classic push-forward rescoring by mixing it with n-best list rescoring to better utilize the inherent parallelizability of Transformer language models, cutting the time needed for rescoring in half.",
+              "fact": "Last but not least we also present an approach to speed up classic push-forward rescoring by mixing it with n-best list rescoring to better utilize the inherent parallelizability of Transformer language models, cutting the time needed for rescoring in half.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Last but not least we also present an approach to speed up classic push-forward rescoring by mixing it with n-best list rescoring to better utilize the inherent parallelizability of Transformer language models, cutting the time needed for rescoring in half."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W2064675550",
+                "title": "Long Short-Term Memory",
+                "year": 1997,
+                "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+                "cited_by_count": 134075
+              },
+              {
+                "openalex_id": "W2963341956",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2019,
+                "url": "https://doi.org/10.18653/v1/n19-1423",
+                "cited_by_count": 100828
+              },
+              {
+                "openalex_id": "W2964137095",
+                "title": "Wide Residual Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.5244/c.30.87",
+                "cited_by_count": 10480
+              },
+              {
+                "openalex_id": "W1494198834",
+                "title": "Librispeech: An ASR corpus based on public domain audio books",
+                "year": 2015,
+                "url": "https://doi.org/10.1109/icassp.2015.7178964",
+                "cited_by_count": 9610
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4294311138",
+                "title": "Bayesian Neural Network Language Modeling for Speech Recognition",
+                "year": 2022,
+                "url": "https://doi.org/10.1109/taslp.2022.3203891",
+                "cited_by_count": 38
+              },
+              {
+                "openalex_id": "W3217016993",
+                "title": "Mixed Precision Low-Bit Quantization of Neural Network Language Models for Speech Recognition",
+                "year": 2021,
+                "url": "https://doi.org/10.1109/taslp.2021.3129357",
+                "cited_by_count": 25
+              },
+              {
+                "openalex_id": "W4388983788",
+                "title": "Principled Comparisons for End-to-End Speech Recognition: Attention vs Hybrid at the 1000-Hour Scale",
+                "year": 2023,
+                "url": "https://doi.org/10.1109/taslp.2023.3336517",
+                "cited_by_count": 9
+              },
+              {
+                "openalex_id": "W4385822992",
+                "title": "Competitive and Resource Efficient Factored Hybrid HMM Systems are Simpler Than You Think",
+                "year": 2023,
+                "url": "https://doi.org/10.21437/interspeech.2023-970",
+                "cited_by_count": 9
+              },
+              {
+                "openalex_id": "W4385807407",
+                "title": "RASR2: The RWTH ASR Toolkit for Generic Sequence-to-sequence Speech Recognition",
+                "year": 2023,
+                "url": "https://doi.org/10.21437/interspeech.2023-1062",
+                "cited_by_count": 6
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques, transformer language models; my abstract says: “Last but not least we also present an approach to speed up classic push-forward rescoring by mixing it with n-best list rescoring…”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques, transformer language models"
+          },
+          {
+            "source": "abstract",
+            "quote": "Last but not least we also present an approach to speed up classic push-forward rescoring by mixing it with n-best list rescoring to better utilize the inherent parallelizability of Transformer language models, cutting the time needed for rescoring in half."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4385573607",
+      "openalex_id": "W4385573607",
+      "doi": "10.18653/v1/2022.findings-emnlp.99",
+      "title": "Transformer Language Models without Positional Encodings Still Learn Positional Information",
+      "authors": [
+        {
+          "name": "Adi Haviv",
+          "orcid": null
+        },
+        {
+          "name": "Ori Ram",
+          "orcid": null
+        },
+        {
+          "name": "Ofir Press",
+          "orcid": null
+        },
+        {
+          "name": "Peter Izsak",
+          "orcid": null
+        },
+        {
+          "name": "Omer Levy",
+          "orcid": "https://orcid.org/0000-0001-7300-8191"
+        }
+      ],
+      "publication_year": 2022,
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+      "abstract": "Causal transformer language models (LMs), such as GPT-3, typically require some form of positional encoding, such as positional embeddings. However, we show that LMs without any explicit positional encoding are still competitive with standard models and that this phenomenon is robust across different datasets, model sizes, and sequence lengths.Probing experiments reveal that such models acquire an implicit notion of absolute positions throughout the network, effectively compensating for the missing information.We conjecture that causal attention enables the model to infer the number of predecessors that each token can attend to, thereby approximating its absolute position.Our findings indicate that causal LMs might derive positional awareness not only from the explicit positioning mechanism but also from the effects of the causal mask.",
+      "topics": [
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Multimodal Machine Learning Applications",
+        "positional encoding",
+        "causal transformer"
+      ],
+      "source_url": "https://doi.org/10.18653/v1/2022.findings-emnlp.99",
+      "open_access_url": "https://aclanthology.org/2022.findings-emnlp.99.pdf",
+      "is_open_access": true,
+      "cited_by_count": 224,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4385573607",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4385573607",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:00.117492Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Causal transformer language models (LMs), such as GPT-3, typically require some form of positional encoding, such as positional embeddings.",
+            "fact": "Causal transformer language models (LMs), such as GPT-3, typically require some form of positional encoding, such as positional embeddings.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Causal transformer language models (LMs), such as GPT-3, typically require some form of positional encoding, such as positional embeddings."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Topic Modeling",
+            "Natural Language Processing Techniques",
+            "Multimodal Machine Learning Applications",
+            "positional encoding",
+            "causal transformer"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, we show that LMs without any explicit positional encoding are still competitive with standard models and that this phenomenon is robust across different datasets, model sizes, and sequence lengths.Probing experiments reveal that such models acquire an implicit notion of absolute positions throughout the network, effectively compensating for the missing information.We conjecture that causa",
+              "fact": "However, we show that LMs without any explicit positional encoding are still competitive with standard models and that this phenomenon is robust across different datasets, model sizes, and sequence lengths.Probing experiments reveal that such models acquire an implicit notion of absolute positions throughout the network, effectively compensating for the missing information.We conjecture that causa",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, we show that LMs without any explicit positional encoding are still competitive with standard models and that this phenomenon is robust across different datasets, model sizes, and sequence lengths.Probing experiments reveal that such models acquire an implicit notion of absolute positions throughout the network, effectively compensating for the missing information.We conjecture that causal attention enables the model to infer the number of predecessors that each token can attend to, thereby approximating its absolute position.Our findings indicate that causal LMs might derive positional awareness not only from the explicit positioning mechanism but also from the effects of the causal mask."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W1522301498",
+                "title": "Adam: A Method for Stochastic Optimization",
+                "year": 2014,
+                "url": "https://doi.org/10.48550/arxiv.1412.6980",
+                "cited_by_count": 123922
+              },
+              {
+                "openalex_id": "W2963341956",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2019,
+                "url": "https://doi.org/10.18653/v1/n19-1423",
+                "cited_by_count": 100828
+              },
+              {
+                "openalex_id": "W3030163527",
+                "title": "Language Models are Few-Shot Learners",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2005.14165",
+                "cited_by_count": 63280
+              },
+              {
+                "openalex_id": "W2965373594",
+                "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1907.11692",
+                "cited_by_count": 41966
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4386185625",
+                "title": "Code Llama: Open Foundation Models for Code",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2308.12950",
+                "cited_by_count": 4950
+              },
+              {
+                "openalex_id": "W4225323055",
+                "title": "Flamingo: a Visual Language Model for Few-Shot Learning",
+                "year": 2022,
+                "url": "https://doi.org/10.48550/arxiv.2204.14198",
+                "cited_by_count": 2837
+              },
+              {
+                "openalex_id": "W4389157038",
+                "title": "The Falcon Series of Open Language Models",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2311.16867",
+                "cited_by_count": 1343
+              },
+              {
+                "openalex_id": "W4384920109",
+                "title": "Challenges and Applications of Large Language Models",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2307.10169",
+                "cited_by_count": 1084
+              },
+              {
+                "openalex_id": "W4382603041",
+                "title": "Extending Context Window of Large Language Models via Positional Interpolation",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2306.15595",
+                "cited_by_count": 1002
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques, causal transformer; my abstract says: “Causal transformer language models (LMs), such as GPT-3, typically require some form of positional encoding, such as positional embeddings.”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques, causal transformer"
+          },
+          {
+            "source": "abstract",
+            "quote": "Causal transformer language models (LMs), such as GPT-3, typically require some form of positional encoding, such as positional embeddings."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4395484023",
+      "openalex_id": "W4395484023",
+      "doi": "10.48550/arxiv.2404.15758",
+      "title": "Let's Think Dot by Dot: Hidden Computation in Transformer Language Models",
+      "authors": [
+        {
+          "name": "Jacob Pfau",
+          "orcid": "https://orcid.org/0000-0002-5771-8465"
+        },
+        {
+          "name": "William Merrill",
+          "orcid": null
+        },
+        {
+          "name": "Samuel R. Bowman",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2024,
+      "venue": "arXiv (Cornell University)",
+      "abstract": "Chain-of-thought responses from language models improve performance across most benchmarks. However, it remains unclear to what extent these performance gains can be attributed to human-like task decomposition or simply the greater computation that additional tokens allow. We show that transformers can use meaningless filler tokens (e.g., '......') in place of a chain of thought to solve two hard algorithmic tasks they could not solve when responding without intermediate tokens. However, we find empirically that learning to use filler tokens is difficult and requires specific, dense supervision to converge. We also provide a theoretical characterization of the class of problems where filler tokens are useful in terms of the quantifier depth of a first-order formula. For problems satisfying this characterization, chain-of-thought tokens need not provide information about the intermediate computational steps involved in multi-token computations. In summary, our results show that additional tokens can provide computational benefits independent of token choice. The fact that intermediate tokens can act as filler tokens raises concerns about large language models engaging in unauditable, hidden computations that are increasingly detached from the observed chain-of-thought tokens.",
+      "topics": [
+        "Topic Modeling",
+        "Natural Language Processing Techniques",
+        "Explainable Artificial Intelligence (XAI)",
+        "chain-of-thought prompting",
+        "transformer language models"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.2404.15758",
+      "open_access_url": "https://arxiv.org/pdf/2404.15758",
+      "is_open_access": true,
+      "cited_by_count": 244,
+      "work_type": "preprint",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4395484023",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4395484023",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:00.609137Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Chain-of-thought responses from language models improve performance across most benchmarks.",
+            "fact": "Chain-of-thought responses from language models improve performance across most benchmarks.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Chain-of-thought responses from language models improve performance across most benchmarks."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Topic Modeling",
+            "Natural Language Processing Techniques",
+            "Explainable Artificial Intelligence (XAI)",
+            "chain-of-thought prompting",
+            "transformer language models"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, it remains unclear to what extent these performance gains can be attributed to human-like task decomposition or simply the greater computation that additional tokens allow.",
+              "fact": "However, it remains unclear to what extent these performance gains can be attributed to human-like task decomposition or simply the greater computation that additional tokens allow.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, it remains unclear to what extent these performance gains can be attributed to human-like task decomposition or simply the greater computation that additional tokens allow."
+                }
+              ],
+              "origin": "author_reported"
+            },
+            {
+              "text": "However, we find empirically that learning to use filler tokens is difficult and requires specific, dense supervision to converge.",
+              "fact": "However, we find empirically that learning to use filler tokens is difficult and requires specific, dense supervision to converge.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, we find empirically that learning to use filler tokens is difficult and requires specific, dense supervision to converge."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W7133224126",
+                "title": "Chain-Of-Thought Prompting Elicits Reasoning in Large Language Models",
+                "year": 2022,
+                "url": "https://doi.org/10.52202/068431-1800",
+                "cited_by_count": 39078
+              },
+              {
+                "openalex_id": "W4322718191",
+                "title": "LLaMA: Open and Efficient Foundation Language Models",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2302.13971",
+                "cited_by_count": 29912
+              },
+              {
+                "openalex_id": "W7133228402",
+                "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+                "year": 2023,
+                "url": "https://doi.org/10.52202/075280-3275",
+                "cited_by_count": 2569
+              },
+              {
+                "openalex_id": "W4306808908",
+                "title": "Challenging BIG-Bench Tasks and Whether Chain-of-Thought Can Solve Them",
+                "year": 2022,
+                "url": "https://doi.org/10.48550/arxiv.2210.09261",
+                "cited_by_count": 1460
+              },
+              {
+                "openalex_id": "W4385327568",
+                "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2307.13702",
+                "cited_by_count": 1243
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4405254469",
+                "title": "Training Large Language Models to Reason in a Continuous Latent Space",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2412.06769",
+                "cited_by_count": 984
+              },
+              {
+                "openalex_id": "W4417167303",
+                "title": "RAGEN: Understanding Self-Evolution in LLM Agents via Multi-Turn Reinforcement Learning",
+                "year": 2025,
+                "url": "https://doi.org/10.48550/arxiv.2504.20073",
+                "cited_by_count": 545
+              },
+              {
+                "openalex_id": "W4401307656",
+                "title": "Inference Scaling Laws: An Empirical Analysis of Compute-Optimal Inference for Problem-Solving with Language Models",
+                "year": 2025,
+                "url": "https://doi.org/10.48550/arxiv.2408.00724",
+                "cited_by_count": 482
+              },
+              {
+                "openalex_id": "W4398886776",
+                "title": "From Explicit CoT to Implicit CoT: Learning to Internalize CoT Step by Step",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2405.14838",
+                "cited_by_count": 288
+              },
+              {
+                "openalex_id": "W4405562786",
+                "title": "Compressed Chain of Thought: Efficient Reasoning Through Dense Representations",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2412.13171",
+                "cited_by_count": 240
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into Natural Language Processing Techniques, transformer language models; my abstract says: “Chain-of-thought responses from language models improve performance across most benchmarks.”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Natural Language Processing Techniques, transformer language models"
+          },
+          {
+            "source": "abstract",
+            "quote": "Chain-of-thought responses from language models improve performance across most benchmarks."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3162587184",
+      "openalex_id": "W3162587184",
+      "doi": "10.1109/icassp39728.2021.9414046",
+      "title": "Bayesian Transformer Language Models for Speech Recognition",
+      "authors": [
+        {
+          "name": "Boyang Xue",
+          "orcid": "https://orcid.org/0000-0003-0731-3977"
+        },
+        {
+          "name": "Jianwei Yu",
+          "orcid": "https://orcid.org/0000-0002-2449-1436"
+        },
+        {
+          "name": "Junhao Xu",
+          "orcid": "https://orcid.org/0000-0002-9650-0290"
+        },
+        {
+          "name": "Shansong Liu",
+          "orcid": "https://orcid.org/0000-0001-6202-5615"
+        },
+        {
+          "name": "Shoukang Hu",
+          "orcid": "https://orcid.org/0000-0002-3345-6923"
+        },
+        {
+          "name": "Zi Ye",
+          "orcid": "https://orcid.org/0000-0003-1002-0315"
+        },
+        {
+          "name": "Mengzhe Geng",
+          "orcid": "https://orcid.org/0000-0002-7886-439X"
+        },
+        {
+          "name": "Xunying Liu",
+          "orcid": "https://orcid.org/0000-0001-6725-1160"
+        },
+        {
+          "name": "Helen M. L. Meng",
+          "orcid": "https://orcid.org/0000-0002-4427-3532"
+        }
+      ],
+      "publication_year": 2021,
+      "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+      "abstract": "State-of-the-art neural language models (LMs) represented by Transformers are highly complex. Their use of fixed, deterministic parameter estimates fail to account for model uncertainty and lead to over-fitting and poor generalization when given limited training data. In order to address these issues, this paper proposes a full Bayesian learning framework for Transformer LM estimation. Efficient variational inference based approaches are used to estimate the latent parameter posterior distributions associated with different parts of the Transformer model architecture including multi-head self-attention, feed forward and embedding layers. Statistically significant word error rate (WER) reductions up to 0.5% absolute (3.18% relative) and consistent perplexity gains were obtained over the baseline Transformer LMs on state-of-the-art Switchboard corpus trained LF-MMI factored TDNN systems with i-Vector speaker adaptation. Performance improvements were also obtained on a cross domain LM adaptation task requiring porting a Transformer LM trained on the Switchboard and Fisher data to a low-resource DementiaBank elderly speech corpus.",
+      "topics": [
+        "Speech Recognition and Synthesis",
+        "Speech and Audio Processing",
+        "Speech and dialogue systems",
+        "transformer language models",
+        "speech recognition"
+      ],
+      "source_url": "https://doi.org/10.1109/icassp39728.2021.9414046",
+      "open_access_url": "https://arxiv.org/pdf/2102.04754",
+      "is_open_access": true,
+      "cited_by_count": 50,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3162587184",
+        "retrieved_at": "2026-11-23T15:59:52.983488+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:52.983488+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3162587184",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:01.080476Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In order to address these issues, this paper proposes a full Bayesian learning framework for Transformer LM estimation.",
+            "fact": "In order to address these issues, this paper proposes a full Bayesian learning framework for Transformer LM estimation.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In order to address these issues, this paper proposes a full Bayesian learning framework for Transformer LM estimation."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Statistically significant word error rate (WER) reductions up to 0.5% absolute (3.18% relative) and consistent perplexity gains were obtained over the baseline Transformer LMs on state-of-the-art Switchboard corpus trained LF-MMI factored TDNN systems with i-Vector speaker adaptation.",
+            "fact": "Statistically significant word error rate (WER) reductions up to 0.5% absolute (3.18% relative) and consistent perplexity gains were obtained over the baseline Transformer LMs on state-of-the-art Switchboard corpus trained LF-MMI factored TDNN systems with i-Vector speaker adaptation.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Statistically significant word error rate (WER) reductions up to 0.5% absolute (3.18% relative) and consistent perplexity gains were obtained over the baseline Transformer LMs on state-of-the-art Switchboard corpus trained LF-MMI factored TDNN systems with i-Vector speaker adaptation."
+              }
+            ]
+          },
+          "interests": [
+            "Speech Recognition and Synthesis",
+            "Speech and Audio Processing",
+            "Speech and dialogue systems",
+            "transformer language models",
+            "speech recognition"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "Their use of fixed, deterministic parameter estimates fail to account for model uncertainty and lead to over-fitting and poor generalization when given limited training data.",
+              "fact": "Their use of fixed, deterministic parameter estimates fail to account for model uncertainty and lead to over-fitting and poor generalization when given limited training data.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Their use of fixed, deterministic parameter estimates fail to account for model uncertainty and lead to over-fitting and poor generalization when given limited training data."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2194775991",
+                "title": "Deep Residual Learning for Image Recognition",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.90",
+                "cited_by_count": 292680
+              },
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W2095705004",
+                "title": "Dropout: a simple way to prevent neural networks from overfitting",
+                "year": 2014,
+                "url": "https://openalex.org/W2095705004",
+                "cited_by_count": 51959
+              },
+              {
+                "openalex_id": "W1959608418",
+                "title": "Auto-Encoding Variational Bayes",
+                "year": 2013,
+                "url": "https://doi.org/10.48550/arxiv.1312.6114",
+                "cited_by_count": 45017
+              },
+              {
+                "openalex_id": "W3037932933",
+                "title": "Layer Normalization",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1607.06450",
+                "cited_by_count": 15007
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4411046783",
+                "title": "Transformers in speech processing: Overcoming challenges and paving the future",
+                "year": 2025,
+                "url": "https://doi.org/10.1016/j.cosrev.2025.100768",
+                "cited_by_count": 126
+              },
+              {
+                "openalex_id": "W4386269079",
+                "title": "Bayesian Low-rank Adaptation for Large Language Models",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2308.13111",
+                "cited_by_count": 107
+              },
+              {
+                "openalex_id": "W3207968197",
+                "title": "Bayesian Optimization in High-Dimensional Spaces: A Brief Survey",
+                "year": 2021,
+                "url": "https://doi.org/10.1109/iisa52424.2021.9555522",
+                "cited_by_count": 106
+              },
+              {
+                "openalex_id": "W4415797255",
+                "title": "BLoB: Bayesian Low-Rank Adaptation by Backpropagation for Large Language Models",
+                "year": 2024,
+                "url": "https://doi.org/10.52202/079017-2164",
+                "cited_by_count": 83
+              },
+              {
+                "openalex_id": "W4372340819",
+                "title": "Prefix Tuning for Automated Audio Captioning",
+                "year": 2023,
+                "url": "https://doi.org/10.1109/icassp49357.2023.10096877",
+                "cited_by_count": 61
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after transformer, language — I'm literally into transformer language models; my abstract says: “State-of-the-art neural language models (LMs) represented by Transformers are highly complex.”.",
+        "matched_terms": [
+          "transformer",
+          "language"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: transformer language models"
+          },
+          {
+            "source": "abstract",
+            "quote": "State-of-the-art neural language models (LMs) represented by Transformers are highly complex."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    }
+  ]
+}

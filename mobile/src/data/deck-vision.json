@@ -1,0 +1,3221 @@
+{
+  "kind": "offline_snapshot",
+  "notice": "Offline snapshot of REAL papers retrieved from OpenAlex. Metadata and links are unmodified; personalities were produced by the extractive generator (verbatim abstract sentences, no LLM) and the family tree comes from OpenAlex citations.",
+  "query": "image generation diffusion models",
+  "mode": "relevance",
+  "generated_at": "2026-11-23T15:58:48.731204+00:00",
+  "algorithm_version": "offline-snapshot-v1",
+  "result_count": 15,
+  "results": [
+    {
+      "id": "W4405916638",
+      "openalex_id": "W4405916638",
+      "doi": "10.14711/thesis-991013340450703412",
+      "title": "Efficient training strategy for aesthetic text-to-image generation diffusion model",
+      "authors": [
+        {
+          "name": "Jincheng Yu",
+          "orcid": "https://orcid.org/0009-0007-3831-3845"
+        }
+      ],
+      "publication_year": 2024,
+      "venue": null,
+      "abstract": "In this thesis, we address the resource-consuming problem of recent large text-to-image (T2I) generative models. We propose a three-stage training strategy with stage-specific datasets to reduce the training resources and time. i) Pixel dependency learning, where our model learns low-level pixel dependencies from the ImageNet dataset. This stage focuses on understanding the intrinsic pixel relationships in natural images. ii) Text-image alignment learning, where our model learns textual concepts from the SAM dataset, whose captions are refined by a large vision language model. This stage aims to align textual concepts with their visual representations. iii) High-resolution and aesthetic image generation, where our model is fine-tuned to generate high-resolution and aesthetic images. Fo...[ Read more ]",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Multimodal Machine Learning Applications",
+        "Advanced Neural Network Applications",
+        "text-to-image generation",
+        "diffusion models"
+      ],
+      "source_url": "https://doi.org/10.14711/thesis-991013340450703412",
+      "open_access_url": "https://repository.hkust.edu.hk/ir/bitstream/1783.1-144177/1/991013340450703412.pdf",
+      "is_open_access": true,
+      "cited_by_count": 0,
+      "work_type": "dissertation",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4405916638",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4405916638",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:48.731242Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "We propose a three-stage training strategy with stage-specific datasets to reduce the training resources and time. i) Pixel dependency learning, where our model learns low-level pixel dependencies from the ImageNet dataset.",
+            "fact": "We propose a three-stage training strategy with stage-specific datasets to reduce the training resources and time. i) Pixel dependency learning, where our model learns low-level pixel dependencies from the ImageNet dataset.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We propose a three-stage training strategy with stage-specific datasets to reduce the training resources and time. i) Pixel dependency learning, where our model learns low-level pixel dependencies from the ImageNet dataset."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Multimodal Machine Learning Applications",
+            "Advanced Neural Network Applications",
+            "text-to-image generation",
+            "diffusion models"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "none_found",
+            "source": "openalex",
+            "foundations": [],
+            "follow_ups": []
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, text-to-image generation; my abstract says: “This stage aims to align textual concepts with their visual representations. iii) High-resolution and aesthetic image generation, where our model is fine-tuned…”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, text-to-image generation"
+          },
+          {
+            "source": "abstract",
+            "quote": "This stage aims to align textual concepts with their visual representations. iii) High-resolution and aesthetic image generation, where our model is fine-tuned to generate high-resolution and aesthetic images."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3175528029",
+      "openalex_id": "W3175528029",
+      "doi": "10.48550/arxiv.2106.15282",
+      "title": "Cascaded Diffusion Models for High Fidelity Image Generation",
+      "authors": [
+        {
+          "name": "Jonathan Ho",
+          "orcid": "https://orcid.org/0000-0003-4010-5256"
+        },
+        {
+          "name": "Chitwan Saharia",
+          "orcid": null
+        },
+        {
+          "name": "William Chan",
+          "orcid": "https://orcid.org/0000-0001-6205-255X"
+        },
+        {
+          "name": "David J. Fleet",
+          "orcid": "https://orcid.org/0000-0003-0734-7114"
+        },
+        {
+          "name": "Mohammad Norouzi",
+          "orcid": null
+        },
+        {
+          "name": "Tim Salimans",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2021,
+      "venue": "arXiv (Cornell University)",
+      "abstract": "We show that cascaded diffusion models are capable of generating high fidelity images on the class-conditional ImageNet generation benchmark, without any assistance from auxiliary image classifiers to boost sample quality. A cascaded diffusion model comprises a pipeline of multiple diffusion models that generate images of increasing resolution, beginning with a standard diffusion model at the lowest resolution, followed by one or more super-resolution diffusion models that successively upsample the image and add higher resolution details. We find that the sample quality of a cascading pipeline relies crucially on conditioning augmentation, our proposed method of data augmentation of the lower resolution conditioning inputs to the super-resolution models. Our experiments show that conditioning augmentation prevents compounding error during sampling in a cascaded model, helping us to train cascading pipelines achieving FID scores of 1.48 at 64x64, 3.52 at 128x128 and 4.88 at 256x256 resolutions, outperforming BigGAN-deep, and classification accuracy scores of 63.02% (top-1) and 84.06% (top-5) at 256x256, outperforming VQ-VAE-2.",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Advanced Neural Network Applications",
+        "Advanced Image Processing Techniques",
+        "image super-resolution",
+        "high-resolution image generation"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.2106.15282",
+      "open_access_url": "https://arxiv.org/pdf/2106.15282",
+      "is_open_access": true,
+      "cited_by_count": 907,
+      "work_type": "preprint",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3175528029",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3175528029",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:49.009932Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "We show that cascaded diffusion models are capable of generating high fidelity images on the class-conditional ImageNet generation benchmark, without any assistance from auxiliary image classifiers to boost sample quality.",
+            "fact": "We show that cascaded diffusion models are capable of generating high fidelity images on the class-conditional ImageNet generation benchmark, without any assistance from auxiliary image classifiers to boost sample quality.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We show that cascaded diffusion models are capable of generating high fidelity images on the class-conditional ImageNet generation benchmark, without any assistance from auxiliary image classifiers to boost sample quality."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Our experiments show that conditioning augmentation prevents compounding error during sampling in a cascaded model, helping us to train cascading pipelines achieving FID scores of 1.48 at 64x64, 3.52 at 128x128 and 4.88 at 256x256 resolutions, outperforming BigGAN-deep, and classification accuracy scores of 63.02% (top-1) and 84.06% (top-5) at 256x256, outperforming VQ-VAE-2.",
+            "fact": "Our experiments show that conditioning augmentation prevents compounding error during sampling in a cascaded model, helping us to train cascading pipelines achieving FID scores of 1.48 at 64x64, 3.52 at 128x128 and 4.88 at 256x256 resolutions, outperforming BigGAN-deep, and classification accuracy scores of 63.02% (top-1) and 84.06% (top-5) at 256x256, outperforming VQ-VAE-2.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Our experiments show that conditioning augmentation prevents compounding error during sampling in a cascaded model, helping us to train cascading pipelines achieving FID scores of 1.48 at 64x64, 3.52 at 128x128 and 4.88 at 256x256 resolutions, outperforming BigGAN-deep, and classification accuracy scores of 63.02% (top-1) and 84.06% (top-5) at 256x256, outperforming VQ-VAE-2."
+              }
+            ]
+          },
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Advanced Neural Network Applications",
+            "Advanced Image Processing Techniques",
+            "image super-resolution",
+            "high-resolution image generation"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "We find that the sample quality of a cascading pipeline relies crucially on conditioning augmentation, our proposed method of data augmentation of the lower resolution conditioning inputs to the super-resolution models.",
+              "fact": "We find that the sample quality of a cascading pipeline relies crucially on conditioning augmentation, our proposed method of data augmentation of the lower resolution conditioning inputs to the super-resolution models.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "We find that the sample quality of a cascading pipeline relies crucially on conditioning augmentation, our proposed method of data augmentation of the lower resolution conditioning inputs to the super-resolution models."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W1901129140",
+                "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+                "year": 2015,
+                "url": "https://doi.org/10.1007/978-3-319-24574-4_28",
+                "cited_by_count": 120725
+              },
+              {
+                "openalex_id": "W2117539524",
+                "title": "ImageNet Large Scale Visual Recognition Challenge",
+                "year": 2015,
+                "url": "https://doi.org/10.1007/s11263-015-0816-y",
+                "cited_by_count": 47832
+              },
+              {
+                "openalex_id": "W1959608418",
+                "title": "Auto-Encoding Variational Bayes",
+                "year": 2013,
+                "url": "https://doi.org/10.48550/arxiv.1312.6114",
+                "cited_by_count": 45017
+              },
+              {
+                "openalex_id": "W2099471712",
+                "title": "GAN（Generative Adversarial Nets）",
+                "year": 2017,
+                "url": "https://doi.org/10.3156/jsoft.29.5_177_2",
+                "cited_by_count": 20352
+              },
+              {
+                "openalex_id": "W2963981733",
+                "title": "GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.08500",
+                "cited_by_count": 20015
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4312933868",
+                "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+                "year": 2022,
+                "url": "https://doi.org/10.1109/cvpr52688.2022.01042",
+                "cited_by_count": 37803
+              },
+              {
+                "openalex_id": "W4224035735",
+                "title": "Hierarchical Text-Conditional Image Generation with CLIP Latents",
+                "year": 2022,
+                "url": "https://doi.org/10.48550/arxiv.2204.06125",
+                "cited_by_count": 10726
+              },
+              {
+                "openalex_id": "W4390872297",
+                "title": "Scalable Diffusion Models with Transformers",
+                "year": 2023,
+                "url": "https://doi.org/10.1109/iccv51070.2023.00387",
+                "cited_by_count": 9650
+              },
+              {
+                "openalex_id": "W4288099666",
+                "title": "Classifier-Free Diffusion Guidance",
+                "year": 2022,
+                "url": "https://doi.org/10.48550/arxiv.2207.12598",
+                "cited_by_count": 7474
+              },
+              {
+                "openalex_id": "W4281485151",
+                "title": "Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding",
+                "year": 2022,
+                "url": "https://doi.org/10.48550/arxiv.2205.11487",
+                "cited_by_count": 4519
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, Advanced Image Processing Techniques; my abstract says: “We show that cascaded diffusion models are capable of generating high fidelity images on the class-conditional ImageNet generation benchmark, without any assistance…”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, Advanced Image Processing Techniques"
+          },
+          {
+            "source": "abstract",
+            "quote": "We show that cascaded diffusion models are capable of generating high fidelity images on the class-conditional ImageNet generation benchmark, without any assistance from auxiliary image classifiers to boost sample quality."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4390873135",
+      "openalex_id": "W4390873135",
+      "doi": "10.1109/iccv51070.2023.00701",
+      "title": "Tune-A-Video: One-Shot Tuning of Image Diffusion Models for Text-to-Video Generation",
+      "authors": [
+        {
+          "name": "Jay Zhangjie Wu",
+          "orcid": null
+        },
+        {
+          "name": "Yixiao Ge",
+          "orcid": "https://orcid.org/0000-0002-5351-5329"
+        },
+        {
+          "name": "Xintao Wang",
+          "orcid": "https://orcid.org/0000-0001-6585-8604"
+        },
+        {
+          "name": "Stan Weixian Lei",
+          "orcid": null
+        },
+        {
+          "name": "Yuchao Gu",
+          "orcid": "https://orcid.org/0009-0007-7167-8766"
+        },
+        {
+          "name": "Yufei Shi",
+          "orcid": "https://orcid.org/0000-0002-6999-0191"
+        },
+        {
+          "name": "Wynne Hsu",
+          "orcid": "https://orcid.org/0000-0002-4142-8893"
+        },
+        {
+          "name": "Ying Shan",
+          "orcid": "https://orcid.org/0000-0001-7673-8325"
+        },
+        {
+          "name": "Xiaohu Qie",
+          "orcid": "https://orcid.org/0000-0001-6539-1231"
+        },
+        {
+          "name": "Mike Zheng Shou",
+          "orcid": "https://orcid.org/0000-0002-7681-2166"
+        }
+      ],
+      "publication_year": 2023,
+      "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "abstract": "To replicate the success of text-to-image (T2I) generation, recent works employ large-scale video datasets to train a text-to-video (T2V) generator. Despite their promising results, such paradigm is computationally expensive. In this work, we propose a new T2V generation setting—One-Shot Video Tuning, where only one text-video pair is presented. Our model is built on state-of-the-art T2I diffusion models pre-trained on massive image data. We make two key observations: 1) T2I models can generate still images that represent verb terms; 2) extending T2I models to generate multiple images concurrently exhibits surprisingly good content consistency. To further learn continuous motion, we introduce Tune-A-Video, which involves a tailored spatio-temporal attention mechanism and an efficient one-shot tuning strategy. At inference, we employ DDIM inversion to provide structure guidance for sampling. Extensive qualitative and numerical experiments demonstrate the remarkable ability of our method across various applications.",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Multimodal Machine Learning Applications",
+        "Digital Media and Visual Art",
+        "text-to-video generation",
+        "image diffusion models"
+      ],
+      "source_url": "https://doi.org/10.1109/iccv51070.2023.00701",
+      "open_access_url": "https://arxiv.org/pdf/2212.11565",
+      "is_open_access": true,
+      "cited_by_count": 1346,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4390873135",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4390873135",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:49.592322Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this work, we propose a new T2V generation setting—One-Shot Video Tuning, where only one text-video pair is presented.",
+            "fact": "In this work, we propose a new T2V generation setting—One-Shot Video Tuning, where only one text-video pair is presented.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this work, we propose a new T2V generation setting—One-Shot Video Tuning, where only one text-video pair is presented."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Our model is built on state-of-the-art T2I diffusion models pre-trained on massive image data.",
+            "fact": "Our model is built on state-of-the-art T2I diffusion models pre-trained on massive image data.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Our model is built on state-of-the-art T2I diffusion models pre-trained on massive image data."
+              }
+            ]
+          },
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Multimodal Machine Learning Applications",
+            "Digital Media and Visual Art",
+            "text-to-video generation",
+            "image diffusion models"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "Extensive qualitative and numerical experiments demonstrate the remarkable ability of our method across various applications.",
+              "fact": "Extensive qualitative and numerical experiments demonstrate the remarkable ability of our method across various applications.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Extensive qualitative and numerical experiments demonstrate the remarkable ability of our method across various applications."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W1901129140",
+                "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+                "year": 2015,
+                "url": "https://doi.org/10.1007/978-3-319-24574-4_28",
+                "cited_by_count": 120725
+              },
+              {
+                "openalex_id": "W3135367836",
+                "title": "Learning Transferable Visual Models From Natural Language Supervision",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2103.00020",
+                "cited_by_count": 62735
+              },
+              {
+                "openalex_id": "W4312933868",
+                "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+                "year": 2022,
+                "url": "https://doi.org/10.1109/cvpr52688.2022.01042",
+                "cited_by_count": 37803
+              },
+              {
+                "openalex_id": "W3036167779",
+                "title": "Denoising Diffusion Probabilistic Models",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2006.11239",
+                "cited_by_count": 21097
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4387195417",
+                "title": "Diffusion Models: A Comprehensive Survey of Methods and Applications",
+                "year": 2023,
+                "url": "https://doi.org/10.1145/3626235",
+                "cited_by_count": 3311
+              },
+              {
+                "openalex_id": "W4402660110",
+                "title": "VBench: Comprehensive Benchmark Suite for Video Generative Models",
+                "year": 2024,
+                "url": "https://doi.org/10.1109/cvpr52733.2024.02060",
+                "cited_by_count": 2518
+              },
+              {
+                "openalex_id": "W4393138529",
+                "title": "Parameter-Efficient Fine-Tuning for Large Models: A Comprehensive Survey",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2403.14608",
+                "cited_by_count": 1624
+              },
+              {
+                "openalex_id": "W4399597451",
+                "title": "The Prompt Report: A Systematic Survey of Prompt Engineering Techniques",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2406.06608",
+                "cited_by_count": 1127
+              },
+              {
+                "openalex_id": "W4390873195",
+                "title": "MasaCtrl: Tuning-Free Mutual Self-Attention Control for Consistent Image Synthesis and Editing",
+                "year": 2023,
+                "url": "https://doi.org/10.1109/iccv51070.2023.02062",
+                "cited_by_count": 1064
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, text-to-video generation; my abstract says: “To replicate the success of text-to-image (T2I) generation, recent works employ large-scale video datasets to train a text-to-video (T2V) generator.”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, text-to-video generation"
+          },
+          {
+            "source": "abstract",
+            "quote": "To replicate the success of text-to-image (T2I) generation, recent works employ large-scale video datasets to train a text-to-video (T2V) generator."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4386076403",
+      "openalex_id": "W4386076403",
+      "doi": "10.1109/cvpr52729.2023.02154",
+      "title": "LayoutDiffusion: Controllable Diffusion Model for Layout-to-Image Generation",
+      "authors": [
+        {
+          "name": "Guangcong Zheng",
+          "orcid": "https://orcid.org/0000-0002-9943-1577"
+        },
+        {
+          "name": "Xianpan Zhou",
+          "orcid": null
+        },
+        {
+          "name": "Xuewei Li",
+          "orcid": "https://orcid.org/0000-0002-3414-8754"
+        },
+        {
+          "name": "Zhongang Qi",
+          "orcid": "https://orcid.org/0000-0001-8298-4063"
+        },
+        {
+          "name": "Ying Shan",
+          "orcid": "https://orcid.org/0000-0001-7673-8325"
+        },
+        {
+          "name": "Xi Li",
+          "orcid": "https://orcid.org/0000-0003-3023-1662"
+        }
+      ],
+      "publication_year": 2023,
+      "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "abstract": "Recently, diffusion models have achieved great success in image synthesis. However, when it comes to the layout-to-image generation where an image often has a complex scene of multiple objects, how to make strong control over both the global layout map and each detailed object remains a challenging task. In this paper, we propose a diffusion model named LayoutDiffusion that can obtain higher generation quality and greater controllability than the previous works. To overcome the difficult multimodal fusion of image and layout, we propose to construct a structural image patch with region information and transform the patched image into a special layout to fuse with the normal layout in a unified form. Moreover, Layout Fusion Module (LFM) and Object-aware Cross Attention (OaCA) are proposed to model the relationship among multiple objects and designed to be object-aware and position-sensitive, allowing for precisely controlling the spatial related information. Extensive experiments show that our LayoutDiffusion out-performs the previous SOTA methods on FID, CAS by relatively 46.35%,26.70% on COCO-stuff and 44.29%,41.82% on VG. Code is available at https://github.com/ZGCTroy/LayoutDiffusion.",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Multimodal Machine Learning Applications",
+        "Advanced Neural Network Applications",
+        "diffusion models",
+        "controllable image synthesis"
+      ],
+      "source_url": "https://doi.org/10.1109/cvpr52729.2023.02154",
+      "open_access_url": "https://arxiv.org/pdf/2303.17189",
+      "is_open_access": true,
+      "cited_by_count": 454,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4386076403",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4386076403",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:50.164839Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this paper, we propose a diffusion model named LayoutDiffusion that can obtain higher generation quality and greater controllability than the previous works.",
+            "fact": "In this paper, we propose a diffusion model named LayoutDiffusion that can obtain higher generation quality and greater controllability than the previous works.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this paper, we propose a diffusion model named LayoutDiffusion that can obtain higher generation quality and greater controllability than the previous works."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Recently, diffusion models have achieved great success in image synthesis.",
+            "fact": "Recently, diffusion models have achieved great success in image synthesis.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Recently, diffusion models have achieved great success in image synthesis."
+              }
+            ]
+          },
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Multimodal Machine Learning Applications",
+            "Advanced Neural Network Applications",
+            "diffusion models",
+            "controllable image synthesis"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, when it comes to the layout-to-image generation where an image often has a complex scene of multiple objects, how to make strong control over both the global layout map and each detailed object remains a challenging task.",
+              "fact": "However, when it comes to the layout-to-image generation where an image often has a complex scene of multiple objects, how to make strong control over both the global layout map and each detailed object remains a challenging task.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, when it comes to the layout-to-image generation where an image often has a complex scene of multiple objects, how to make strong control over both the global layout map and each detailed object remains a challenging task."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2194775991",
+                "title": "Deep Residual Learning for Image Recognition",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.90",
+                "cited_by_count": 292680
+              },
+              {
+                "openalex_id": "W1483870316",
+                "title": "You Only Look Once: Unified, Real-Time Object Detection",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.91",
+                "cited_by_count": 67693
+              },
+              {
+                "openalex_id": "W1861492603",
+                "title": "Microsoft COCO: Common Objects in Context",
+                "year": 2014,
+                "url": "https://doi.org/10.1007/978-3-319-10602-1_48",
+                "cited_by_count": 61116
+              },
+              {
+                "openalex_id": "W2183341477",
+                "title": "Rethinking the Inception Architecture for Computer Vision",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.308",
+                "cited_by_count": 38811
+              },
+              {
+                "openalex_id": "W2552465644",
+                "title": "Image-to-Image Translation with Conditional Adversarial Networks",
+                "year": 2017,
+                "url": "https://doi.org/10.1109/cvpr.2017.632",
+                "cited_by_count": 28365
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4393148714",
+                "title": "T2I-Adapter: Learning Adapters to Dig Out More Controllable Ability for Text-to-Image Diffusion Models",
+                "year": 2024,
+                "url": "https://doi.org/10.1609/aaai.v38i5.28226",
+                "cited_by_count": 2250
+              },
+              {
+                "openalex_id": "W4402778069",
+                "title": "Driving Into the Future: Multiview Visual Forecasting and Planning with World Model for Autonomous Driving",
+                "year": 2024,
+                "url": "https://doi.org/10.1109/cvpr52733.2024.01397",
+                "cited_by_count": 509
+              },
+              {
+                "openalex_id": "W4378446358",
+                "title": "LLM-grounded Diffusion: Enhancing Prompt Understanding of Text-to-Image Diffusion Models with Large Language Models",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2305.13655",
+                "cited_by_count": 304
+              },
+              {
+                "openalex_id": "W4386180266",
+                "title": "Multimodal Image Synthesis and Editing: The Generative AI Era",
+                "year": 2023,
+                "url": "https://doi.org/10.1109/tpami.2023.3305243",
+                "cited_by_count": 253
+              },
+              {
+                "openalex_id": "W4402727021",
+                "title": "Panacea: Panoramic and Controllable Video Generation for Autonomous Driving",
+                "year": 2024,
+                "url": "https://doi.org/10.1109/cvpr52733.2024.00659",
+                "cited_by_count": 232
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, diffusion models; my abstract says: “Recently, diffusion models have achieved great success in image synthesis.”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, diffusion models"
+          },
+          {
+            "source": "abstract",
+            "quote": "Recently, diffusion models have achieved great success in image synthesis."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4399554455",
+      "openalex_id": "W4399554455",
+      "doi": "10.48550/arxiv.2406.06525",
+      "title": "Autoregressive Model Beats Diffusion: Llama for Scalable Image Generation",
+      "authors": [
+        {
+          "name": "Peize Sun",
+          "orcid": "https://orcid.org/0000-0003-0636-2224"
+        },
+        {
+          "name": "Yi Jiang",
+          "orcid": "https://orcid.org/0000-0002-7519-6365"
+        },
+        {
+          "name": "Shoufa Chen",
+          "orcid": "https://orcid.org/0000-0002-6126-2595"
+        },
+        {
+          "name": "Shilong Zhang",
+          "orcid": "https://orcid.org/0000-0003-3218-0491"
+        },
+        {
+          "name": "Bingyue Peng",
+          "orcid": null
+        },
+        {
+          "name": "Ping Luo",
+          "orcid": null
+        },
+        {
+          "name": "Zehuan Yuan",
+          "orcid": "https://orcid.org/0000-0002-0349-9367"
+        }
+      ],
+      "publication_year": 2024,
+      "venue": "arXiv (Cornell University)",
+      "abstract": "We introduce LlamaGen, a new family of image generation models that apply original ``next-token prediction'' paradigm of large language models to visual generation domain. It is an affirmative answer to whether vanilla autoregressive models, e.g., Llama, without inductive biases on visual signals can achieve state-of-the-art image generation performance if scaling properly. We reexamine design spaces of image tokenizers, scalability properties of image generation models, and their training data quality. The outcome of this exploration consists of: (1) An image tokenizer with downsample ratio of 16, reconstruction quality of 0.94 rFID and codebook usage of 97% on ImageNet benchmark. (2) A series of class-conditional image generation models ranging from 111M to 3.1B parameters, achieving 2.18 FID on ImageNet 256x256 benchmarks, outperforming the popular diffusion models such as LDM, DiT. (3) A text-conditional image generation model with 775M parameters, from two-stage training on LAION-COCO and high aesthetics quality images, demonstrating competitive performance of visual quality and text alignment. (4) We verify the effectiveness of LLM serving frameworks in optimizing the inference speed of image generation models and achieve 326% - 414% speedup. We release all models and codes to facilitate open-source community of visual generation and multimodal foundation models.",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Multimodal Machine Learning Applications",
+        "Advanced Neural Network Applications",
+        "autoregressive image generation",
+        "next-token prediction"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.2406.06525",
+      "open_access_url": "https://arxiv.org/pdf/2406.06525",
+      "is_open_access": true,
+      "cited_by_count": 938,
+      "work_type": "preprint",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4399554455",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4399554455",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:50.718567Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "We introduce LlamaGen, a new family of image generation models that apply original ``next-token prediction'' paradigm of large language models to visual generation domain.",
+            "fact": "We introduce LlamaGen, a new family of image generation models that apply original ``next-token prediction'' paradigm of large language models to visual generation domain.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We introduce LlamaGen, a new family of image generation models that apply original ``next-token prediction'' paradigm of large language models to visual generation domain."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "(2) A series of class-conditional image generation models ranging from 111M to 3.1B parameters, achieving 2.18 FID on ImageNet 256x256 benchmarks, outperforming the popular diffusion models such as LDM, DiT.",
+            "fact": "(2) A series of class-conditional image generation models ranging from 111M to 3.1B parameters, achieving 2.18 FID on ImageNet 256x256 benchmarks, outperforming the popular diffusion models such as LDM, DiT.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "(2) A series of class-conditional image generation models ranging from 111M to 3.1B parameters, achieving 2.18 FID on ImageNet 256x256 benchmarks, outperforming the popular diffusion models such as LDM, DiT."
+              }
+            ]
+          },
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Multimodal Machine Learning Applications",
+            "Advanced Neural Network Applications",
+            "autoregressive image generation",
+            "next-token prediction"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "(4) We verify the effectiveness of LLM serving frameworks in optimizing the inference speed of image generation models and achieve 326% - 414% speedup.",
+              "fact": "(4) We verify the effectiveness of LLM serving frameworks in optimizing the inference speed of image generation models and achieve 326% - 414% speedup.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "(4) We verify the effectiveness of LLM serving frameworks in optimizing the inference speed of image generation models and achieve 326% - 414% speedup."
+                }
+              ],
+              "kind": "experimental"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2108598243",
+                "title": "ImageNet: A large-scale hierarchical image database",
+                "year": 2009,
+                "url": "https://doi.org/10.1109/cvpr.2009.5206848",
+                "cited_by_count": 87811
+              },
+              {
+                "openalex_id": "W2896457183",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2018,
+                "url": "https://doi.org/10.48550/arxiv.1810.04805",
+                "cited_by_count": 83883
+              },
+              {
+                "openalex_id": "W1861492603",
+                "title": "Microsoft COCO: Common Objects in Context",
+                "year": 2014,
+                "url": "https://doi.org/10.1007/978-3-319-10602-1_48",
+                "cited_by_count": 61116
+              },
+              {
+                "openalex_id": "W4327810158",
+                "title": "GPT-4 Technical Report",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2303.08774",
+                "cited_by_count": 56700
+              },
+              {
+                "openalex_id": "W1959608418",
+                "title": "Auto-Encoding Variational Bayes",
+                "year": 2013,
+                "url": "https://doi.org/10.48550/arxiv.1312.6114",
+                "cited_by_count": 45017
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4406191642",
+                "title": "Cosmos World Foundation Model Platform for Physical AI",
+                "year": 2025,
+                "url": "https://doi.org/10.48550/arxiv.2501.03575",
+                "cited_by_count": 1149
+              },
+              {
+                "openalex_id": "W4406975803",
+                "title": "Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling",
+                "year": 2025,
+                "url": "https://doi.org/10.48550/arxiv.2501.17811",
+                "cited_by_count": 1085
+              },
+              {
+                "openalex_id": "W4403799526",
+                "title": "Emu3: Next-Token Prediction is All You Need",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2409.18869",
+                "cited_by_count": 1039
+              },
+              {
+                "openalex_id": "W4403662644",
+                "title": "Show-o: One Single Transformer to Unify Multimodal Understanding and Generation",
+                "year": 2025,
+                "url": "https://doi.org/10.48550/arxiv.2408.12528",
+                "cited_by_count": 753
+              },
+              {
+                "openalex_id": "W4413145497",
+                "title": "Janus: Decoupling Visual Encoding for Unified Multimodal Understanding and Generation",
+                "year": 2025,
+                "url": "https://doi.org/10.1109/cvpr52734.2025.01210",
+                "cited_by_count": 647
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, autoregressive image generation; my abstract says: “(2) A series of class-conditional image generation models ranging from 111M to 3.1B parameters, achieving 2.18 FID on ImageNet 256x256 benchmarks, outperforming…”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, autoregressive image generation"
+          },
+          {
+            "source": "abstract",
+            "quote": "(2) A series of class-conditional image generation models ranging from 111M to 3.1B parameters, achieving 2.18 FID on ImageNet 256x256 benchmarks, outperforming the popular diffusion models such as LDM, DiT."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4386083087",
+      "openalex_id": "W4386083087",
+      "doi": "10.1109/cvpr52729.2023.01368",
+      "title": "Conditional Text Image Generation with Diffusion Models",
+      "authors": [
+        {
+          "name": "Yuanzhi Zhu",
+          "orcid": "https://orcid.org/0000-0003-0900-1379"
+        },
+        {
+          "name": "Zhaohai Li",
+          "orcid": null
+        },
+        {
+          "name": "Tianwei Wang",
+          "orcid": "https://orcid.org/0000-0003-2507-878X"
+        },
+        {
+          "name": "Mengchao He",
+          "orcid": "https://orcid.org/0009-0004-3759-4727"
+        },
+        {
+          "name": "Cong Yao",
+          "orcid": "https://orcid.org/0000-0001-6564-4796"
+        }
+      ],
+      "publication_year": 2023,
+      "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "abstract": "Current text recognition systems, including those for handwritten scripts and scene text, have relied heavily on image synthesis and augmentation, since it is difficult to realize real-world complexity and diversity through collecting and annotating enough real text images. In this paper, we explore the problem of text image generation, by taking advantage of the powerful abilities of Diffusion Models in generating photo-realistic and diverse image samples with given conditions, and propose a method called Conditional Text Image Generation with Diffusion Models (CTIG-DM for short). To conform to the characteristics of text images, we devise three conditions: image condition, text condition, and style condition, which can be used to control the attributes, contents, and styles of the samples in the image generation process. Specifically, four text image generation modes, namely: (1) synthesis mode, (2) augmentation mode, (3) recovery mode, and (4) imitation mode, can be derived by combining and configuring these three conditions. Extensive experiments on both handwritten and scene text demonstrate that the proposed CTIG-DM is able to produce image samples that simulate real-world complexity and diversity, and thus can boost the performance of existing text recognizers. Besides, CTIG-DM shows its appealing potential in domain adaptation and generating images containing Out-Of-Vocabulary (OOV) words.",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Handwritten Text Recognition Techniques",
+        "Advanced Neural Network Applications",
+        "text-to-image generation",
+        "diffusion models"
+      ],
+      "source_url": "https://doi.org/10.1109/cvpr52729.2023.01368",
+      "open_access_url": "https://arxiv.org/pdf/2306.10804",
+      "is_open_access": true,
+      "cited_by_count": 167,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4386083087",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4386083087",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:51.654058Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this paper, we explore the problem of text image generation, by taking advantage of the powerful abilities of Diffusion Models in generating photo-realistic and diverse image samples with given conditions, and propose a method called Conditional Text Image Generation…",
+            "fact": "In this paper, we explore the problem of text image generation, by taking advantage of the powerful abilities of Diffusion Models in generating photo-realistic and diverse image samples with given conditions, and propose a method called Conditional Text Image Generation with Diffusion Models (CTIG-DM for short).",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this paper, we explore the problem of text image generation, by taking advantage of the powerful abilities of Diffusion Models in generating photo-realistic and diverse image samples with given conditions, and propose a method called Conditional Text Image Generation with Diffusion Models (CTIG-DM for short)."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Handwritten Text Recognition Techniques",
+            "Advanced Neural Network Applications",
+            "text-to-image generation",
+            "diffusion models"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W1901129140",
+                "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+                "year": 2015,
+                "url": "https://doi.org/10.1007/978-3-319-24574-4_28",
+                "cited_by_count": 120725
+              },
+              {
+                "openalex_id": "W2963341956",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2019,
+                "url": "https://doi.org/10.18653/v1/n19-1423",
+                "cited_by_count": 100828
+              },
+              {
+                "openalex_id": "W2896457183",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2018,
+                "url": "https://doi.org/10.48550/arxiv.1810.04805",
+                "cited_by_count": 83883
+              },
+              {
+                "openalex_id": "W2908510526",
+                "title": "Decoupled Weight Decay Regularization",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1711.05101",
+                "cited_by_count": 34676
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4406472599",
+                "title": "Learning from models beyond fine-tuning",
+                "year": 2025,
+                "url": "https://doi.org/10.1038/s42256-024-00961-0",
+                "cited_by_count": 182
+              },
+              {
+                "openalex_id": "W4393148042",
+                "title": "FontDiffuser: One-Shot Font Generation via Denoising Diffusion with Multi-Scale Content Aggregation and Style Contrastive Learning",
+                "year": 2024,
+                "url": "https://doi.org/10.1609/aaai.v38i7.28482",
+                "cited_by_count": 142
+              },
+              {
+                "openalex_id": "W4410341278",
+                "title": "Efficient Diffusion Models: A Comprehensive Survey From Principles to Practices",
+                "year": 2025,
+                "url": "https://doi.org/10.1109/tpami.2025.3569700",
+                "cited_by_count": 107
+              },
+              {
+                "openalex_id": "W4409723823",
+                "title": "Diff-Retinex++: Retinex-Driven Reinforced Diffusion Model for Low-Light Image Enhancement",
+                "year": 2025,
+                "url": "https://doi.org/10.1109/tpami.2025.3563612",
+                "cited_by_count": 91
+              },
+              {
+                "openalex_id": "W4404024950",
+                "title": "One-DM: One-Shot Diffusion Mimicker for Handwritten Text Generation",
+                "year": 2024,
+                "url": "https://doi.org/10.1007/978-3-031-73636-0_24",
+                "cited_by_count": 84
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, text-to-image generation; my abstract says: “In this paper, we explore the problem of text image generation, by taking advantage of the powerful abilities of Diffusion Models in…”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, text-to-image generation"
+          },
+          {
+            "source": "abstract",
+            "quote": "In this paper, we explore the problem of text image generation, by taking advantage of the powerful abilities of Diffusion Models in generating photo-realistic and diverse image samples with given conditions, and propose a method called Conditional Text Image Generation with Diffusion Models (CTIG-DM for short)."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4372336638",
+      "openalex_id": "W4372336638",
+      "doi": "10.1038/s41598-023-34341-2",
+      "title": "Denoising diffusion probabilistic models for 3D medical image generation",
+      "authors": [
+        {
+          "name": "Firas Khader",
+          "orcid": "https://orcid.org/0000-0001-5089-3589"
+        },
+        {
+          "name": "Gustav Anton Müller‐Franzes",
+          "orcid": "https://orcid.org/0000-0002-7413-2570"
+        },
+        {
+          "name": "Soroosh Tayebi Arasteh",
+          "orcid": "https://orcid.org/0000-0003-1015-7733"
+        },
+        {
+          "name": "Tianyu Han",
+          "orcid": "https://orcid.org/0000-0002-8636-6462"
+        },
+        {
+          "name": "Christoph Haarburger",
+          "orcid": "https://orcid.org/0000-0002-2405-640X"
+        },
+        {
+          "name": "Maximilian Franz Schulze-Hagen",
+          "orcid": "https://orcid.org/0000-0002-9182-2688"
+        },
+        {
+          "name": "Philipp Schad",
+          "orcid": "https://orcid.org/0000-0003-1158-0568"
+        },
+        {
+          "name": "Sandy Engelhardt",
+          "orcid": "https://orcid.org/0000-0001-8816-7654"
+        },
+        {
+          "name": "Bettina Baeßler",
+          "orcid": "https://orcid.org/0000-0002-3244-3864"
+        },
+        {
+          "name": "Sebastian Foersch",
+          "orcid": "https://orcid.org/0000-0002-4740-6900"
+        },
+        {
+          "name": "Johannes Stegmaier",
+          "orcid": "https://orcid.org/0000-0003-4072-3759"
+        },
+        {
+          "name": "Christiane Katharina Kuhl",
+          "orcid": "https://orcid.org/0000-0001-8696-2363"
+        },
+        {
+          "name": "Sven Nebelung",
+          "orcid": "https://orcid.org/0000-0002-5267-9962"
+        },
+        {
+          "name": "Jakob Nikolas Kather",
+          "orcid": "https://orcid.org/0000-0002-3730-5348"
+        },
+        {
+          "name": "Daniel Truhn",
+          "orcid": "https://orcid.org/0000-0002-9605-0728"
+        }
+      ],
+      "publication_year": 2023,
+      "venue": "Scientific Reports",
+      "abstract": "Recent advances in computer vision have shown promising results in image generation. Diffusion probabilistic models have generated realistic images from textual input, as demonstrated by DALL-E 2, Imagen, and Stable Diffusion. However, their use in medicine, where imaging data typically comprises three-dimensional volumes, has not been systematically evaluated. Synthetic images may play a crucial role in privacy-preserving artificial intelligence and can also be used to augment small datasets. We show that diffusion probabilistic models can synthesize high-quality medical data for magnetic resonance imaging (MRI) and computed tomography (CT). For quantitative evaluation, two radiologists rated the quality of the synthesized images regarding \"realistic image appearance\", \"anatomical correctness\", and \"consistency between slices\". Furthermore, we demonstrate that synthetic images can be used in self-supervised pre-training and improve the performance of breast segmentation models when data is scarce (Dice scores, 0.91 [without synthetic data], 0.95 [with synthetic data]).",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Artificial Intelligence in Healthcare and Education",
+        "Medical Image Segmentation Techniques",
+        "denoising diffusion probabilistic models",
+        "synthetic medical images"
+      ],
+      "source_url": "https://doi.org/10.1038/s41598-023-34341-2",
+      "open_access_url": "https://www.nature.com/articles/s41598-023-34341-2.pdf",
+      "is_open_access": true,
+      "cited_by_count": 537,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4372336638",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4372336638",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:52.335565Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Recent advances in computer vision have shown promising results in image generation.",
+            "fact": "Recent advances in computer vision have shown promising results in image generation.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Recent advances in computer vision have shown promising results in image generation."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Furthermore, we demonstrate that synthetic images can be used in self-supervised pre-training and improve the performance of breast segmentation models when data is scarce (Dice scores, 0.91 [without synthetic data], 0.95 [with synthetic data]).",
+            "fact": "Furthermore, we demonstrate that synthetic images can be used in self-supervised pre-training and improve the performance of breast segmentation models when data is scarce (Dice scores, 0.91 [without synthetic data], 0.95 [with synthetic data]).",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Furthermore, we demonstrate that synthetic images can be used in self-supervised pre-training and improve the performance of breast segmentation models when data is scarce (Dice scores, 0.91 [without synthetic data], 0.95 [with synthetic data])."
+              }
+            ]
+          },
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Artificial Intelligence in Healthcare and Education",
+            "Medical Image Segmentation Techniques",
+            "denoising diffusion probabilistic models",
+            "synthetic medical images"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, their use in medicine, where imaging data typically comprises three-dimensional volumes, has not been systematically evaluated.",
+              "fact": "However, their use in medicine, where imaging data typically comprises three-dimensional volumes, has not been systematically evaluated.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, their use in medicine, where imaging data typically comprises three-dimensional volumes, has not been systematically evaluated."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W1901129140",
+                "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+                "year": 2015,
+                "url": "https://doi.org/10.1007/978-3-319-24574-4_28",
+                "cited_by_count": 120725
+              },
+              {
+                "openalex_id": "W1903029394",
+                "title": "Fully convolutional networks for semantic segmentation",
+                "year": 2015,
+                "url": "https://doi.org/10.1109/cvpr.2015.7298965",
+                "cited_by_count": 45492
+              },
+              {
+                "openalex_id": "W1959608418",
+                "title": "Auto-Encoding Variational Bayes",
+                "year": 2013,
+                "url": "https://doi.org/10.48550/arxiv.1312.6114",
+                "cited_by_count": 45017
+              },
+              {
+                "openalex_id": "W4312933868",
+                "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+                "year": 2022,
+                "url": "https://doi.org/10.1109/cvpr52688.2022.01042",
+                "cited_by_count": 37803
+              },
+              {
+                "openalex_id": "W2908510526",
+                "title": "Decoupled Weight Decay Regularization",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1711.05101",
+                "cited_by_count": 34676
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4401397240",
+                "title": "A generalist vision–language foundation model for diverse biomedical tasks",
+                "year": 2024,
+                "url": "https://doi.org/10.1038/s41591-024-03185-2",
+                "cited_by_count": 717
+              },
+              {
+                "openalex_id": "W4385272245",
+                "title": "A multimodal comparison of latent denoising diffusion probabilistic models and generative adversarial networks for medical image synthesis",
+                "year": 2023,
+                "url": "https://doi.org/10.1038/s41598-023-39278-0",
+                "cited_by_count": 402
+              },
+              {
+                "openalex_id": "W4367174885",
+                "title": "Deep Learning Approaches for Data Augmentation in Medical Imaging: A Review",
+                "year": 2023,
+                "url": "https://doi.org/10.3390/jimaging9040081",
+                "cited_by_count": 399
+              },
+              {
+                "openalex_id": "W4389221690",
+                "title": "Deep learning based synthesis of MRI, CT and PET: Review and analysis",
+                "year": 2023,
+                "url": "https://doi.org/10.1016/j.media.2023.103046",
+                "cited_by_count": 384
+              },
+              {
+                "openalex_id": "W4413144994",
+                "title": "Scaling Inference Time Compute for Diffusion Models",
+                "year": 2025,
+                "url": "https://doi.org/10.1109/cvpr52734.2025.00241",
+                "cited_by_count": 317
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, Medical Image Segmentation Techniques; my abstract says: “Recent advances in computer vision have shown promising results in image generation.”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, Medical Image Segmentation Techniques"
+          },
+          {
+            "source": "abstract",
+            "quote": "Recent advances in computer vision have shown promising results in image generation."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4406814982",
+      "openalex_id": "W4406814982",
+      "doi": "10.1007/s10462-025-11110-3",
+      "title": "Comprehensive exploration of diffusion models in image generation: a survey",
+      "authors": [
+        {
+          "name": "Hang Chen",
+          "orcid": "https://orcid.org/0000-0003-1861-9867"
+        },
+        {
+          "name": "Qian Xiang",
+          "orcid": null
+        },
+        {
+          "name": "Jiaxin Hu",
+          "orcid": "https://orcid.org/0000-0002-1691-7820"
+        },
+        {
+          "name": "Meilin Ye",
+          "orcid": null
+        },
+        {
+          "name": "Chao Yu",
+          "orcid": "https://orcid.org/0000-0002-3710-460X"
+        },
+        {
+          "name": "Hao Cheng",
+          "orcid": "https://orcid.org/0009-0004-1848-0951"
+        },
+        {
+          "name": "Lei Zhang",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2025,
+      "venue": "Artificial Intelligence Review",
+      "abstract": "The rapid development of deep learning technology has led to the emergence of diffusion models as a promising generative model with diverse applications. These include image generation, audio and video synthesis, molecular design, and text generation. The distinctive generation mechanism and exceptional generation quality of diffusion models have made them a valuable tool in these diverse fields. However, with the extensive deployment of diffusion models in the domain of image generation, concerns pertaining to data privacy, data security, and artistic ethics have emerged with increasing prominence. Given the accelerated pace of development in the field of diffusion models, the majority of extant surveys are deficient in two respects: firstly, they fail to encompass the latest advances in diffusion-based image synthesis; and secondly, they seldom consider the potential social implications of diffusion models. In order to address these issues, this paper presents a comprehensive survey of the most recent applications of diffusion models in the field of image generation. Furthermore, it provides an in-depth analysis of the potential social impacts that may result from their use. Firstly, this paper presents a systematic survey of the background principles and theoretical foundations of diffusion models. Subsequently, this paper provides a detailed examination of the most recent applications of diffusion models across a range of image generation subfields, including style transfer, image completion, image editing, super-resolution, and beyond. Finally, we present a comprehensive examination of these social issues, addressing data privacy concerns, such as the potential for data leakage and the implementation of protective measures during model training. We also analyse the risk of malicious exploitation of the model and the defensive strategies employed to mitigate such risks. Additionally, we examine the implications of the authenticity and originality of generated images on artistic creativity and copyright protection.",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Digital Media Forensic Detection",
+        "Adversarial Robustness in Machine Learning",
+        "diffusion models",
+        "image generation"
+      ],
+      "source_url": "https://doi.org/10.1007/s10462-025-11110-3",
+      "open_access_url": "https://link.springer.com/content/pdf/10.1007/s10462-025-11110-3.pdf",
+      "is_open_access": true,
+      "cited_by_count": 152,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4406814982",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4406814982",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:52.914922Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In order to address these issues, this paper presents a comprehensive survey of the most recent applications of diffusion models in the field of image generation.",
+            "fact": "In order to address these issues, this paper presents a comprehensive survey of the most recent applications of diffusion models in the field of image generation.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In order to address these issues, this paper presents a comprehensive survey of the most recent applications of diffusion models in the field of image generation."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Digital Media Forensic Detection",
+            "Adversarial Robustness in Machine Learning",
+            "diffusion models",
+            "image generation"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, with the extensive deployment of diffusion models in the domain of image generation, concerns pertaining to data privacy, data security, and artistic ethics have emerged with increasing prominence.",
+              "fact": "However, with the extensive deployment of diffusion models in the domain of image generation, concerns pertaining to data privacy, data security, and artistic ethics have emerged with increasing prominence.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, with the extensive deployment of diffusion models in the domain of image generation, concerns pertaining to data privacy, data security, and artistic ethics have emerged with increasing prominence."
+                }
+              ],
+              "origin": "author_reported"
+            },
+            {
+              "text": "Given the accelerated pace of development in the field of diffusion models, the majority of extant surveys are deficient in two respects: firstly, they fail to encompass the latest advances in diffusion-based image synthesis; and secondly, they seldom consider the potential social implications of diffusion models.",
+              "fact": "Given the accelerated pace of development in the field of diffusion models, the majority of extant surveys are deficient in two respects: firstly, they fail to encompass the latest advances in diffusion-based image synthesis; and secondly, they seldom consider the potential social implications of diffusion models.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Given the accelerated pace of development in the field of diffusion models, the majority of extant surveys are deficient in two respects: firstly, they fail to encompass the latest advances in diffusion-based image synthesis; and secondly, they seldom consider the potential social implications of diffusion models."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W1901129140",
+                "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+                "year": 2015,
+                "url": "https://doi.org/10.1007/978-3-319-24574-4_28",
+                "cited_by_count": 120725
+              },
+              {
+                "openalex_id": "W2919115771",
+                "title": "Deep learning",
+                "year": 2015,
+                "url": "https://doi.org/10.1038/nature14539",
+                "cited_by_count": 111682
+              },
+              {
+                "openalex_id": "W3135367836",
+                "title": "Learning Transferable Visual Models From Natural Language Supervision",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2103.00020",
+                "cited_by_count": 62735
+              },
+              {
+                "openalex_id": "W2981852735",
+                "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1910.10683",
+                "cited_by_count": 31859
+              },
+              {
+                "openalex_id": "W1981276685",
+                "title": "Advances in neural information processing systems 7",
+                "year": 1997,
+                "url": "https://doi.org/10.1016/s0925-2312(97)90018-7",
+                "cited_by_count": 22094
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4414444156",
+                "title": "Generative AI of things for sustainable smart cities: Synergizing cognitive augmentation, resource efficiency, network traffic, cybersecurity, and anomaly detection for environmental performance",
+                "year": 2025,
+                "url": "https://doi.org/10.1016/j.scs.2025.106826",
+                "cited_by_count": 58
+              },
+              {
+                "openalex_id": "W7147583614",
+                "title": "Gen-Searcher: Reinforcing Agentic Search for Image Generation",
+                "year": 2026,
+                "url": "https://doi.org/10.48550/arxiv.2603.28767",
+                "cited_by_count": 40
+              },
+              {
+                "openalex_id": "W4413149244",
+                "title": "A meta-survey of adversarial attacks against artificial intelligence algorithms, including diffusion models",
+                "year": 2025,
+                "url": "https://doi.org/10.1016/j.neucom.2025.131231",
+                "cited_by_count": 28
+              },
+              {
+                "openalex_id": "W4413358909",
+                "title": "Video diffusion generation: comprehensive review and open problems",
+                "year": 2025,
+                "url": "https://doi.org/10.1007/s10462-025-11331-6",
+                "cited_by_count": 27
+              },
+              {
+                "openalex_id": "W7154590808",
+                "title": "The next frontier of generative intelligence in smarter eco-cities: A systematic review of deep generative and hybrid modeling applications for environmental sustainability",
+                "year": 2026,
+                "url": "https://doi.org/10.1016/j.scs.2026.107408",
+                "cited_by_count": 23
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, diffusion models; my abstract says: “However, with the extensive deployment of diffusion models in the domain of image generation, concerns pertaining to data privacy, data security, and…”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, diffusion models"
+          },
+          {
+            "source": "abstract",
+            "quote": "However, with the extensive deployment of diffusion models in the domain of image generation, concerns pertaining to data privacy, data security, and artistic ethics have emerged with increasing prominence."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4417508717",
+      "openalex_id": "W4417508717",
+      "doi": "10.1109/tpami.2025.3646548",
+      "title": "Controllable Generation With Text-to-Image Diffusion Models: A Survey",
+      "authors": [
+        {
+          "name": "Pu Cao",
+          "orcid": "https://orcid.org/0000-0003-4717-1539"
+        },
+        {
+          "name": "Feng Zhou",
+          "orcid": "https://orcid.org/0000-0002-1813-6411"
+        },
+        {
+          "name": "Qing Song",
+          "orcid": "https://orcid.org/0000-0003-4616-2200"
+        },
+        {
+          "name": "Lu Yang",
+          "orcid": "https://orcid.org/0000-0003-3857-3982"
+        }
+      ],
+      "publication_year": 2025,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "abstract": "In the rapidly advancing realm of visual generation, diffusion models have revolutionized the landscape, marking a significant shift in capabilities with their impressive text-guided generative functions. However, relying solely on text for conditioning these models does not fully cater to the varied and complex requirements of different applications and scenarios. Acknowledging this shortfall, a variety of studies aim to control pre-trained text-to-image (T2I) models to support novel conditions. In this survey, we undertake a thorough review of the literature on controllable generation with T2I diffusion models, covering both the theoretical foundations and practical advancements in this domain. Our review begins with a brief introduction to the basics of denoising diffusion probabilistic models (DDPMs) and widely used T2I diffusion models. Additionally, we provide a detailed overview of research in this area, categorizing it from the condition perspective into three directions: generation with specific conditions, generation with multiple conditions, and universal controllable generation. For each category, we analyze the underlying control mechanisms and review representative methods based on their core techniques.",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Multimodal Machine Learning Applications",
+        "Advanced Neural Network Applications",
+        "controllable image generation",
+        "text-to-image diffusion models"
+      ],
+      "source_url": "https://doi.org/10.1109/tpami.2025.3646548",
+      "open_access_url": "https://arxiv.org/pdf/2403.04279",
+      "is_open_access": true,
+      "cited_by_count": 168,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4417508717",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4417508717",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:53.697882Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In the rapidly advancing realm of visual generation, diffusion models have revolutionized the landscape, marking a significant shift in capabilities with their impressive text-guided generative functions.",
+            "fact": "In the rapidly advancing realm of visual generation, diffusion models have revolutionized the landscape, marking a significant shift in capabilities with their impressive text-guided generative functions.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In the rapidly advancing realm of visual generation, diffusion models have revolutionized the landscape, marking a significant shift in capabilities with their impressive text-guided generative functions."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Multimodal Machine Learning Applications",
+            "Advanced Neural Network Applications",
+            "controllable image generation",
+            "text-to-image diffusion models"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "For each category, we analyze the underlying control mechanisms and review representative methods based on their core techniques.",
+              "fact": "For each category, we analyze the underlying control mechanisms and review representative methods based on their core techniques.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "For each category, we analyze the underlying control mechanisms and review representative methods based on their core techniques."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [
+            {
+              "text": "However, relying solely on text for conditioning these models does not fully cater to the varied and complex requirements of different applications and scenarios.",
+              "fact": "However, relying solely on text for conditioning these models does not fully cater to the varied and complex requirements of different applications and scenarios.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, relying solely on text for conditioning these models does not fully cater to the varied and complex requirements of different applications and scenarios."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2194775991",
+                "title": "Deep Residual Learning for Image Recognition",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.90",
+                "cited_by_count": 292680
+              },
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W2108598243",
+                "title": "ImageNet: A large-scale hierarchical image database",
+                "year": 2009,
+                "url": "https://doi.org/10.1109/cvpr.2009.5206848",
+                "cited_by_count": 87811
+              },
+              {
+                "openalex_id": "W2896457183",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2018,
+                "url": "https://doi.org/10.48550/arxiv.1810.04805",
+                "cited_by_count": 83883
+              },
+              {
+                "openalex_id": "W639708223",
+                "title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/tpami.2016.2577031",
+                "cited_by_count": 80979
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4406021687",
+                "title": "ControlNeXt: Powerful and Efficient Control for Image and Video Generation",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2408.06070",
+                "cited_by_count": 239
+              },
+              {
+                "openalex_id": "W4405096525",
+                "title": "Mv-Adapter: Multi-View Consistent Image Generation Made Easy",
+                "year": 2025,
+                "url": "https://doi.org/10.1109/iccv51701.2025.01520",
+                "cited_by_count": 160
+              },
+              {
+                "openalex_id": "W4406814982",
+                "title": "Comprehensive exploration of diffusion models in image generation: a survey",
+                "year": 2025,
+                "url": "https://doi.org/10.1007/s10462-025-11110-3",
+                "cited_by_count": 152
+              },
+              {
+                "openalex_id": "W4416010170",
+                "title": "Unified Multimodal Understanding and Generation Models: Advances, Challenges, and Opportunities",
+                "year": 2025,
+                "url": "https://doi.org/10.48550/arxiv.2505.02567",
+                "cited_by_count": 147
+              },
+              {
+                "openalex_id": "W4403785789",
+                "title": "Visual Prompting in Multimodal Large Language Models: A Survey",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2409.15310",
+                "cited_by_count": 112
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, controllable image generation; my abstract says: “In the rapidly advancing realm of visual generation, diffusion models have revolutionized the landscape, marking a significant shift in capabilities with their…”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, controllable image generation"
+          },
+          {
+            "source": "abstract",
+            "quote": "In the rapidly advancing realm of visual generation, diffusion models have revolutionized the landscape, marking a significant shift in capabilities with their impressive text-guided generative functions."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4393159787",
+      "openalex_id": "W4393159787",
+      "doi": "10.1609/aaai.v38i8.28696",
+      "title": "AnomalyDiffusion: Few-Shot Anomaly Image Generation with Diffusion Model",
+      "authors": [
+        {
+          "name": "Teng Hu",
+          "orcid": "https://orcid.org/0000-0003-4946-8977"
+        },
+        {
+          "name": "Jiangning Zhang",
+          "orcid": "https://orcid.org/0000-0001-8891-6766"
+        },
+        {
+          "name": "Ran Yi",
+          "orcid": "https://orcid.org/0000-0003-1858-3358"
+        },
+        {
+          "name": "Yuzhen Du",
+          "orcid": "https://orcid.org/0000-0002-1539-4247"
+        },
+        {
+          "name": "Xu Chen",
+          "orcid": "https://orcid.org/0000-0001-9434-5891"
+        },
+        {
+          "name": "Liang Liu",
+          "orcid": "https://orcid.org/0000-0002-3077-1901"
+        },
+        {
+          "name": "Yabiao Wang",
+          "orcid": "https://orcid.org/0000-0002-6592-8411"
+        },
+        {
+          "name": "Chengjie Wang",
+          "orcid": "https://orcid.org/0000-0003-4216-8090"
+        }
+      ],
+      "publication_year": 2024,
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "abstract": "Anomaly inspection plays an important role in industrial manufacture. Existing anomaly inspection methods are limited in their performance due to insufficient anomaly data. Although anomaly generation methods have been proposed to augment the anomaly data, they either suffer from poor generation authenticity or inaccurate alignment between the generated anomalies and masks. To address the above problems, we propose AnomalyDiffusion, a novel diffusion-based few-shot anomaly generation model, which utilizes the strong prior information of latent diffusion model learned from large-scale dataset to enhance the generation authenticity under few-shot training data. Firstly, we propose Spatial Anomaly Embedding, which consists of a learnable anomaly embedding and a spatial embedding encoded from an anomaly mask, disentangling the anomaly information into anomaly appearance and location information. Moreover, to improve the alignment between the generated anomalies and the anomaly masks, we introduce a novel Adaptive Attention Re-weighting Mechanism. Based on the disparities between the generated anomaly image and normal sample, it dynamically guides the model to focus more on the areas with less noticeable generated anomalies, enabling generation of accurately-matched anomalous image-mask pairs. Extensive experiments demonstrate that our model significantly outperforms the state-of-the-art methods in generation authenticity and diversity, and effectively improves the performance of downstream anomaly inspection tasks. The code and data are available in https://github.com/sjtuplayer/anomalydiffusion.",
+      "topics": [
+        "Industrial Vision Systems and Defect Detection",
+        "Generative Adversarial Networks and Image Synthesis",
+        "Anomaly Detection Techniques and Applications",
+        "few-shot learning",
+        "diffusion models"
+      ],
+      "source_url": "https://doi.org/10.1609/aaai.v38i8.28696",
+      "open_access_url": "https://ojs.aaai.org/index.php/AAAI/article/download/28696/29348",
+      "is_open_access": true,
+      "cited_by_count": 315,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4393159787",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4393159787",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:54.268910Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "To address the above problems, we propose AnomalyDiffusion, a novel diffusion-based few-shot anomaly generation model, which utilizes the strong prior information of latent diffusion model learned from large-scale dataset to enhance the generation authenticity under few-shot training data.",
+            "fact": "To address the above problems, we propose AnomalyDiffusion, a novel diffusion-based few-shot anomaly generation model, which utilizes the strong prior information of latent diffusion model learned from large-scale dataset to enhance the generation authenticity under few-shot training data.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "To address the above problems, we propose AnomalyDiffusion, a novel diffusion-based few-shot anomaly generation model, which utilizes the strong prior information of latent diffusion model learned from large-scale dataset to enhance the generation authenticity under few-shot training data."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Moreover, to improve the alignment between the generated anomalies and the anomaly masks, we introduce a novel Adaptive Attention Re-weighting Mechanism.",
+            "fact": "Moreover, to improve the alignment between the generated anomalies and the anomaly masks, we introduce a novel Adaptive Attention Re-weighting Mechanism.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Moreover, to improve the alignment between the generated anomalies and the anomaly masks, we introduce a novel Adaptive Attention Re-weighting Mechanism."
+              }
+            ]
+          },
+          "interests": [
+            "Industrial Vision Systems and Defect Detection",
+            "Generative Adversarial Networks and Image Synthesis",
+            "Anomaly Detection Techniques and Applications",
+            "few-shot learning",
+            "diffusion models"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "Extensive experiments demonstrate that our model significantly outperforms the state-of-the-art methods in generation authenticity and diversity, and effectively improves the performance of downstream anomaly inspection tasks.",
+              "fact": "Extensive experiments demonstrate that our model significantly outperforms the state-of-the-art methods in generation authenticity and diversity, and effectively improves the performance of downstream anomaly inspection tasks.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Extensive experiments demonstrate that our model significantly outperforms the state-of-the-art methods in generation authenticity and diversity, and effectively improves the performance of downstream anomaly inspection tasks."
+                }
+              ],
+              "kind": "experimental"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2194775991",
+                "title": "Deep Residual Learning for Image Recognition",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.90",
+                "cited_by_count": 292680
+              },
+              {
+                "openalex_id": "W1901129140",
+                "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+                "year": 2015,
+                "url": "https://doi.org/10.1007/978-3-319-24574-4_28",
+                "cited_by_count": 120725
+              },
+              {
+                "openalex_id": "W1959608418",
+                "title": "Auto-Encoding Variational Bayes",
+                "year": 2013,
+                "url": "https://doi.org/10.48550/arxiv.1312.6114",
+                "cited_by_count": 45017
+              },
+              {
+                "openalex_id": "W4312933868",
+                "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+                "year": 2022,
+                "url": "https://doi.org/10.1109/cvpr52688.2022.01042",
+                "cited_by_count": 37803
+              },
+              {
+                "openalex_id": "W2565639579",
+                "title": "Feature Pyramid Networks for Object Detection",
+                "year": 2017,
+                "url": "https://doi.org/10.1109/cvpr.2017.106",
+                "cited_by_count": 36567
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4415797137",
+                "title": "MambaAD: Exploring State Space Models for Multi-class Unsupervised Anomaly Detection",
+                "year": 2024,
+                "url": "https://doi.org/10.52202/079017-2274",
+                "cited_by_count": 339
+              },
+              {
+                "openalex_id": "W4411310919",
+                "title": "A survey of deep learning for industrial visual anomaly detection",
+                "year": 2025,
+                "url": "https://doi.org/10.1007/s10462-025-11287-7",
+                "cited_by_count": 201
+              },
+              {
+                "openalex_id": "W4391377100",
+                "title": "A Survey on Visual Anomaly Detection: Challenge, Approach, and Prospect",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2401.16402",
+                "cited_by_count": 153
+              },
+              {
+                "openalex_id": "W4407132623",
+                "title": "Exploring plain ViT features for multi-class unsupervised visual anomaly detection",
+                "year": 2025,
+                "url": "https://doi.org/10.1016/j.cviu.2025.104308",
+                "cited_by_count": 135
+              },
+              {
+                "openalex_id": "W7114903087",
+                "title": "A comprehensive survey for real-world industrial surface defect detection: Challenges, approaches, and prospects",
+                "year": 2025,
+                "url": "https://doi.org/10.1016/j.jmsy.2025.11.022",
+                "cited_by_count": 105
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, diffusion models; my abstract says: “To address the above problems, we propose AnomalyDiffusion, a novel diffusion-based few-shot anomaly generation model, which utilizes the strong prior information of…”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, diffusion models"
+          },
+          {
+            "source": "abstract",
+            "quote": "To address the above problems, we propose AnomalyDiffusion, a novel diffusion-based few-shot anomaly generation model, which utilizes the strong prior information of latent diffusion model learned from large-scale dataset to enhance the generation authenticity under few-shot training data."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4386076323",
+      "openalex_id": "W4386076323",
+      "doi": "10.1109/cvpr52729.2023.01769",
+      "title": "Conditional Image-to-Video Generation with Latent Flow Diffusion Models",
+      "authors": [
+        {
+          "name": "Haomiao Ni",
+          "orcid": "https://orcid.org/0009-0004-6747-4080"
+        },
+        {
+          "name": "Changhao Shi",
+          "orcid": "https://orcid.org/0009-0001-7963-991X"
+        },
+        {
+          "name": "Kai Li",
+          "orcid": "https://orcid.org/0000-0003-1266-0084"
+        },
+        {
+          "name": "Xiaolei Huang",
+          "orcid": "https://orcid.org/0000-0003-2338-6535"
+        },
+        {
+          "name": "Martin Renqiang Min",
+          "orcid": "https://orcid.org/0000-0002-8563-6133"
+        }
+      ],
+      "publication_year": 2023,
+      "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "abstract": "Conditional image-to-video (cI2V) generation aims to synthesize a new plausible video starting from an image (e.g., a person's face) and a condition (e.g., an action class label like smile). The key challenge of the cI2V task lies in the simultaneous generation of realistic spatial appearance and temporal dynamics corresponding to the given image and condition. In this paper, we propose an approach for cI2V using novel latent flow diffusion models (LFDM) that synthesize an optical flow sequence in the latent space based on the given condition to warp the given image. Compared to previous direct-synthesis-based works, our proposed LFDM can better synthesize spatial details and temporal motion by fully utilizing the spatial content of the given image and warping it in the latent space according to the generated temporally-coherent flow. The training of LFDM consists of two separate stages: (1) an unsupervised learning stage to train a latent flow auto-encoder for spatial content generation, including a flow predictor to estimate latent flow between pairs of video frames, and (2) a conditional learning stage to train a 3D-UNet-based diffusion model (DM) for temporal latent flow generation. Unlike previous DMs operating in pixel space or latent feature space that couples spatial and temporal information, the DM in our LFDM only needs to learn a low-dimensional latent flow space for motion generation, thus being more computationally efficient. We conduct comprehensive experiments on multiple datasets, where LFDM consistently outperforms prior arts. Furthermore, we show that LFDM can be easily adapted to new domains by simply finetuning the image decoder. Our code is available at https://github.com/nihaomiao/CVPR23_LFDM.",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Advanced Image Processing Techniques",
+        "Digital Media Forensic Detection",
+        "optical flow",
+        "unsupervised learning"
+      ],
+      "source_url": "https://doi.org/10.1109/cvpr52729.2023.01769",
+      "open_access_url": "https://arxiv.org/pdf/2303.13744",
+      "is_open_access": true,
+      "cited_by_count": 283,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4386076323",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4386076323",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:54.757889Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this paper, we propose an approach for cI2V using novel latent flow diffusion models (LFDM) that synthesize an optical flow sequence in the latent space based on the given condition to warp the given image.",
+            "fact": "In this paper, we propose an approach for cI2V using novel latent flow diffusion models (LFDM) that synthesize an optical flow sequence in the latent space based on the given condition to warp the given image.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this paper, we propose an approach for cI2V using novel latent flow diffusion models (LFDM) that synthesize an optical flow sequence in the latent space based on the given condition to warp the given image."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "We conduct comprehensive experiments on multiple datasets, where LFDM consistently outperforms prior arts.",
+            "fact": "We conduct comprehensive experiments on multiple datasets, where LFDM consistently outperforms prior arts.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We conduct comprehensive experiments on multiple datasets, where LFDM consistently outperforms prior arts."
+              }
+            ]
+          },
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Advanced Image Processing Techniques",
+            "Digital Media Forensic Detection",
+            "optical flow",
+            "unsupervised learning"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2194775991",
+                "title": "Deep Residual Learning for Image Recognition",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.90",
+                "cited_by_count": 292680
+              },
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W2964121744",
+                "title": "Adam: A Method for Stochastic Optimization",
+                "year": 2015,
+                "url": "https://doi.org/10.48550/arxiv.1412.6980",
+                "cited_by_count": 140919
+              },
+              {
+                "openalex_id": "W1686810756",
+                "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+                "year": 2014,
+                "url": "https://doi.org/10.48550/arxiv.1409.1556",
+                "cited_by_count": 124836
+              },
+              {
+                "openalex_id": "W1522301498",
+                "title": "Adam: A Method for Stochastic Optimization",
+                "year": 2014,
+                "url": "https://doi.org/10.48550/arxiv.1412.6980",
+                "cited_by_count": 123922
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4402660110",
+                "title": "VBench: Comprehensive Benchmark Suite for Video Generative Models",
+                "year": 2024,
+                "url": "https://doi.org/10.1109/cvpr52733.2024.02060",
+                "cited_by_count": 2518
+              },
+              {
+                "openalex_id": "W4402754210",
+                "title": "Animate Anyone: Consistent and Controllable Image-to-Video Synthesis for Character Animation",
+                "year": 2024,
+                "url": "https://doi.org/10.1109/cvpr52733.2024.00779",
+                "cited_by_count": 921
+              },
+              {
+                "openalex_id": "W4392341509",
+                "title": "Sora: A Review on Background, Technology, Limitations, and Opportunities of Large Vision Models",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2402.17177",
+                "cited_by_count": 882
+              },
+              {
+                "openalex_id": "W4406052102",
+                "title": "LTX-Video: Realtime Video Latent Diffusion",
+                "year": 2025,
+                "url": "https://doi.org/10.48550/arxiv.2501.00103",
+                "cited_by_count": 789
+              },
+              {
+                "openalex_id": "W4403003238",
+                "title": "DynamiCrafter: Animating Open-Domain Images with Video Diffusion Priors",
+                "year": 2024,
+                "url": "https://doi.org/10.1007/978-3-031-72952-2_23",
+                "cited_by_count": 583
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, Advanced Image Processing Techniques; my abstract says: “Conditional image-to-video (cI2V) generation aims to synthesize a new plausible video starting from an image (e.g., a person's face) and a condition…”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, Advanced Image Processing Techniques"
+          },
+          {
+            "source": "abstract",
+            "quote": "Conditional image-to-video (cI2V) generation aims to synthesize a new plausible video starting from an image (e.g., a person's face) and a condition (e.g., an action class label like smile)."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4386072096",
+      "openalex_id": "W4386072096",
+      "doi": "10.1109/cvpr52729.2023.02155",
+      "title": "DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation",
+      "authors": [
+        {
+          "name": "Nataniel Ruiz",
+          "orcid": "https://orcid.org/0000-0002-9966-6456"
+        },
+        {
+          "name": "Yuanzhen Li",
+          "orcid": "https://orcid.org/0000-0002-9831-8249"
+        },
+        {
+          "name": "Varun Jampani",
+          "orcid": "https://orcid.org/0000-0002-1508-6498"
+        },
+        {
+          "name": "Yael Pritch",
+          "orcid": "https://orcid.org/0000-0002-5419-3915"
+        },
+        {
+          "name": "Michael Rubinstein",
+          "orcid": null
+        },
+        {
+          "name": "Kfir Aberman",
+          "orcid": "https://orcid.org/0000-0002-4958-601X"
+        }
+      ],
+      "publication_year": 2023,
+      "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "abstract": "Large text-to-image models achieved a remarkable leap in the evolution of AI, enabling high-quality and diverse synthesis of images from a given text prompt. However, these models lack the ability to mimic the appearance of subjects in a given reference set and synthesize novel renditions of them in different contexts. In this work, we present a new approach for “personalization” of text-to-image diffusion models. Given as input just a few images of a subject, we fine-tune a pretrained text-to-image model such that it learns to bind a unique identifier with that specific subject. Once the subject is embedded in the output domain of the model, the unique identifier can be used to synthesize novel photorealistic images of the subject contextualized in different scenes. By leveraging the semantic prior embedded in the model with a new autogenous class-specific prior preservation loss, our technique enables synthesizing the subject in diverse scenes, poses, views and lighting conditions that do not appear in the reference images. We apply our technique to several previously-unassailable tasks, including subject recontextualization, text-guided view synthesis, and artistic rendering, all while preserving the subject's key features. We also provide a new dataset and evaluation protocol for this new task of subject-driven generation. Project page: https://dreambooth.github.io/",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Multimodal Machine Learning Applications",
+        "Domain Adaptation and Few-Shot Learning",
+        "DreamBooth",
+        "text-to-image diffusion models"
+      ],
+      "source_url": "https://doi.org/10.1109/cvpr52729.2023.02155",
+      "open_access_url": "https://arxiv.org/pdf/2208.12242",
+      "is_open_access": true,
+      "cited_by_count": 4928,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4386072096",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4386072096",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:55.769948Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this work, we present a new approach for “personalization” of text-to-image diffusion models.",
+            "fact": "In this work, we present a new approach for “personalization” of text-to-image diffusion models.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this work, we present a new approach for “personalization” of text-to-image diffusion models."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Large text-to-image models achieved a remarkable leap in the evolution of AI, enabling high-quality and diverse synthesis of images from a given text prompt.",
+            "fact": "Large text-to-image models achieved a remarkable leap in the evolution of AI, enabling high-quality and diverse synthesis of images from a given text prompt.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Large text-to-image models achieved a remarkable leap in the evolution of AI, enabling high-quality and diverse synthesis of images from a given text prompt."
+              }
+            ]
+          },
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Multimodal Machine Learning Applications",
+            "Domain Adaptation and Few-Shot Learning",
+            "DreamBooth",
+            "text-to-image diffusion models"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, these models lack the ability to mimic the appearance of subjects in a given reference set and synthesize novel renditions of them in different contexts.",
+              "fact": "However, these models lack the ability to mimic the appearance of subjects in a given reference set and synthesize novel renditions of them in different contexts.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, these models lack the ability to mimic the appearance of subjects in a given reference set and synthesize novel renditions of them in different contexts."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W3135367836",
+                "title": "Learning Transferable Visual Models From Natural Language Supervision",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2103.00020",
+                "cited_by_count": 62735
+              },
+              {
+                "openalex_id": "W2981852735",
+                "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1910.10683",
+                "cited_by_count": 31859
+              },
+              {
+                "openalex_id": "W2962785568",
+                "title": "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric",
+                "year": 2018,
+                "url": "https://doi.org/10.1109/cvpr.2018.00068",
+                "cited_by_count": 24973
+              },
+              {
+                "openalex_id": "W3036167779",
+                "title": "Denoising Diffusion Probabilistic Models",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2006.11239",
+                "cited_by_count": 21097
+              },
+              {
+                "openalex_id": "W2904367110",
+                "title": "A Style-Based Generator Architecture for Generative Adversarial Networks",
+                "year": 2019,
+                "url": "https://doi.org/10.1109/tpami.2020.2970919",
+                "cited_by_count": 13359
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4390873054",
+                "title": "Adding Conditional Control to Text-to-Image Diffusion Models",
+                "year": 2023,
+                "url": "https://doi.org/10.1109/iccv51070.2023.00355",
+                "cited_by_count": 10639
+              },
+              {
+                "openalex_id": "W4386076215",
+                "title": "InstructPix2Pix: Learning to Follow Image Editing Instructions",
+                "year": 2023,
+                "url": "https://doi.org/10.1109/cvpr52729.2023.01764",
+                "cited_by_count": 3988
+              },
+              {
+                "openalex_id": "W4387195417",
+                "title": "Diffusion Models: A Comprehensive Survey of Methods and Applications",
+                "year": 2023,
+                "url": "https://doi.org/10.1145/3626235",
+                "cited_by_count": 3311
+              },
+              {
+                "openalex_id": "W4385848774",
+                "title": "IP-Adapter: Text Compatible Image Prompt Adapter for Text-to-Image Diffusion Models",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2308.06721",
+                "cited_by_count": 2337
+              },
+              {
+                "openalex_id": "W4393148714",
+                "title": "T2I-Adapter: Learning Adapters to Dig Out More Controllable Ability for Text-to-Image Diffusion Models",
+                "year": 2024,
+                "url": "https://doi.org/10.1609/aaai.v38i5.28226",
+                "cited_by_count": 2250
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, text-to-image diffusion models; my abstract says: “In this work, we present a new approach for “personalization” of text-to-image diffusion models.”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, text-to-image diffusion models"
+          },
+          {
+            "source": "abstract",
+            "quote": "In this work, we present a new approach for “personalization” of text-to-image diffusion models."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4413144680",
+      "openalex_id": "W4413144680",
+      "doi": "10.1109/cvpr52734.2025.02206",
+      "title": "Chat2SVG: Vector Graphics Generation with Large Language Models and Image Diffusion Models",
+      "authors": [
+        {
+          "name": "Ronghuan Wu",
+          "orcid": "https://orcid.org/0000-0001-9741-9876"
+        },
+        {
+          "name": "Wanchao Su",
+          "orcid": "https://orcid.org/0000-0002-7498-3033"
+        },
+        {
+          "name": "Jing Liao",
+          "orcid": "https://orcid.org/0000-0001-7014-5377"
+        }
+      ],
+      "publication_year": 2025,
+      "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+      "abstract": "Scalable Vector Graphics (SVG) has become the de facto standard for vector graphics in digital design, offering resolution independence and precise control over individual elements. Despite their advantages, creating high-quality SVG content remains challenging, as it demands technical expertise with professional editing software and a considerable time investment to craft complex shapes. Recent text-to-SVG generation methods aim to make vector graphics creation more accessible, but they still encounter limitations in shape regularity, generalization ability, and expressiveness. To address these challenges, we introduce Chat2SVG, a hybrid framework that combines the strengths of Large Language Models (LLMs) and image diffusion models for text-to-SVG generation. Our approach first uses an LLM to generate semantically meaningful SVG templates from basic geometric primitives. Guided by image diffusion models, a dual-stage optimization pipeline refines paths in latent space and adjusts point coordinates to enhance geometric complexity. Extensive experiments show that Chat2SVG outperforms existing methods in visual fidelity, path regularity, and semantic alignment. Additionally, our system enables intuitive editing through natural language instructions, making professional vector graphics creation accessible to all users. Our code is available at https://chat2svg.github.io/.",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Digital Media and Visual Art",
+        "Computer Graphics and Visualization Techniques",
+        "vector graphics",
+        "large language models"
+      ],
+      "source_url": "https://doi.org/10.1109/cvpr52734.2025.02206",
+      "open_access_url": "https://arxiv.org/pdf/2411.16602",
+      "is_open_access": true,
+      "cited_by_count": 76,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4413144680",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4413144680",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:56.266896Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "To address these challenges, we introduce Chat2SVG, a hybrid framework that combines the strengths of Large Language Models (LLMs) and image diffusion models for text-to-SVG generation.",
+            "fact": "To address these challenges, we introduce Chat2SVG, a hybrid framework that combines the strengths of Large Language Models (LLMs) and image diffusion models for text-to-SVG generation.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "To address these challenges, we introduce Chat2SVG, a hybrid framework that combines the strengths of Large Language Models (LLMs) and image diffusion models for text-to-SVG generation."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Extensive experiments show that Chat2SVG outperforms existing methods in visual fidelity, path regularity, and semantic alignment.",
+            "fact": "Extensive experiments show that Chat2SVG outperforms existing methods in visual fidelity, path regularity, and semantic alignment.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Extensive experiments show that Chat2SVG outperforms existing methods in visual fidelity, path regularity, and semantic alignment."
+              }
+            ]
+          },
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Digital Media and Visual Art",
+            "Computer Graphics and Visualization Techniques",
+            "vector graphics",
+            "large language models"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "Our approach first uses an LLM to generate semantically meaningful SVG templates from basic geometric primitives.",
+              "fact": "Our approach first uses an LLM to generate semantically meaningful SVG templates from basic geometric primitives.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Our approach first uses an LLM to generate semantically meaningful SVG templates from basic geometric primitives."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [
+            {
+              "text": "Despite their advantages, creating high-quality SVG content remains challenging, as it demands technical expertise with professional editing software and a considerable time investment to craft complex shapes.",
+              "fact": "Despite their advantages, creating high-quality SVG content remains challenging, as it demands technical expertise with professional editing software and a considerable time investment to craft complex shapes.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Despite their advantages, creating high-quality SVG content remains challenging, as it demands technical expertise with professional editing software and a considerable time investment to craft complex shapes."
+                }
+              ],
+              "origin": "author_reported"
+            },
+            {
+              "text": "Recent text-to-SVG generation methods aim to make vector graphics creation more accessible, but they still encounter limitations in shape regularity, generalization ability, and expressiveness.",
+              "fact": "Recent text-to-SVG generation methods aim to make vector graphics creation more accessible, but they still encounter limitations in shape regularity, generalization ability, and expressiveness.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Recent text-to-SVG generation methods aim to make vector graphics creation more accessible, but they still encounter limitations in shape regularity, generalization ability, and expressiveness."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W3135367836",
+                "title": "Learning Transferable Visual Models From Natural Language Supervision",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2103.00020",
+                "cited_by_count": 62735
+              },
+              {
+                "openalex_id": "W4327810158",
+                "title": "GPT-4 Technical Report",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2303.08774",
+                "cited_by_count": 56700
+              },
+              {
+                "openalex_id": "W2963981733",
+                "title": "GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.08500",
+                "cited_by_count": 20015
+              },
+              {
+                "openalex_id": "W4390874575",
+                "title": "Segment Anything",
+                "year": 2023,
+                "url": "https://doi.org/10.1109/iccv51070.2023.00371",
+                "cited_by_count": 19720
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4416538152",
+                "title": "OmniSVG: A Unified Scalable Vector Graphics Generation Model",
+                "year": 2025,
+                "url": "https://doi.org/10.52202/085713-3791",
+                "cited_by_count": 103
+              },
+              {
+                "openalex_id": "W7124767095",
+                "title": "Vision-as-Inverse-Graphics Agent via Interleaved Multimodal Reasoning",
+                "year": 2026,
+                "url": "https://doi.org/10.1007/978-3-032-37464-6_30",
+                "cited_by_count": 74
+              },
+              {
+                "openalex_id": "W7160166907",
+                "title": "MeshLLM: Empowering Large Language Models to Progressively Understand and Generate 3D Mesh",
+                "year": 2025,
+                "url": "https://doi.org/10.1109/iccv51701.2025.01305",
+                "cited_by_count": 49
+              },
+              {
+                "openalex_id": "W4415539870",
+                "title": "SVGenius: Benchmarking LLMs in SVG Understanding, Editing and Generation",
+                "year": 2025,
+                "url": "https://doi.org/10.1145/3746027.3758287",
+                "cited_by_count": 32
+              },
+              {
+                "openalex_id": "W4414857703",
+                "title": "Reason-SVG: Enhancing Structured Reasoning for Vector Graphics Generation with Reinforcement Learning",
+                "year": 2025,
+                "url": "https://doi.org/10.48550/arxiv.2505.24499",
+                "cited_by_count": 25
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis; my abstract says: “To address these challenges, we introduce Chat2SVG, a hybrid framework that combines the strengths of Large Language Models (LLMs) and image diffusion…”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis"
+          },
+          {
+            "source": "abstract",
+            "quote": "To address these challenges, we introduce Chat2SVG, a hybrid framework that combines the strengths of Large Language Models (LLMs) and image diffusion models for text-to-SVG generation."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3217132494",
+      "openalex_id": "W3217132494",
+      "doi": "10.48550/arxiv.2111.13606",
+      "title": "Conditional Image Generation with Score-Based Diffusion Models",
+      "authors": [
+        {
+          "name": "Georgios Batzolis",
+          "orcid": null
+        },
+        {
+          "name": "Jan Stanczuk",
+          "orcid": null
+        },
+        {
+          "name": "Carola‐Bibiane Schönlieb",
+          "orcid": "https://orcid.org/0000-0003-0099-6306"
+        },
+        {
+          "name": "Christian Etmann",
+          "orcid": "https://orcid.org/0000-0003-0239-4835"
+        }
+      ],
+      "publication_year": 2021,
+      "venue": "arXiv (Cornell University)",
+      "abstract": "Score-based diffusion models have emerged as one of the most promising frameworks for deep generative modelling. In this work we conduct a systematic comparison and theoretical analysis of different approaches to learning conditional probability distributions with score-based diffusion models. In particular, we prove results which provide a theoretical justification for one of the most successful estimators of the conditional score. Moreover, we introduce a multi-speed diffusion framework, which leads to a new estimator for the conditional score, performing on par with previous state-of-the-art approaches. Our theoretical and experimental findings are accompanied by an open source library MSDiff which allows for application and further research of multi-speed diffusion models.",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Adversarial Robustness in Machine Learning",
+        "Image and Signal Denoising Methods",
+        "score-based diffusion models",
+        "conditional image generation"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.2111.13606",
+      "open_access_url": "https://arxiv.org/pdf/2111.13606",
+      "is_open_access": true,
+      "cited_by_count": 364,
+      "work_type": "preprint",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3217132494",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3217132494",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:56.822707Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this work we conduct a systematic comparison and theoretical analysis of different approaches to learning conditional probability distributions with score-based diffusion models.",
+            "fact": "In this work we conduct a systematic comparison and theoretical analysis of different approaches to learning conditional probability distributions with score-based diffusion models.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this work we conduct a systematic comparison and theoretical analysis of different approaches to learning conditional probability distributions with score-based diffusion models."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Moreover, we introduce a multi-speed diffusion framework, which leads to a new estimator for the conditional score, performing on par with previous state-of-the-art approaches.",
+            "fact": "Moreover, we introduce a multi-speed diffusion framework, which leads to a new estimator for the conditional score, performing on par with previous state-of-the-art approaches.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Moreover, we introduce a multi-speed diffusion framework, which leads to a new estimator for the conditional score, performing on par with previous state-of-the-art approaches."
+              }
+            ]
+          },
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Adversarial Robustness in Machine Learning",
+            "Image and Signal Denoising Methods",
+            "score-based diffusion models",
+            "conditional image generation"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2133665775",
+                "title": "Image quality assessment: from error visibility to structural similarity",
+                "year": 2004,
+                "url": "https://doi.org/10.1109/tip.2003.819861",
+                "cited_by_count": 69325
+              },
+              {
+                "openalex_id": "W1959608418",
+                "title": "Auto-Encoding Variational Bayes",
+                "year": 2013,
+                "url": "https://doi.org/10.48550/arxiv.1312.6114",
+                "cited_by_count": 45017
+              },
+              {
+                "openalex_id": "W2552465644",
+                "title": "Image-to-Image Translation with Conditional Adversarial Networks",
+                "year": 2017,
+                "url": "https://doi.org/10.1109/cvpr.2017.632",
+                "cited_by_count": 28365
+              },
+              {
+                "openalex_id": "W2962785568",
+                "title": "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric",
+                "year": 2018,
+                "url": "https://doi.org/10.1109/cvpr.2018.00068",
+                "cited_by_count": 24973
+              },
+              {
+                "openalex_id": "W2963981733",
+                "title": "GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.08500",
+                "cited_by_count": 20015
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4387195417",
+                "title": "Diffusion Models: A Comprehensive Survey of Methods and Applications",
+                "year": 2023,
+                "url": "https://doi.org/10.1145/3626235",
+                "cited_by_count": 3311
+              },
+              {
+                "openalex_id": "W4360884927",
+                "title": "Diffusion Models in Vision: A Survey",
+                "year": 2023,
+                "url": "https://doi.org/10.1109/tpami.2023.3261988",
+                "cited_by_count": 3039
+              },
+              {
+                "openalex_id": "W4405031167",
+                "title": "Probabilistic weather forecasting with machine learning",
+                "year": 2024,
+                "url": "https://doi.org/10.1038/s41586-024-08252-9",
+                "cited_by_count": 1449
+              },
+              {
+                "openalex_id": "W4391468387",
+                "title": "A Survey on Generative Diffusion Models",
+                "year": 2024,
+                "url": "https://doi.org/10.1109/tkde.2024.3361474",
+                "cited_by_count": 1060
+              },
+              {
+                "openalex_id": "W4386076617",
+                "title": "BBDM: Image-to-Image Translation with Brownian Bridge Diffusion Models",
+                "year": 2023,
+                "url": "https://doi.org/10.1109/cvpr52729.2023.00194",
+                "cited_by_count": 521
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, Image and Signal Denoising Methods; my abstract says: “Score-based diffusion models have emerged as one of the most promising frameworks for deep generative modelling.”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, Image and Signal Denoising Methods"
+          },
+          {
+            "source": "abstract",
+            "quote": "Score-based diffusion models have emerged as one of the most promising frameworks for deep generative modelling."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W7108210333",
+      "openalex_id": "W7108210333",
+      "doi": "10.48550/arxiv.2511.22699",
+      "title": "Z-Image: An Efficient Image Generation Foundation Model with Single-Stream Diffusion Transformer",
+      "authors": [
+        {
+          "name": "Image Team",
+          "orcid": null
+        },
+        {
+          "name": "Cai, Huanqia",
+          "orcid": null
+        },
+        {
+          "name": "Cao, Sihan",
+          "orcid": null
+        },
+        {
+          "name": "Du, Ruoyi",
+          "orcid": null
+        },
+        {
+          "name": "Gao, Peng",
+          "orcid": null
+        },
+        {
+          "name": "Hao, Aiming",
+          "orcid": null
+        },
+        {
+          "name": "Hoi, Steven",
+          "orcid": null
+        },
+        {
+          "name": "Hou, Zhaohui",
+          "orcid": null
+        },
+        {
+          "name": "Huang, Shijie",
+          "orcid": null
+        },
+        {
+          "name": "Jiang, Dengyang",
+          "orcid": null
+        },
+        {
+          "name": "Jiang, Yuming",
+          "orcid": null
+        },
+        {
+          "name": "Jin, Xin",
+          "orcid": null
+        },
+        {
+          "name": "Li, Liangchen",
+          "orcid": null
+        },
+        {
+          "name": "Li, Zhen",
+          "orcid": null
+        },
+        {
+          "name": "Li, Zhong-Yu",
+          "orcid": null
+        },
+        {
+          "name": "Liu, David",
+          "orcid": null
+        },
+        {
+          "name": "Liu, Dongyang",
+          "orcid": null
+        },
+        {
+          "name": "Wu, Qilong",
+          "orcid": null
+        },
+        {
+          "name": "Yu, Feng",
+          "orcid": null
+        },
+        {
+          "name": "Zhan, Zechao",
+          "orcid": null
+        },
+        {
+          "name": "Zhang, Chi",
+          "orcid": null
+        },
+        {
+          "name": "Zhang, Shifeng",
+          "orcid": null
+        },
+        {
+          "name": "Zhou, Ruikai",
+          "orcid": null
+        },
+        {
+          "name": "Zhou, Shilin",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2025,
+      "venue": "arXiv (Cornell University)",
+      "abstract": "The landscape of high-performance image generation models is currently dominated by proprietary systems, such as Nano Banana Pro and Seedream 4.0. Leading open-source alternatives, including Qwen-Image, Hunyuan-Image-3.0 and FLUX.2, are characterized by massive parameter counts (20B to 80B), making them impractical for inference, and fine-tuning on consumer-grade hardware. To address this gap, we propose Z-Image, an efficient 6B-parameter foundation generative model built upon a Scalable Single-Stream Diffusion Transformer (S3-DiT) architecture that challenges the \"scale-at-all-costs\" paradigm. By systematically optimizing the entire model lifecycle -- from a curated data infrastructure to a streamlined training curriculum -- we complete the full training workflow in just 314K H800 GPU hours (approx. $630K). Our few-step distillation scheme with reward post-training further yields Z-Image-Turbo, offering both sub-second inference latency on an enterprise-grade H800 GPU and compatibility with consumer-grade hardware (<16GB VRAM). Additionally, our omni-pre-training paradigm also enables efficient training of Z-Image-Edit, an editing model with impressive instruction-following capabilities. Both qualitative and quantitative experiments demonstrate that our model achieves performance comparable to or surpassing that of leading competitors across various dimensions. Most notably, Z-Image exhibits exceptional capabilities in photorealistic image generation and bilingual text rendering, delivering results that rival top-tier commercial models, thereby demonstrating that state-of-the-art results are achievable with significantly reduced computational overhead. We publicly release our code, weights, and online demo to foster the development of accessible, budget-friendly, yet state-of-the-art generative models.",
+      "topics": [
+        "Generative Adversarial Networks and Image Synthesis",
+        "Advanced Neural Network Applications",
+        "Multimodal Machine Learning Applications",
+        "image generation",
+        "diffusion transformer"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.2511.22699",
+      "open_access_url": "https://arxiv.org/pdf/2511.22699",
+      "is_open_access": true,
+      "cited_by_count": 398,
+      "work_type": "preprint",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W7108210333",
+        "retrieved_at": "2026-11-23T15:58:48.731204+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:58:48.731204+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W7108210333",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:58:57.294634Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "To address this gap, we propose Z-Image, an efficient 6B-parameter foundation generative model built upon a Scalable Single-Stream Diffusion Transformer (S3-DiT) architecture that challenges the \"scale-at-all-costs\" paradigm.",
+            "fact": "To address this gap, we propose Z-Image, an efficient 6B-parameter foundation generative model built upon a Scalable Single-Stream Diffusion Transformer (S3-DiT) architecture that challenges the \"scale-at-all-costs\" paradigm.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "To address this gap, we propose Z-Image, an efficient 6B-parameter foundation generative model built upon a Scalable Single-Stream Diffusion Transformer (S3-DiT) architecture that challenges the \"scale-at-all-costs\" paradigm."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Both qualitative and quantitative experiments demonstrate that our model achieves performance comparable to or surpassing that of leading competitors across various dimensions.",
+            "fact": "Both qualitative and quantitative experiments demonstrate that our model achieves performance comparable to or surpassing that of leading competitors across various dimensions.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Both qualitative and quantitative experiments demonstrate that our model achieves performance comparable to or surpassing that of leading competitors across various dimensions."
+              }
+            ]
+          },
+          "interests": [
+            "Generative Adversarial Networks and Image Synthesis",
+            "Advanced Neural Network Applications",
+            "Multimodal Machine Learning Applications",
+            "image generation",
+            "diffusion transformer"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "We publicly release our code, weights, and online demo to foster the development of accessible, budget-friendly, yet state-of-the-art generative models.",
+              "fact": "We publicly release our code, weights, and online demo to foster the development of accessible, budget-friendly, yet state-of-the-art generative models.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "We publicly release our code, weights, and online demo to foster the development of accessible, budget-friendly, yet state-of-the-art generative models."
+                }
+              ],
+              "kind": "experimental"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W4312933868",
+                "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+                "year": 2022,
+                "url": "https://doi.org/10.1109/cvpr52688.2022.01042",
+                "cited_by_count": 37803
+              },
+              {
+                "openalex_id": "W4414939355",
+                "title": "Qwen3 Technical Report",
+                "year": 2025,
+                "url": "https://doi.org/10.48550/arxiv.2505.09388",
+                "cited_by_count": 20241
+              },
+              {
+                "openalex_id": "W4391631327",
+                "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2402.03300",
+                "cited_by_count": 12887
+              },
+              {
+                "openalex_id": "W4407794264",
+                "title": "Qwen2.5-VL Technical Report",
+                "year": 2025,
+                "url": "https://doi.org/10.48550/arxiv.2502.13923",
+                "cited_by_count": 10675
+              },
+              {
+                "openalex_id": "W4252076394",
+                "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+                "year": 2009,
+                "url": "https://doi.org/10.1561/1500000019",
+                "cited_by_count": 8107
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W7135125976",
+                "title": "DiT4DiT: Jointly Modeling Video Dynamics and Actions for Generalizable Robot Control",
+                "year": 2026,
+                "url": "https://doi.org/10.48550/arxiv.2603.10448",
+                "cited_by_count": 100
+              },
+              {
+                "openalex_id": "W7133615810",
+                "title": "Helios: Real Real-Time Long Video Generation Model",
+                "year": 2026,
+                "url": "https://doi.org/10.1109/tpami.2026.3750238",
+                "cited_by_count": 84
+              },
+              {
+                "openalex_id": "W4415885257",
+                "title": "Scaling Instruction-Based Video Editing with a High-Quality Synthetic Dataset",
+                "year": 2025,
+                "url": "https://doi.org/10.48550/arxiv.2510.15742",
+                "cited_by_count": 76
+              },
+              {
+                "openalex_id": "W7165373886",
+                "title": "ImageWAM: Do World Action Models Really Need Video Generation, or Just Image Editing?",
+                "year": 2026,
+                "url": "https://doi.org/10.48550/arxiv.2606.19531",
+                "cited_by_count": 67
+              },
+              {
+                "openalex_id": "W4417511319",
+                "title": "No Other Representation Component Is Needed: Diffusion Transformers Can Provide Representation Guidance by Themselves",
+                "year": 2026,
+                "url": "https://doi.org/10.48550/arxiv.2505.02831",
+                "cited_by_count": 65
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after image, generation, diffusion — I'm literally into Generative Adversarial Networks and Image Synthesis, image generation; my abstract says: “The landscape of high-performance image generation models is currently dominated by proprietary systems, such as Nano Banana Pro and Seedream 4.0.”.",
+        "matched_terms": [
+          "image",
+          "generation",
+          "diffusion"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Generative Adversarial Networks and Image Synthesis, image generation"
+          },
+          {
+            "source": "abstract",
+            "quote": "The landscape of high-performance image generation models is currently dominated by proprietary systems, such as Nano Banana Pro and Seedream 4.0."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    }
+  ]
+}

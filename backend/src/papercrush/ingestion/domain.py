@@ -34,6 +34,7 @@ class NormalizedPaper(BaseModel):
     language: str | None = None
     is_retracted: bool = False
     source_updated_at: datetime | None = None
+    referenced_work_ids: list[str] = Field(default_factory=list)
 
     @property
     def title_key(self) -> str:

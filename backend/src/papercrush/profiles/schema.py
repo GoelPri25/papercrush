@@ -1,29 +1,39 @@
-"""Pydantic models for versioned paper "personality" profiles.
+"""Pydantic models for versioned paper personality profiles (Tinder-style cards).
 
-Two layers:
-- ``LLMProfileOutput``: what a model is asked to return (untrusted until grounded).
-- ``PaperProfileCard``: what we store and serve, after every claim has been checked
-  against the source text. Factual bibliographic fields (title, authors, year, venue,
-  links) are never part of the generated card; they always come from ``papers``.
+Three layers:
+- ``LLMPersonalityOutput``: what a model is asked to return. Untrusted until grounded.
+  Each claim carries a plain ``fact`` (extraction) and a ``persona_text`` (creative
+  first-person rewrite) so fact-finding and voice are separated within one call.
+- ``PaperPersonality``: what we store (``paper_profiles.content``) and serve, after
+  grounding. Reusable across all users.
+- Personalised "We're a match if..." text is NOT part of this model; see
+  ``papercrush.matching`` (it depends on the user's query and is never cached here).
+
+Bibliographic facts (title, authors, year, venue, links, interests/topics, family tree)
+come from OpenAlex, never from the model.
 """
 
+from datetime import datetime
 from enum import StrEnum
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
-# Bump GENERATOR_VERSION whenever the prompt, output schema, grounding rules, or
-# fallback logic change: it is part of the cache key, so profiles regenerate lazily.
-GENERATOR_VERSION = "profile-gen-v1"
-PROMPT_VERSION = "profile-prompt-v1"
+# Bump GENERATOR_VERSION whenever prompt, schema, grounding rules or fallbacks change.
+# It is part of the cache key, so profiles regenerate lazily on next search.
+GENERATOR_VERSION = "personality-v2"
+PROMPT_VERSION = "personality-prompt-v2"
+SCHEMA_VERSION = "2"
+ABOUT_ME_MAX_WORDS = 40
+MAX_LIST_ITEMS = 3
 
 ABSTRACT_ONLY_DISCLAIMER = (
-    "Generated from the abstract only, not the full paper. Claims are limited to what the "
-    "abstract states; check the source before relying on them."
+    "Based on the abstract only, not the full paper. Every claim links to the abstract "
+    "text it comes from; read the paper before relying on it."
 )
 METADATA_ONLY_DISCLAIMER = (
-    "No abstract was available from the source, so this card only reflects bibliographic "
-    "metadata. Open the paper to learn what it actually contributes."
+    "No abstract was available from the source, so this profile only reflects "
+    "bibliographic metadata. Open the paper to learn what it actually contributes."
 )
 
 
@@ -36,14 +46,28 @@ class ProfileStatus(StrEnum):
     SUPERSEDED = "superseded"
 
 
-class SourceBasis(StrEnum):
+class SourceCoverage(StrEnum):
+    FULL_TEXT = "full_text"  # reserved for M4 full-text ingestion
     ABSTRACT_ONLY = "abstract_only"
+    METADATA_ONLY = "metadata_only"
+
+
+class VerificationStatus(StrEnum):
+    VERIFIED = "verified"  # every shown claim has verified evidence or is labelled hypothesis
+    PARTIALLY_VERIFIED = "partially_verified"  # some generated claims were dropped/replaced
     METADATA_ONLY = "metadata_only"
 
 
 class EvidenceSource(StrEnum):
     ABSTRACT = "abstract"
     METADATA = "metadata"
+    FULL_TEXT = "full_text"
+
+
+class ClaimBasis(StrEnum):
+    VERIFIED_QUOTE = "verified_quote"  # backed by verbatim source text
+    METADATA = "metadata"  # backed by bibliographic metadata
+    HYPOTHESIS = "hypothesis"  # explicitly unverified technical hypothesis
 
 
 class Evidence(BaseModel):
@@ -51,47 +75,129 @@ class Evidence(BaseModel):
     quote: str = Field(min_length=1, max_length=800)
 
 
-class GroundedClaim(BaseModel):
-    text: str = Field(min_length=1, max_length=400)
-    evidence: list[Evidence] = Field(min_length=1, max_length=3)
+class Claim(BaseModel):
+    text: str = Field(min_length=1, max_length=400, description="Persona-voice text shown")
+    fact: str | None = Field(default=None, max_length=400, description="Plain extracted fact")
+    basis: ClaimBasis
+    evidence: list[Evidence] = Field(default_factory=list, max_length=3)
+
+    @model_validator(mode="after")
+    def _evidence_required(self) -> "Claim":
+        if self.basis is not ClaimBasis.HYPOTHESIS and not self.evidence:
+            raise ValueError("non-hypothesis claims need at least one evidence reference")
+        return self
 
 
-class PaperProfileCard(BaseModel):
-    schema_version: Literal["1"] = "1"
-    source_basis: SourceBasis
+class GreenFlag(Claim):
+    kind: Literal["architectural", "experimental"]
+
+
+class RedFlag(Claim):
+    origin: Literal["author_reported", "ai_inferred"]
+
+
+class FamilyMember(BaseModel):
+    openalex_id: str
+    title: str
+    year: int | None = None
+    url: str
+    cited_by_count: int = 0
+
+
+class FamilyTree(BaseModel):
+    """Verified bibliographic relationships from OpenAlex (never model-generated)."""
+
+    status: Literal["available", "none_found", "unavailable"]
+    source: Literal["openalex"] = "openalex"
+    foundations: list[FamilyMember] = Field(default_factory=list, max_length=5)
+    follow_ups: list[FamilyMember] = Field(default_factory=list, max_length=5)
+
+
+class PaperPersonality(BaseModel):
+    schema_version: Literal["2"] = "2"
+    paper_id: str
+    generator_version: str = GENERATOR_VERSION
+    prompt_version: str | None
+    provider: str | None
+    model: str | None
+    generated_at: datetime
+    source_coverage: SourceCoverage
+    verification_status: VerificationStatus
     disclaimer: str
-    about_me: GroundedClaim
-    main_contribution: GroundedClaim | None = None
-    method: GroundedClaim | None = None
-    biggest_flex: GroundedClaim | None = None
-    red_flags: list[GroundedClaim] = Field(default_factory=list, max_length=3)
+
+    about_me: Claim
+    biggest_flex: Claim | None = None
+    interests: list[str] = Field(default_factory=list, max_length=5)
+    looking_for: list[Claim] = Field(default_factory=list, max_length=MAX_LIST_ITEMS)
+    green_flags: list[GreenFlag] = Field(default_factory=list, max_length=MAX_LIST_ITEMS)
+    red_flags: list[RedFlag] = Field(default_factory=list, max_length=MAX_LIST_ITEMS)
+    family_tree: FamilyTree
+
+    @model_validator(mode="after")
+    def _about_me_length(self) -> "PaperPersonality":
+        if len(self.about_me.text.split()) > ABOUT_ME_MAX_WORDS:
+            raise ValueError(f"about_me must be at most {ABOUT_ME_MAX_WORDS} words")
+        if self.source_coverage is SourceCoverage.METADATA_ONLY and (
+            self.biggest_flex or self.green_flags or self.red_flags
+        ):
+            raise ValueError("metadata-only profiles cannot carry content claims")
+        return self
 
 
 # ---- Model-facing output schema -------------------------------------------------------
 
 
 class LLMClaim(BaseModel):
-    text: str = Field(description="One or two short sentences in the card's voice.")
+    fact: str = Field(description="Plain, neutral statement of what the abstract says.")
+    persona_text: str = Field(
+        description="The same fact rewritten in the paper's playful first-person voice. "
+        "Must not add any information beyond `fact`."
+    )
     evidence_quotes: list[str] = Field(
-        description="1-3 exact, verbatim substrings copied from the abstract that support the text."
+        description="1-3 exact, verbatim substrings copied from the abstract that support the fact."
     )
 
 
-class LLMProfileOutput(BaseModel):
+class LLMGreenFlag(LLMClaim):
+    kind: Literal["architectural", "experimental"] = Field(
+        description="architectural = design property; experimental = result the abstract reports"
+    )
+
+
+class LLMRedFlag(LLMClaim):
+    origin: Literal["author_reported", "ai_inferred"] = Field(
+        description="author_reported = limitation stated in the abstract; ai_inferred = your "
+        "own concern about a design choice the abstract describes"
+    )
+
+
+class LLMLookingFor(BaseModel):
+    persona_text: str = Field(description="A research problem/application this paper could help.")
+    is_hypothesis: bool = Field(
+        description="false only if the abstract shows the paper was applied to it"
+    )
+    evidence_quotes: list[str] = Field(
+        description="Verbatim quotes when is_hypothesis is false; may be empty for hypotheses."
+    )
+
+
+class LLMPersonalityOutput(BaseModel):
     about_me: LLMClaim
-    main_contribution: LLMClaim | None
-    method: LLMClaim | None
     biggest_flex: LLMClaim | None
-    red_flags: list[LLMClaim]
+    looking_for: list[LLMLookingFor]
+    green_flags: list[LLMGreenFlag]
+    red_flags: list[LLMRedFlag]
 
 
 class PaperSnapshot(BaseModel):
     """The inputs a generator may see. Decoupled from the ORM so it is easy to test."""
 
     paper_id: str
+    openalex_id: str | None = None
     title: str
     abstract: str | None
     publication_year: int | None
     venue: str | None
     work_type: str | None
     topics: list[str]
+    referenced_work_ids: list[str] = Field(default_factory=list)

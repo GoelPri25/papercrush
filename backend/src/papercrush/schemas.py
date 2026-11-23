@@ -6,13 +6,14 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+from papercrush.matching import MatchExplanation
 from papercrush.models import Paper, PaperProfile
-from papercrush.profiles.schema import GENERATOR_VERSION, PaperProfileCard, ProfileStatus
+from papercrush.profiles.schema import GENERATOR_VERSION, PaperPersonality, ProfileStatus
 
 
 class SearchParams(BaseModel):
     q: str = Field(min_length=2, max_length=300)
-    mode: Literal["relevance", "latest"] = "relevance"
+    mode: Literal["relevance", "latest", "most_cited"] = "relevance"
     from_year: int | None = Field(default=None, ge=1900, le=2100)
     to_year: int | None = Field(default=None, ge=1900, le=2100)
     open_access_only: bool = False
@@ -44,7 +45,7 @@ class ProfileOut(BaseModel):
     provider: str | None = None
     model: str | None = None
     generated_at: datetime | None = None
-    card: PaperProfileCard | None = None
+    personality: PaperPersonality | None = None
 
     @classmethod
     def from_row(cls, row: PaperProfile | None) -> "ProfileOut":
@@ -59,7 +60,9 @@ class ProfileOut(BaseModel):
             provider=row.provider,
             model=row.model,
             generated_at=row.completed_at,
-            card=PaperProfileCard.model_validate(row.content) if has_card and row.content else None,
+            personality=(
+                PaperPersonality.model_validate(row.content) if has_card and row.content else None
+            ),
         )
 
 
@@ -81,9 +84,14 @@ class PaperOut(BaseModel):
     is_mock: bool = False
     provenance: Provenance
     profile: ProfileOut
+    match: MatchExplanation | None = Field(
+        default=None, description="Per-query 'We're a match if...' (search results only)"
+    )
 
     @classmethod
-    def from_row(cls, paper: Paper, profile: PaperProfile | None) -> "PaperOut":
+    def from_row(
+        cls, paper: Paper, profile: PaperProfile | None, match: MatchExplanation | None = None
+    ) -> "PaperOut":
         return cls(
             id=paper.id,
             openalex_id=paper.openalex_id,
@@ -105,6 +113,7 @@ class PaperOut(BaseModel):
                 retrieved_at=paper.retrieved_at,
             ),
             profile=ProfileOut.from_row(profile),
+            match=match,
         )
 
 

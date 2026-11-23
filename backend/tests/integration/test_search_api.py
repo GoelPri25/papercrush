@@ -66,6 +66,11 @@ def test_search_persists_dedupes_and_enqueues_without_waiting(
     # Generation was only queued; search did not block on it.
     assert {r["profile"]["status"] for r in body["results"]} == {"pending"}
     assert body["results"][1]["abstract"] is None
+    # Personalised match explanation is computed per query, separately from the profile.
+    match = first["match"]
+    assert match["method"] == "match-keyword-v1"
+    assert set(match["matched_terms"]) >= {"sparse", "attention"}
+    assert match["evidence"]
     assert "X-Request-ID" in resp.headers
 
     assert count(database, Paper) == 2
@@ -164,7 +169,7 @@ def test_paper_detail_and_profile_endpoints(client: TestClient) -> None:
     assert detail.status_code == 200
     assert detail.json()["authors"][0]["name"] == "Ada Synthetic"
     profile = client.get(f"/v1/papers/{paper_id}/profile").json()
-    assert profile["status"] == "pending" and profile["card"] is None
+    assert profile["status"] == "pending" and profile["personality"] is None
 
 
 def test_unknown_paper_404(client: TestClient) -> None:

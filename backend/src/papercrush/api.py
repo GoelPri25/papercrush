@@ -14,7 +14,12 @@ from sqlalchemy.orm import Session
 
 from papercrush.config import Settings, get_settings
 from papercrush.db import Database
-from papercrush.ingestion.openalex import OpenAlexClient, OpenAlexError, OpenAlexUnavailable
+from papercrush.ingestion.openalex import (
+    OpenAlexClient,
+    OpenAlexError,
+    OpenAlexUnavailable,
+    client_from_settings,
+)
 from papercrush.ingestion.search import SearchService
 from papercrush.logging_setup import configure_logging, request_id_var
 from papercrush.models import Paper
@@ -44,16 +49,7 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         db = database or Database(settings.database_url)
-        client = openalex or OpenAlexClient(
-            settings.openalex_base_url,
-            mailto=settings.openalex_mailto,
-            api_key=settings.openalex_api_key.get_secret_value()
-            if settings.openalex_api_key
-            else None,
-            timeout_s=settings.openalex_timeout_s,
-            max_retries=settings.openalex_max_retries,
-            requests_per_second=settings.openalex_requests_per_second,
-        )
+        client = openalex or client_from_settings(settings)
         provider, model = provider_identity(settings)
         app.state.db = db
         app.state.search = SearchService(client, provider, model)

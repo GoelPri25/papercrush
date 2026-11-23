@@ -1,0 +1,204 @@
+{
+  "_about": "Example PaperPersonality for a REAL paper. Metadata, interests and family tree come from OpenAlex; claim text comes from the hand-written structured output in backend/tests/fixtures/attention_llm_output.json and passed grounding against the real abstract.",
+  "personality": {
+    "schema_version": "2",
+    "paper_id": "W2626778328",
+    "generator_version": "personality-v2",
+    "prompt_version": "personality-prompt-v2",
+    "provider": "fixture",
+    "model": "hand-written-example",
+    "generated_at": "2026-11-23T15:55:12.620649Z",
+    "source_coverage": "abstract_only",
+    "verification_status": "verified",
+    "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+    "about_me": {
+      "text": "Hi, I'm the Transformer! I ditched recurrence and convolutions entirely and run on attention alone. Simple architecture, big ambitions in sequence transduction.",
+      "fact": "The paper proposes the Transformer, a sequence transduction architecture based solely on attention, without recurrence or convolutions.",
+      "basis": "verified_quote",
+      "evidence": [
+        {
+          "source": "abstract",
+          "quote": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely"
+        }
+      ]
+    },
+    "biggest_flex": {
+      "text": "28.4 BLEU on WMT 2014 English-to-German, beating the previous best (ensembles included) by over 2 BLEU. Just saying.",
+      "fact": "It reaches 28.4 BLEU on WMT 2014 English-to-German, more than 2 BLEU above the previous best results, including ensembles.",
+      "basis": "verified_quote",
+      "evidence": [
+        {
+          "source": "abstract",
+          "quote": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU"
+        }
+      ]
+    },
+    "interests": [
+      "Natural Language Processing Techniques",
+      "Topic Modeling",
+      "Speech Recognition and Synthesis",
+      "transformer models",
+      "attention mechanism"
+    ],
+    "looking_for": [
+      {
+        "text": "Machine translation projects that want quality without slow training.",
+        "fact": null,
+        "basis": "verified_quote",
+        "evidence": [
+          {
+            "source": "abstract",
+            "quote": "Experiments on two machine translation tasks show these models to be superior in quality"
+          }
+        ]
+      },
+      {
+        "text": "Structured prediction like constituency parsing.",
+        "fact": null,
+        "basis": "verified_quote",
+        "evidence": [
+          {
+            "source": "abstract",
+            "quote": "applying it successfully to English constituency parsing"
+          }
+        ]
+      },
+      {
+        "text": "Other sequence-to-sequence tasks such as summarisation (not tested in my abstract).",
+        "fact": null,
+        "basis": "hypothesis",
+        "evidence": []
+      }
+    ],
+    "green_flags": [
+      {
+        "text": "I'm built to parallelize, so training doesn't drag on.",
+        "fact": "The architecture is more parallelizable than recurrent alternatives and trains in less time.",
+        "basis": "verified_quote",
+        "evidence": [
+          {
+            "source": "abstract",
+            "quote": "more parallelizable and requiring significantly less time to train"
+          }
+        ],
+        "kind": "architectural"
+      },
+      {
+        "text": "New single-model record on WMT 2014 English-to-French: 41.8 BLEU after only 3.5 days on eight GPUs.",
+        "fact": "A new single-model state-of-the-art BLEU of 41.8 on WMT 2014 English-to-French after 3.5 days of training on eight GPUs.",
+        "basis": "verified_quote",
+        "evidence": [
+          {
+            "source": "abstract",
+            "quote": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs"
+          }
+        ],
+        "kind": "experimental"
+      }
+    ],
+    "red_flags": [
+      {
+        "text": "My abstract only shows me on translation and parsing; other tasks are still a blind date.",
+        "fact": "The abstract only reports results on machine translation and English constituency parsing.",
+        "basis": "verified_quote",
+        "evidence": [
+          {
+            "source": "abstract",
+            "quote": "Experiments on two machine translation tasks"
+          },
+          {
+            "source": "abstract",
+            "quote": "applying it successfully to English constituency parsing"
+          }
+        ],
+        "origin": "ai_inferred"
+      }
+    ],
+    "family_tree": {
+      "status": "available",
+      "source": "openalex",
+      "foundations": [
+        {
+          "openalex_id": "W2194775991",
+          "title": "Deep Residual Learning for Image Recognition",
+          "year": 2016,
+          "url": "https://doi.org/10.1109/cvpr.2016.90",
+          "cited_by_count": 292680
+        },
+        {
+          "openalex_id": "W2064675550",
+          "title": "Long Short-Term Memory",
+          "year": 1997,
+          "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+          "cited_by_count": 134075
+        },
+        {
+          "openalex_id": "W2095705004",
+          "title": "Dropout: a simple way to prevent neural networks from overfitting",
+          "year": 2014,
+          "url": "https://openalex.org/W2095705004",
+          "cited_by_count": 51959
+        },
+        {
+          "openalex_id": "W2133564696",
+          "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+          "year": 2014,
+          "url": "https://doi.org/10.48550/arxiv.1409.0473",
+          "cited_by_count": 32237
+        },
+        {
+          "openalex_id": "W1924770834",
+          "title": "Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling",
+          "year": 2014,
+          "url": "https://doi.org/10.48550/arxiv.1412.3555",
+          "cited_by_count": 20106
+        }
+      ],
+      "follow_ups": [
+        {
+          "openalex_id": "W2963341956",
+          "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "year": 2019,
+          "url": "https://doi.org/10.18653/v1/n19-1423",
+          "cited_by_count": 100828
+        },
+        {
+          "openalex_id": "W2896457183",
+          "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "year": 2018,
+          "url": "https://doi.org/10.48550/arxiv.1810.04805",
+          "cited_by_count": 83883
+        },
+        {
+          "openalex_id": "W3094502228",
+          "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+          "year": 2020,
+          "url": "https://doi.org/10.48550/arxiv.2010.11929",
+          "cited_by_count": 72389
+        },
+        {
+          "openalex_id": "W3030163527",
+          "title": "Language Models are Few-Shot Learners",
+          "year": 2020,
+          "url": "https://doi.org/10.48550/arxiv.2005.14165",
+          "cited_by_count": 63280
+        },
+        {
+          "openalex_id": "W3135367836",
+          "title": "Learning Transferable Visual Models From Natural Language Supervision",
+          "year": 2021,
+          "url": "https://doi.org/10.48550/arxiv.2103.00020",
+          "cited_by_count": 62735
+        }
+      ]
+    }
+  },
+  "grounding_report": {
+    "supported_claims": 7,
+    "dropped_claims": [],
+    "downgraded_to_hypothesis": [],
+    "removed_quotes": 0,
+    "supported_claim_rate": 1.0,
+    "notes": []
+  }
+}

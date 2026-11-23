@@ -1,13 +1,19 @@
-"""Hallucination checks for generated claims.
+"""Hallucination checks for generated personality claims.
 
-A claim survives only if:
-1. every evidence quote is a verbatim (whitespace/quote/case-insensitive) substring of the
-   source text and is at least MIN_QUOTE_WORDS long;
-2. every number in the claim text also appears in its supported quotes (no invented
-   metrics);
-3. red flags quote language that actually signals a limitation.
-
-Unsupported quotes are removed; claims left without evidence are dropped and reported.
+Rules (all applied to the abstract after prompt-injection sentences are removed):
+1. Evidence quotes must be verbatim substrings of the source (case, whitespace and
+   typographic quotes ignored) and at least MIN_QUOTE_WORDS long. Unverified quotes are
+   removed; a claim needing evidence that has none left is dropped.
+2. Every number in a claim's fact or persona text must appear in its verified quotes
+   (the publication year from metadata is the only exception): no invented metrics.
+3. Field-specific checks:
+   - about_me: at most 40 words.
+   - green flag "experimental": quote must report a result (number or result verb).
+   - red flag "author_reported": quote must contain limitation language;
+     "ai_inferred": allowed, labelled as such, but still tied to a verbatim quote.
+   - looking_for: "demonstrated" needs verified evidence, otherwise it is downgraded to a
+     labelled hypothesis; hypotheses may not contain numbers.
+Everything dropped or downgraded is recorded in the GroundingReport.
 """
 
 import re
@@ -16,11 +22,19 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from papercrush.profiles.schema import (
+    ABOUT_ME_MAX_WORDS,
+    MAX_LIST_ITEMS,
+    Claim,
+    ClaimBasis,
     Evidence,
     EvidenceSource,
-    GroundedClaim,
+    GreenFlag,
     LLMClaim,
-    LLMProfileOutput,
+    LLMGreenFlag,
+    LLMLookingFor,
+    LLMPersonalityOutput,
+    LLMRedFlag,
+    RedFlag,
 )
 
 MIN_QUOTE_WORDS = 3
@@ -32,20 +46,23 @@ _LIMITATION_CUES = re.compile(
     r"weakness\w*|caveat\w*|assum\w*|sensitiv\w*|trade-?off\w*)\b",
     re.IGNORECASE,
 )
+_RESULT_CUES = re.compile(
+    r"\b(outperform\w*|improv\w*|achiev\w*|state-of-the-art|surpass\w*|reduc\w*|faster|"
+    r"better|gain\w*|speed-?up|accura\w*|exceed\w*|match\w*|competitive|new record)\b",
+    re.IGNORECASE,
+)
 _TRANSLATE = str.maketrans(
     {
-        "\u2018": "'",
-        "\u2019": "'",
-        "\u201c": '"',
-        "\u201d": '"',
-        "\u2013": "-",
-        "\u2014": "-",
-        "\u2212": "-",
-        "\u00a0": " ",
+        "‘": "'",
+        "’": "'",
+        "“": '"',
+        "”": '"',
+        "–": "-",
+        "—": "-",
+        "−": "-",
+        " ": " ",
     }
 )
-
-
 _INSTRUCTION_LIKE = re.compile(
     r"(ignore (all |any )?(previous|prior|above) (instructions|prompts?)|system prompt|"
     r"you are (now )?(an? )?(ai|assistant|language model|chatbot)|disregard .{0,40}instructions|"
@@ -85,10 +102,15 @@ def numbers_supported(
     return all(n in quote_numbers for n in _NUMBER_RE.findall(claim_text))
 
 
+def word_count(text: str) -> int:
+    return len(text.split())
+
+
 @dataclass
 class GroundingReport:
     supported_claims: int = 0
     dropped: list[dict[str, str]] = field(default_factory=list)
+    downgraded: list[dict[str, str]] = field(default_factory=list)
     removed_quotes: int = 0
     notes: list[str] = field(default_factory=list)
 
@@ -97,85 +119,134 @@ class GroundingReport:
         return {
             "supported_claims": self.supported_claims,
             "dropped_claims": self.dropped,
+            "downgraded_to_hypothesis": self.downgraded,
             "removed_quotes": self.removed_quotes,
             "supported_claim_rate": round(self.supported_claims / total, 3) if total else None,
             "notes": self.notes,
         }
 
 
-def ground_claim(
-    field_name: str,
-    claim: LLMClaim | None,
-    normalized_source: str,
-    report: GroundingReport,
-    *,
-    require_limitation_cue: bool = False,
-    allowed_numbers: frozenset[str] = frozenset(),
-) -> GroundedClaim | None:
-    if claim is None:
-        return None
-    text = claim.text.strip()
-    if not text:
-        report.dropped.append({"field": field_name, "reason": "empty_text"})
-        return None
-    good = [q.strip() for q in claim.evidence_quotes if quote_supported(q, normalized_source)]
-    report.removed_quotes += len(claim.evidence_quotes) - len(good)
-    if not good:
-        report.dropped.append({"field": field_name, "reason": "no_verbatim_evidence"})
-        return None
-    if not numbers_supported(text, good, allowed_numbers):
-        report.dropped.append({"field": field_name, "reason": "unsupported_number"})
-        return None
-    if require_limitation_cue and not any(_LIMITATION_CUES.search(q) for q in good):
-        report.dropped.append({"field": field_name, "reason": "evidence_not_a_limitation"})
-        return None
-    report.supported_claims += 1
-    return GroundedClaim(
-        text=text[:400],
-        evidence=[Evidence(source=EvidenceSource.ABSTRACT, quote=q[:800]) for q in good[:3]],
-    )
-
-
 @dataclass
 class GroundedFields:
-    about_me: GroundedClaim | None
-    main_contribution: GroundedClaim | None
-    method: GroundedClaim | None
-    biggest_flex: GroundedClaim | None
-    red_flags: list[GroundedClaim]
+    about_me: Claim | None
+    biggest_flex: Claim | None
+    looking_for: list[Claim]
+    green_flags: list[GreenFlag]
+    red_flags: list[RedFlag]
+
+
+class _Grounder:
+    def __init__(self, abstract: str, publication_year: int | None) -> None:
+        self.source = normalize_for_match(abstract)
+        self.allowed = frozenset({str(publication_year)}) if publication_year else frozenset()
+        self.report = GroundingReport()
+
+    def _verified_quotes(self, quotes: list[str]) -> list[str]:
+        good = [q.strip() for q in quotes if quote_supported(q, self.source)]
+        self.report.removed_quotes += len(quotes) - len(good)
+        return good
+
+    def _drop(self, name: str, reason: str) -> None:
+        self.report.dropped.append({"field": name, "reason": reason})
+
+    def _check(self, name: str, c: LLMClaim, max_words: int | None) -> Claim | None:
+        text, fact = c.persona_text.strip(), c.fact.strip()
+        if not text or not fact:
+            self._drop(name, "empty_text")
+            return None
+        if max_words is not None and word_count(text) > max_words:
+            self._drop(name, "too_long")
+            return None
+        good = self._verified_quotes(c.evidence_quotes)
+        if not good:
+            self._drop(name, "no_verbatim_evidence")
+            return None
+        if not numbers_supported(f"{fact} {text}", good, self.allowed):
+            self._drop(name, "unsupported_number")
+            return None
+        return Claim(
+            text=text[:400],
+            fact=fact[:400],
+            basis=ClaimBasis.VERIFIED_QUOTE,
+            evidence=[Evidence(source=EvidenceSource.ABSTRACT, quote=q[:800]) for q in good[:3]],
+        )
+
+    def claim(self, name: str, c: LLMClaim | None, *, max_words: int | None = None) -> Claim | None:
+        if c is None:
+            return None
+        checked = self._check(name, c, max_words)
+        if checked is not None:
+            self.report.supported_claims += 1
+        return checked
+
+    def green_flag(self, name: str, g: LLMGreenFlag) -> GreenFlag | None:
+        base = self._check(name, g, None)
+        if base is None:
+            return None
+        if g.kind == "experimental" and not any(
+            _RESULT_CUES.search(e.quote) or _NUMBER_RE.search(e.quote) for e in base.evidence
+        ):
+            self._drop(name, "experimental_without_reported_result")
+            return None
+        self.report.supported_claims += 1
+        return GreenFlag(**base.model_dump(), kind=g.kind)
+
+    def red_flag(self, name: str, r: LLMRedFlag) -> RedFlag | None:
+        base = self._check(name, r, None)
+        if base is None:
+            return None
+        if r.origin == "author_reported" and not any(
+            _LIMITATION_CUES.search(e.quote) for e in base.evidence
+        ):
+            self._drop(name, "evidence_not_a_limitation")
+            return None
+        self.report.supported_claims += 1
+        return RedFlag(**base.model_dump(), origin=r.origin)
+
+    def looking_for(self, name: str, item: LLMLookingFor) -> Claim | None:
+        text = item.persona_text.strip()
+        if not text:
+            self._drop(name, "empty_text")
+            return None
+        good = self._verified_quotes(item.evidence_quotes)
+        demonstrated = not item.is_hypothesis
+        if demonstrated and not good:
+            self.report.downgraded.append({"field": name, "reason": "no_verbatim_evidence"})
+            demonstrated = False
+        if not numbers_supported(text, good if demonstrated else [], self.allowed):
+            self._drop(name, "unsupported_number")
+            return None
+        if demonstrated:
+            self.report.supported_claims += 1
+        return Claim(
+            text=text[:400],
+            basis=ClaimBasis.VERIFIED_QUOTE if demonstrated else ClaimBasis.HYPOTHESIS,
+            evidence=[Evidence(source=EvidenceSource.ABSTRACT, quote=q[:800]) for q in good[:3]],
+        )
 
 
 def ground_output(
-    output: LLMProfileOutput, abstract: str, publication_year: int | None = None
+    output: LLMPersonalityOutput, abstract: str, publication_year: int | None = None
 ) -> tuple[GroundedFields, GroundingReport]:
-    """Ground every generated claim against the abstract. The publication year (from
-    source metadata) is the only number a claim may use without quoting it."""
-    source = normalize_for_match(abstract)
-    report = GroundingReport()
-    allowed = frozenset({str(publication_year)}) if publication_year else frozenset()
-
-    def ground(
-        name: str, claim: LLMClaim | None, *, limitation: bool = False
-    ) -> GroundedClaim | None:
-        return ground_claim(
-            name,
-            claim,
-            source,
-            report,
-            require_limitation_cue=limitation,
-            allowed_numbers=allowed,
-        )
-
-    red_flags = [
-        g
-        for i, c in enumerate(output.red_flags[:3])
-        if (g := ground(f"red_flags[{i}]", c, limitation=True))
-    ]
+    """Ground every generated claim against the abstract."""
+    g = _Grounder(abstract, publication_year)
     fields = GroundedFields(
-        about_me=ground("about_me", output.about_me),
-        main_contribution=ground("main_contribution", output.main_contribution),
-        method=ground("method", output.method),
-        biggest_flex=ground("biggest_flex", output.biggest_flex),
-        red_flags=red_flags,
+        about_me=g.claim("about_me", output.about_me, max_words=ABOUT_ME_MAX_WORDS),
+        biggest_flex=g.claim("biggest_flex", output.biggest_flex),
+        looking_for=[
+            c
+            for i, item in enumerate(output.looking_for[:MAX_LIST_ITEMS])
+            if (c := g.looking_for(f"looking_for[{i}]", item))
+        ],
+        green_flags=[
+            c
+            for i, item in enumerate(output.green_flags[:MAX_LIST_ITEMS])
+            if (c := g.green_flag(f"green_flags[{i}]", item))
+        ],
+        red_flags=[
+            c
+            for i, item in enumerate(output.red_flags[:MAX_LIST_ITEMS])
+            if (c := g.red_flag(f"red_flags[{i}]", item))
+        ],
     )
-    return fields, report
+    return fields, g.report

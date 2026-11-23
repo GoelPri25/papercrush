@@ -33,6 +33,8 @@ def snapshot(paper: Paper) -> PaperSnapshot:
         venue=paper.venue,
         work_type=paper.work_type,
         topics=list(paper.topics or []),
+        openalex_id=paper.openalex_id,
+        referenced_work_ids=list(paper.referenced_work_ids or []),
     )
 
 
@@ -109,8 +111,8 @@ def claim_jobs(session: Session, batch_size: int) -> list[PaperProfile]:
 
 def mark_complete(job: PaperProfile, result: GenerationResult) -> None:
     job.status = result.status.value
-    job.content = result.card.model_dump(mode="json")
-    job.source_basis = result.source_basis.value
+    job.content = result.personality.model_dump(mode="json")
+    job.source_basis = result.source_coverage.value
     job.provider = result.provider
     job.model = result.model
     job.prompt_version = None if result.provider is None else PROMPT_VERSION

@@ -1,0 +1,2854 @@
+{
+  "kind": "offline_snapshot",
+  "notice": "Offline snapshot of REAL papers retrieved from OpenAlex. Metadata and links are unmodified; personalities were produced by the extractive generator (verbatim abstract sentences, no LLM) and the family tree comes from OpenAlex citations.",
+  "query": "reinforcement learning robotics",
+  "mode": "relevance",
+  "generated_at": "2026-11-23T16:00:03.537922+00:00",
+  "algorithm_version": "offline-snapshot-v1",
+  "result_count": 15,
+  "results": [
+    {
+      "id": "W2159752377",
+      "openalex_id": "W2159752377",
+      "doi": "10.1177/1059712313511648",
+      "title": "Multi-timescale nexting in a reinforcement learning robot",
+      "authors": [
+        {
+          "name": "Joseph Modayil",
+          "orcid": null
+        },
+        {
+          "name": "Adam White",
+          "orcid": "https://orcid.org/0000-0002-6449-0622"
+        },
+        {
+          "name": "Richard S. Sutton",
+          "orcid": "https://orcid.org/0000-0002-3679-3415"
+        }
+      ],
+      "publication_year": 2014,
+      "venue": "Adaptive Behavior",
+      "abstract": "The term ‘nexting’ has been used by psychologists to refer to the propensity of people and many other animals to continually predict what will happen next in an immediate, local, and personal sense. The ability to ‘next’ constitutes a basic kind of awareness and knowledge of one’s environment. In this paper we present results with a robot that learns to next in real time, making thousands of predictions about sensory input signals at timescales from 0.1 to 8 seconds. Our predictions are formulated as a generalization of the value functions commonly used in reinforcement learning, where now an arbitrary function of the sensory input signals is used as a pseudo reward, and the discount rate determines the timescale. We show that six thousand predictions, each computed as a function of six thousand features of the state, can be learned and updated online ten times per second on a laptop computer, using the standard temporal-difference( λ) algorithm with linear function approximation. This approach is sufficiently computationally efficient to be used for real-time learning on the robot and sufficiently data efficient to achieve substantial accuracy within 30 minutes. Moreover, a single tile-coded feature representation suffices to accurately predict many different signals over a significant range of timescales. We also extend nexting beyond simple timescales by letting the discount rate be a function of the state and show that nexting predictions of this more general form can also be learned with substantial accuracy. General nexting provides a simple yet powerful mechanism for a robot to acquire predictive knowledge of the dynamics of its environment.",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Robotics and Sensor-Based Localization",
+        "Embodied and Extended Cognition",
+        "prediction",
+        "discount rate"
+      ],
+      "source_url": "https://doi.org/10.1177/1059712313511648",
+      "open_access_url": "https://arxiv.org/pdf/1112.1133",
+      "is_open_access": true,
+      "cited_by_count": 92,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2159752377",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2159752377",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:03.537954Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this paper we present results with a robot that learns to next in real time, making thousands of predictions about sensory input signals at timescales from 0.1 to 8 seconds.",
+            "fact": "In this paper we present results with a robot that learns to next in real time, making thousands of predictions about sensory input signals at timescales from 0.1 to 8 seconds.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this paper we present results with a robot that learns to next in real time, making thousands of predictions about sensory input signals at timescales from 0.1 to 8 seconds."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "This approach is sufficiently computationally efficient to be used for real-time learning on the robot and sufficiently data efficient to achieve substantial accuracy within 30 minutes.",
+            "fact": "This approach is sufficiently computationally efficient to be used for real-time learning on the robot and sufficiently data efficient to achieve substantial accuracy within 30 minutes.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "This approach is sufficiently computationally efficient to be used for real-time learning on the robot and sufficiently data efficient to achieve substantial accuracy within 30 minutes."
+              }
+            ]
+          },
+          "interests": [
+            "Reinforcement Learning in Robotics",
+            "Robotics and Sensor-Based Localization",
+            "Embodied and Extended Cognition",
+            "prediction",
+            "discount rate"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "We show that six thousand predictions, each computed as a function of six thousand features of the state, can be learned and updated online ten times per second on a laptop computer, using the standard temporal-difference( λ) algorithm with linear function approximation.",
+              "fact": "We show that six thousand predictions, each computed as a function of six thousand features of the state, can be learned and updated online ten times per second on a laptop computer, using the standard temporal-difference( λ) algorithm with linear function approximation.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "We show that six thousand predictions, each computed as a function of six thousand features of the state, can be learned and updated online ten times per second on a laptop computer, using the standard temporal-difference( λ) algorithm with linear function approximation."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2121863487",
+                "title": "Reinforcement Learning: An Introduction",
+                "year": 2005,
+                "url": "https://doi.org/10.1109/tnn.2004.842673",
+                "cited_by_count": 25144
+              },
+              {
+                "openalex_id": "W1965324089",
+                "title": "System Identification: Theory for the User",
+                "year": 1987,
+                "url": "https://openalex.org/W1965324089",
+                "cited_by_count": 18783
+              },
+              {
+                "openalex_id": "W1515851193",
+                "title": "Introduction to Reinforcement Learning",
+                "year": 1998,
+                "url": "https://openalex.org/W1515851193",
+                "cited_by_count": 17879
+              },
+              {
+                "openalex_id": "W1424654272",
+                "title": "Planning Algorithms",
+                "year": 2006,
+                "url": "https://doi.org/10.1017/cbo9780511546877",
+                "cited_by_count": 8016
+              },
+              {
+                "openalex_id": "W2153791616",
+                "title": "Whatever next? Predictive brains, situated agents, and the future of cognitive science",
+                "year": 2013,
+                "url": "https://doi.org/10.1017/s0140525x12000477",
+                "cited_by_count": 7525
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W567721252",
+                "title": "Universal Value Function Approximators",
+                "year": 2015,
+                "url": "https://openalex.org/W567721252",
+                "cited_by_count": 1342
+              },
+              {
+                "openalex_id": "W3164005523",
+                "title": "Reward is enough",
+                "year": 2021,
+                "url": "https://doi.org/10.1016/j.artint.2021.103535",
+                "cited_by_count": 784
+              },
+              {
+                "openalex_id": "W2565989828",
+                "title": "Lifelong Machine Learning",
+                "year": 2018,
+                "url": "https://doi.org/10.1007/978-3-031-01581-6",
+                "cited_by_count": 643
+              },
+              {
+                "openalex_id": "W2962717849",
+                "title": "Successor Features for Transfer in Reinforcement Learning",
+                "year": 2017,
+                "url": "https://doi.org/10.13140/rg.2.2.35439.18085",
+                "cited_by_count": 461
+              },
+              {
+                "openalex_id": "W2885965553",
+                "title": "Lifelong Machine Learning, Second Edition",
+                "year": 2018,
+                "url": "https://doi.org/10.2200/s00832ed1v01y201802aim037",
+                "cited_by_count": 409
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics, Robotics and Sensor-Based Localization; my abstract says: “Our predictions are formulated as a generalization of the value functions commonly used in reinforcement learning, where now an arbitrary function of…”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics, Robotics and Sensor-Based Localization"
+          },
+          {
+            "source": "abstract",
+            "quote": "Our predictions are formulated as a generalization of the value functions commonly used in reinforcement learning, where now an arbitrary function of the sensory input signals is used as a pseudo reward, and the discount rate determines the timescale."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2910054127",
+      "openalex_id": "W2910054127",
+      "doi": "10.1109/lra.2019.2891991",
+      "title": "Deep Reinforcement Learning Robot for Search and Rescue Applications: Exploration in Unknown Cluttered Environments",
+      "authors": [
+        {
+          "name": "Farzad Niroui",
+          "orcid": "https://orcid.org/0000-0002-6242-6459"
+        },
+        {
+          "name": "Kaicheng Zhang",
+          "orcid": "https://orcid.org/0009-0005-2794-1067"
+        },
+        {
+          "name": "Zendai Kashino",
+          "orcid": "https://orcid.org/0000-0002-7248-1099"
+        },
+        {
+          "name": "Goldie Nejat",
+          "orcid": "https://orcid.org/0000-0002-7080-6857"
+        }
+      ],
+      "publication_year": 2019,
+      "venue": "IEEE Robotics and Automation Letters",
+      "abstract": "Rescue robots can be used in urban search and rescue (USAR) applications to perform the important task of exploring unknown cluttered environments. Due to the unpredictable nature of these environments, deep learning techniques can be used to perform these tasks. In this letter, we present the first use of deep learning to address the robot exploration task in USAR applications. In particular, we uniquely combine the traditional approach of frontier-based exploration with deep reinforcement learning to allow a robot to autonomously explore unknown cluttered environments. Experiments conducted with a mobile robot in unknown cluttered environments of varying sizes and layouts showed that the proposed exploration approach can effectively determine appropriate frontier locations to navigate to, while being robust to different environment layouts and sizes. Furthermore, a comparison study with other frontier exploration approaches showed that our learning-based frontier exploration technique was able to explore more of an environment earlier on, allowing for potential identification of a larger number of victims at the beginning of the time-critical exploration task.",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Robotics and Sensor-Based Localization",
+        "Robotic Path Planning Algorithms",
+        "urban search and rescue",
+        "rescue robots"
+      ],
+      "source_url": "https://doi.org/10.1109/lra.2019.2891991",
+      "open_access_url": null,
+      "is_open_access": false,
+      "cited_by_count": 478,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2910054127",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2910054127",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:04.189175Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this letter, we present the first use of deep learning to address the robot exploration task in USAR applications.",
+            "fact": "In this letter, we present the first use of deep learning to address the robot exploration task in USAR applications.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this letter, we present the first use of deep learning to address the robot exploration task in USAR applications."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Reinforcement Learning in Robotics",
+            "Robotics and Sensor-Based Localization",
+            "Robotic Path Planning Algorithms",
+            "urban search and rescue",
+            "rescue robots"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "In particular, we uniquely combine the traditional approach of frontier-based exploration with deep reinforcement learning to allow a robot to autonomously explore unknown cluttered environments.",
+              "fact": "In particular, we uniquely combine the traditional approach of frontier-based exploration with deep reinforcement learning to allow a robot to autonomously explore unknown cluttered environments.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "In particular, we uniquely combine the traditional approach of frontier-based exploration with deep reinforcement learning to allow a robot to autonomously explore unknown cluttered environments."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2145339207",
+                "title": "Human-level control through deep reinforcement learning",
+                "year": 2015,
+                "url": "https://doi.org/10.1038/nature14236",
+                "cited_by_count": 40125
+              },
+              {
+                "openalex_id": "W2260756217",
+                "title": "Asynchronous Methods for Deep Reinforcement Learning",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1602.01783",
+                "cited_by_count": 10950
+              },
+              {
+                "openalex_id": "W3100789280",
+                "title": "Deep Reinforcement Learning: A Brief Survey",
+                "year": 2017,
+                "url": "https://doi.org/10.1109/msp.2017.2743240",
+                "cited_by_count": 5931
+              },
+              {
+                "openalex_id": "W1977655452",
+                "title": "Reinforcement learning in robotics: A survey",
+                "year": 2013,
+                "url": "https://doi.org/10.1177/0278364913495721",
+                "cited_by_count": 4415
+              },
+              {
+                "openalex_id": "W2121092017",
+                "title": "Deep Recurrent Q-Learning for Partially Observable MDPs",
+                "year": 2015,
+                "url": "https://doi.org/10.48550/arxiv.1507.06527",
+                "cited_by_count": 2213
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3096656822",
+                "title": "Collaborative Multi-Robot Search and Rescue: Planning, Coordination, Perception, and Active Vision",
+                "year": 2020,
+                "url": "https://doi.org/10.1109/access.2020.3030190",
+                "cited_by_count": 755
+              },
+              {
+                "openalex_id": "W3095315965",
+                "title": "Voronoi-Based Multi-Robot Autonomous Exploration in Unknown Environments via Deep Reinforcement Learning",
+                "year": 2020,
+                "url": "https://doi.org/10.1109/tvt.2020.3034800",
+                "cited_by_count": 530
+              },
+              {
+                "openalex_id": "W4327662982",
+                "title": "A Survey on Active Simultaneous Localization and Mapping: State of the Art and New Frontiers",
+                "year": 2023,
+                "url": "https://doi.org/10.1109/tro.2023.3248510",
+                "cited_by_count": 485
+              },
+              {
+                "openalex_id": "W3197167612",
+                "title": "A Comprehensive Review of Coverage Path Planning in Robotics Using Classical and Heuristic Algorithms",
+                "year": 2021,
+                "url": "https://doi.org/10.1109/access.2021.3108177",
+                "cited_by_count": 449
+              },
+              {
+                "openalex_id": "W2968405839",
+                "title": "Unsupervised Human Detection with an Embedded Vision System on a Fully Autonomous UAV for Search and Rescue Operations",
+                "year": 2019,
+                "url": "https://doi.org/10.3390/s19163542",
+                "cited_by_count": 295
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics, Robotics and Sensor-Based Localization; my abstract says: “In particular, we uniquely combine the traditional approach of frontier-based exploration with deep reinforcement learning to allow a robot to autonomously explore…”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics, Robotics and Sensor-Based Localization"
+          },
+          {
+            "source": "abstract",
+            "quote": "In particular, we uniquely combine the traditional approach of frontier-based exploration with deep reinforcement learning to allow a robot to autonomously explore unknown cluttered environments."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2167815629",
+      "openalex_id": "W2167815629",
+      "doi": "10.1109/devlrn.2007.4354052",
+      "title": "Evolving internal reinforcers for an intrinsically motivated reinforcement-learning robot",
+      "authors": [
+        {
+          "name": "Massimiliano Schembri",
+          "orcid": "https://orcid.org/0000-0001-9625-0052"
+        },
+        {
+          "name": "Marco Mirolli",
+          "orcid": "https://orcid.org/0000-0002-9963-6871"
+        },
+        {
+          "name": "Gianluca Baldassarre",
+          "orcid": "https://orcid.org/0000-0002-1277-4447"
+        }
+      ],
+      "publication_year": 2007,
+      "venue": "IEEE International Conference on Development and Learning (ICDL)",
+      "abstract": "Intrinsically motivated reinforcement learning (IMRL) has been proposed as a framework within which agents exploit \"internal reinforcement\" to acquire general-purpose building-block behaviors (\"skills\") which can be later combined for solving several specific tasks. The architectures so far proposed within this framework are limited in that: (1) they use hardwired \"salient events\" to form and train skills, and this limits agents' autonomy; (2) they are applicable only to problems with abstract states and actions, as grid-world problems. This paper proposes solutions to these problems in the form of a hierarchical reinforcement-learning architecture that: (1) exploits evolutionary robotics techniques so to allow the system to autonomously discover \"salient events\"; (2) uses neural networks so to allow the system to cope with continuous states and noisy environments. The viability of the proposed approach is demonstrated with a simulated robotic scenario.",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Evolutionary Algorithms and Applications",
+        "AI-based Problem Solving and Planning",
+        "internal reinforcement",
+        "evolutionary robotics"
+      ],
+      "source_url": "https://doi.org/10.1109/devlrn.2007.4354052",
+      "open_access_url": "http://puma.isti.cnr.it/dfdownloadnew.php?ident=cnr.istc/cnr.istc/2007-A2-086",
+      "is_open_access": true,
+      "cited_by_count": 89,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2167815629",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2167815629",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:04.682233Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "This paper proposes solutions to these problems in the form of a hierarchical reinforcement-learning architecture that: (1) exploits evolutionary robotics techniques so to allow the system to autonomously discover \"salient events\"; (2) uses neural networks so to allow the system…",
+            "fact": "This paper proposes solutions to these problems in the form of a hierarchical reinforcement-learning architecture that: (1) exploits evolutionary robotics techniques so to allow the system to autonomously discover \"salient events\"; (2) uses neural networks so to allow the system to cope with continuous states and noisy environments.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "This paper proposes solutions to these problems in the form of a hierarchical reinforcement-learning architecture that: (1) exploits evolutionary robotics techniques so to allow the system to autonomously discover \"salient events\"; (2) uses neural networks so to allow the system to cope with continuous states and noisy environments."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Reinforcement Learning in Robotics",
+            "Evolutionary Algorithms and Applications",
+            "AI-based Problem Solving and Planning",
+            "internal reinforcement",
+            "evolutionary robotics"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "The viability of the proposed approach is demonstrated with a simulated robotic scenario.",
+              "fact": "The viability of the proposed approach is demonstrated with a simulated robotic scenario.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "The viability of the proposed approach is demonstrated with a simulated robotic scenario."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W4214717370",
+                "title": "Reinforcement Learning: An Introduction",
+                "year": 1998,
+                "url": "https://doi.org/10.1109/tnn.1998.712192",
+                "cited_by_count": 28549
+              },
+              {
+                "openalex_id": "W2121863487",
+                "title": "Reinforcement Learning: An Introduction",
+                "year": 2005,
+                "url": "https://doi.org/10.1109/tnn.2004.842673",
+                "cited_by_count": 25144
+              },
+              {
+                "openalex_id": "W2075670547",
+                "title": "Motivation reconsidered: The concept of competence.",
+                "year": 1959,
+                "url": "https://doi.org/10.1037/h0040934",
+                "cited_by_count": 8856
+              },
+              {
+                "openalex_id": "W1763311249",
+                "title": "Conflict, arousal, and curiosity.",
+                "year": 1960,
+                "url": "https://doi.org/10.1037/11164-000",
+                "cited_by_count": 7388
+              },
+              {
+                "openalex_id": "W1585013689",
+                "title": "Motivation reconsidered: The concept of competence.",
+                "year": 1963,
+                "url": "https://doi.org/10.1037/14156-005",
+                "cited_by_count": 4810
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2034806191",
+                "title": "Formal Theory of Creativity, Fun, and Intrinsic Motivation (1990–2010)",
+                "year": 2010,
+                "url": "https://doi.org/10.1109/tamd.2010.2056368",
+                "cited_by_count": 1065
+              },
+              {
+                "openalex_id": "W2059320470",
+                "title": "Active inference and epistemic value",
+                "year": 2015,
+                "url": "https://doi.org/10.1080/17588928.2015.1020053",
+                "cited_by_count": 931
+              },
+              {
+                "openalex_id": "W2164424353",
+                "title": "Intrinsically Motivated Reinforcement Learning: An Evolutionary Perspective",
+                "year": 2010,
+                "url": "https://doi.org/10.1109/tamd.2010.2051031",
+                "cited_by_count": 554
+              },
+              {
+                "openalex_id": "W4210342386",
+                "title": "A reward-learning framework of knowledge acquisition: An integrated account of curiosity, interest, and intrinsic–extrinsic rewards.",
+                "year": 2022,
+                "url": "https://doi.org/10.1037/rev0000349",
+                "cited_by_count": 389
+              },
+              {
+                "openalex_id": "W2188721763",
+                "title": "Intrinsic Motivation and Reinforcement Learning",
+                "year": 2012,
+                "url": "https://doi.org/10.1007/978-3-642-32375-1_2",
+                "cited_by_count": 344
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics, internal reinforcement; my abstract says: “This paper proposes solutions to these problems in the form of a hierarchical reinforcement-learning architecture that: (1) exploits evolutionary robotics techniques so…”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics, internal reinforcement"
+          },
+          {
+            "source": "abstract",
+            "quote": "This paper proposes solutions to these problems in the form of a hierarchical reinforcement-learning architecture that: (1) exploits evolutionary robotics techniques so to allow the system to autonomously discover \"salient events\"; (2) uses neural networks so to allow the system to cope with continuous states and noisy environments."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2621131026",
+      "openalex_id": "W2621131026",
+      "doi": "10.1527/tjsai.16.94",
+      "title": "Utilization of Affordance by Reinforcement Learning Robot",
+      "authors": [
+        {
+          "name": "Meigi Lee",
+          "orcid": null
+        },
+        {
+          "name": "Makoto Kumon",
+          "orcid": "https://orcid.org/0000-0003-4278-829X"
+        },
+        {
+          "name": "Norihiko ADACHI",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2001,
+      "venue": "Transactions of the Japanese Society for Artificial Intelligence",
+      "abstract": "The objective of this article is to provide the basic formulation of the affordance of environment. Study on affordance has been mostly focusing on the significance of perception, behavior and workspace, while leaving the problem of application unaddressed. Using the proposed method, it is possible to apply reinforcement learning algorithm on the robot within a certain environment, making the abstraction of affordance of the environment with interaction between the reinforcement learning agent and the environment available. Conclusion is made in the latter part of the paper that the percipient(robot) should simplify the number of perception in order to get enough valid equivalence relationship which abstracts affordance from environment with in the limit of incomplete perception; and the structure of the environment(workspace) would restrict the robot’s behavior. The prospect of this study, therefore, focuses on the interactive processes between the robot and the workspace from which the robot could set up it’s perception for particular tasks, and on how the robot could continuously manage it’s perception.",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Embodied and Extended Cognition",
+        "Robot Manipulation and Learning",
+        "affordances",
+        "robot perception"
+      ],
+      "source_url": "https://doi.org/10.1527/tjsai.16.94",
+      "open_access_url": "https://www.jstage.jst.go.jp/article/tjsai/16/1/16_1_94/_pdf",
+      "is_open_access": true,
+      "cited_by_count": 2,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2621131026",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2621131026",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:05.208805Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "The prospect of this study, therefore, focuses on the interactive processes between the robot and the workspace from which the robot could set up it’s perception for particular tasks, and on how the robot could continuously manage it’s perception.",
+            "fact": "The prospect of this study, therefore, focuses on the interactive processes between the robot and the workspace from which the robot could set up it’s perception for particular tasks, and on how the robot could continuously manage it’s perception.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "The prospect of this study, therefore, focuses on the interactive processes between the robot and the workspace from which the robot could set up it’s perception for particular tasks, and on how the robot could continuously manage it’s perception."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Reinforcement Learning in Robotics",
+            "Embodied and Extended Cognition",
+            "Robot Manipulation and Learning",
+            "affordances",
+            "robot perception"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "Using the proposed method, it is possible to apply reinforcement learning algorithm on the robot within a certain environment, making the abstraction of affordance of the environment with interaction between the reinforcement learning agent and the environment available.",
+              "fact": "Using the proposed method, it is possible to apply reinforcement learning algorithm on the robot within a certain environment, making the abstraction of affordance of the environment with interaction between the reinforcement learning agent and the environment available.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Using the proposed method, it is possible to apply reinforcement learning algorithm on the robot within a certain environment, making the abstraction of affordance of the environment with interaction between the reinforcement learning agent and the environment available."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2504676638",
+                "title": "A Robot that Walks; Emergent Behaviors from a Carefully Evolved Network",
+                "year": 1989,
+                "url": "https://doi.org/10.21236/ada207958",
+                "cited_by_count": 157
+              },
+              {
+                "openalex_id": "W2050162212",
+                "title": "Time affordances: the time factor in diagnostic usability heuristics",
+                "year": 1995,
+                "url": "https://doi.org/10.1145/223904.223928",
+                "cited_by_count": 59
+              },
+              {
+                "openalex_id": "W1529479611",
+                "title": "Exploring design space and niche space",
+                "year": 1995,
+                "url": "https://openalex.org/W1529479611",
+                "cited_by_count": 33
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2317718164",
+                "title": "Proposal of New Framework of Controller Design Based on Perception",
+                "year": 2006,
+                "url": "https://doi.org/10.9746/sicetr1965.42.436",
+                "cited_by_count": 5
+              },
+              {
+                "openalex_id": "W3146856769",
+                "title": "An Ultrasonic Vision based on a Neural Network for Navigating Robots Through Obstacles",
+                "year": 2021,
+                "url": "https://doi.org/10.1109/reepe51337.2021.9387993",
+                "cited_by_count": 1
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics, Robot Manipulation and Learning; my abstract says: “Using the proposed method, it is possible to apply reinforcement learning algorithm on the robot within a certain environment, making the abstraction…”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics, Robot Manipulation and Learning"
+          },
+          {
+            "source": "abstract",
+            "quote": "Using the proposed method, it is possible to apply reinforcement learning algorithm on the robot within a certain environment, making the abstraction of affordance of the environment with interaction between the reinforcement learning agent and the environment available."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2169481237",
+      "openalex_id": "W2169481237",
+      "doi": "10.1109/adprl.2009.4927544",
+      "title": "Integrating sporadic imitation in Reinforcement Learning robots",
+      "authors": [
+        {
+          "name": "Willi Richert",
+          "orcid": null
+        },
+        {
+          "name": "Ulrich Scheller",
+          "orcid": null
+        },
+        {
+          "name": "Markus Koch",
+          "orcid": "https://orcid.org/0000-0003-3247-2988"
+        },
+        {
+          "name": "Bernd Kleinjohann",
+          "orcid": null
+        },
+        {
+          "name": "Claudius Stern",
+          "orcid": "https://orcid.org/0000-0002-7187-8991"
+        }
+      ],
+      "publication_year": 2009,
+      "venue": "IEEE Symposium on Adaptive Dynamic Programming and Reinforcement Learning",
+      "abstract": "Although the combination of reinforcement learning and imitation has been already considered in recent research, it always revolved around fixed settings where demonstrator and imitator are fixed and the imitation process is a well-defined period of time. What is missing is the investigation of approaches that also work in scenarios where imitation is only sporadically possible. This means that in a multi-robot scenario a robot is now allowed to interrupt another robot by asking to repeat certain actions, but can only observe and integrate information bits delivered occasionally. In this paper we present how that can be done in continuous and noisy environment within an SMDP context.",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Robot Manipulation and Learning",
+        "Social Robot Interaction and HRI",
+        "reinforcement learning",
+        "multi-robot systems"
+      ],
+      "source_url": "https://doi.org/10.1109/adprl.2009.4927544",
+      "open_access_url": null,
+      "is_open_access": false,
+      "cited_by_count": 4,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2169481237",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2169481237",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:05.711586Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this paper we present how that can be done in continuous and noisy environment within an SMDP context.",
+            "fact": "In this paper we present how that can be done in continuous and noisy environment within an SMDP context.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this paper we present how that can be done in continuous and noisy environment within an SMDP context."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Reinforcement Learning in Robotics",
+            "Robot Manipulation and Learning",
+            "Social Robot Interaction and HRI",
+            "reinforcement learning",
+            "multi-robot systems"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2341171179",
+                "title": "Dynamic Programming",
+                "year": 1966,
+                "url": "https://doi.org/10.1515/9781400835386",
+                "cited_by_count": 15395
+              },
+              {
+                "openalex_id": "W3022532439",
+                "title": "THE MIRROR-NEURON SYSTEM",
+                "year": 2004,
+                "url": "https://doi.org/10.1146/annurev.neuro.27.070203.144230",
+                "cited_by_count": 9536
+              },
+              {
+                "openalex_id": "W1991133427",
+                "title": "Error bounds for convolutional codes and an asymptotically optimum decoding algorithm",
+                "year": 1967,
+                "url": "https://doi.org/10.1109/tit.1967.1054010",
+                "cited_by_count": 8432
+              },
+              {
+                "openalex_id": "W2110631042",
+                "title": "The Mirror Neuron System",
+                "year": 2009,
+                "url": "https://doi.org/10.1001/archneurol.2009.41",
+                "cited_by_count": 3287
+              },
+              {
+                "openalex_id": "W2110178871",
+                "title": "The Player/Stage Project: Tools for Multi-Robot and Distributed Sensor Systems",
+                "year": 2003,
+                "url": "https://openalex.org/W2110178871",
+                "cited_by_count": 1695
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4790648",
+                "title": "Learning and imitation in heterogeneous robot groups",
+                "year": 2009,
+                "url": "https://openalex.org/W4790648",
+                "cited_by_count": 2
+              },
+              {
+                "openalex_id": "W1534945057",
+                "title": "Imitação de expressões faciais para aprendizado de emoções em robótica social",
+                "year": 2012,
+                "url": "https://doi.org/10.11606/d.55.2012.tde-06122012-144923",
+                "cited_by_count": 1
+              },
+              {
+                "openalex_id": "W2065549963",
+                "title": "Towards a real-world scenario for investigating organic computing principles in heterogeneous societies of robots",
+                "year": 2011,
+                "url": "https://doi.org/10.1145/1998642.1998651",
+                "cited_by_count": 0
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics, Robot Manipulation and Learning; my abstract says: “Although the combination of reinforcement learning and imitation has been already considered in recent research, it always revolved around fixed settings where…”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics, Robot Manipulation and Learning"
+          },
+          {
+            "source": "abstract",
+            "quote": "Although the combination of reinforcement learning and imitation has been already considered in recent research, it always revolved around fixed settings where demonstrator and imitator are fixed and the imitation process is a well-defined period of time."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2168041794",
+      "openalex_id": "W2168041794",
+      "doi": "10.5120/1895-2525",
+      "title": "Knowledge Based Reinforcement Learning Robot in Maze Environment",
+      "authors": [
+        {
+          "name": "D. Venkata Vara Prasad",
+          "orcid": "https://orcid.org/0000-0003-1957-4269"
+        },
+        {
+          "name": "Chitra Devi. J",
+          "orcid": null
+        },
+        {
+          "name": "P. Karpagam",
+          "orcid": null
+        },
+        {
+          "name": "Manju Priyadharsini. D",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2011,
+      "venue": "International Journal of Computer Applications",
+      "abstract": "A simple approach for knowledge based maze solving is presented for a mobile robot.The artificial intelligence concept like reinforcement learning technique is utilized by the robot to learn the new environment.The robot travels through the environment and identifies the target by following a set of rules.After reaching the target, the robot returns back through the optimum path by avoiding dead ends.For achieving this, the robot uses a line maze solving algorithm which uses a set of replacement rules to replace the wrong paths travelled with the correct ones.The algorithm for this maze solver is qualitative in nature, requiring no map of environment, no image Jacobian, no Homography, no fundamental matrix, and no assumption.The environment is accessible, deterministic and static.The working procedure of this project consists of line path following, mobile robot navigation, knowledge based navigation, reinforcement learning. General TermsMaze solving algorithm 1. Teach Phase 2. Replay Phase Rules for maze solver 1. LSR Rule 2. Replacement Rule",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Robotic Path Planning Algorithms",
+        "Robotics and Sensor-Based Localization",
+        "maze solving",
+        "mobile robot navigation"
+      ],
+      "source_url": "https://doi.org/10.5120/1895-2525",
+      "open_access_url": "https://doi.org/10.5120/1895-2525",
+      "is_open_access": true,
+      "cited_by_count": 6,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2168041794",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2168041794",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:06.204222Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "A simple approach for knowledge based maze solving is presented for a mobile robot.The artificial intelligence concept like reinforcement learning technique is utilized by the robot to learn the new environment.The robot travels through the environment and identifies the target…",
+            "fact": "A simple approach for knowledge based maze solving is presented for a mobile robot.The artificial intelligence concept like reinforcement learning technique is utilized by the robot to learn the new environment.The robot travels through the environment and identifies the target by following a set of rules.After reaching the target, the robot returns back through the optimum path by avoiding dead e",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "A simple approach for knowledge based maze solving is presented for a mobile robot.The artificial intelligence concept like reinforcement learning technique is utilized by the robot to learn the new environment.The robot travels through the environment and identifies the target by following a set of rules.After reaching the target, the robot returns back through the optimum path by avoiding dead ends.For achieving this, the robot uses a line maze solving algorithm which uses a set of replacement rules to replace the wrong paths travelled with the correct ones.The algorithm for this maze solver is qualitative in nature, requiring no map of environment, no image Jacobian, no Homography, no fundamental matrix, and no assumption.The environment is accessible, deterministic and static.The worki"
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Reinforcement Learning in Robotics",
+            "Robotic Path Planning Algorithms",
+            "Robotics and Sensor-Based Localization",
+            "maze solving",
+            "mobile robot navigation"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2141305239",
+                "title": "Mobile robots in mine rescue and recovery",
+                "year": 2009,
+                "url": "https://doi.org/10.1109/mra.2009.932521",
+                "cited_by_count": 319
+              },
+              {
+                "openalex_id": "W2107145440",
+                "title": "Qualitative Vision-Based Path Following",
+                "year": 2009,
+                "url": "https://doi.org/10.1109/tro.2009.2017140",
+                "cited_by_count": 111
+              },
+              {
+                "openalex_id": "W2170740604",
+                "title": "Extending Collision Avoidance Methods to Consider the Vehicle Shape, Kinematics, and Dynamics of a Mobile Robot",
+                "year": 2009,
+                "url": "https://doi.org/10.1109/tro.2009.2011526",
+                "cited_by_count": 64
+              },
+              {
+                "openalex_id": "W1595300949",
+                "title": "Distributed Lazy Q-Learning for Cooperative Mobile Robots",
+                "year": 2004,
+                "url": "https://doi.org/10.5772/5614",
+                "cited_by_count": 42
+              },
+              {
+                "openalex_id": "W2486468923",
+                "title": "Exploring C for Microcontrollers",
+                "year": 2007,
+                "url": "https://doi.org/10.1007/978-1-4020-6067-0",
+                "cited_by_count": 28
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2022121490",
+                "title": "Remote path planning and motion control of mobile robot within indoor maze environment",
+                "year": 2014,
+                "url": "https://doi.org/10.1109/isic.2014.6967625",
+                "cited_by_count": 10
+              },
+              {
+                "openalex_id": "W4416024380",
+                "title": "Design of an LSRB Algorithm-Based Intelligent Maze Solving Robot",
+                "year": 2025,
+                "url": "https://doi.org/10.1007/978-3-031-91953-4_48",
+                "cited_by_count": 1
+              },
+              {
+                "openalex_id": "W4402062157",
+                "title": "Smart computing in brain-computer interface and neuroscientific research: opportunities, methods, and challenges",
+                "year": 2024,
+                "url": "https://doi.org/10.1016/b978-0-443-15999-2.00005-0",
+                "cited_by_count": 1
+              },
+              {
+                "openalex_id": "W3146856769",
+                "title": "An Ultrasonic Vision based on a Neural Network for Navigating Robots Through Obstacles",
+                "year": 2021,
+                "url": "https://doi.org/10.1109/reepe51337.2021.9387993",
+                "cited_by_count": 1
+              },
+              {
+                "openalex_id": "W7202037443",
+                "title": "VESTA-MADDRL: Joint Task Offloading and Service Placement in MEC-Vehicle Networks Based on Improved MADDPG",
+                "year": 2026,
+                "url": "https://doi.org/10.1007/978-981-95-9846-5_40",
+                "cited_by_count": 0
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics, Robotic Path Planning Algorithms; my abstract says: “A simple approach for knowledge based maze solving is presented for a mobile robot.The artificial intelligence concept like reinforcement learning technique is…”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics, Robotic Path Planning Algorithms"
+          },
+          {
+            "source": "abstract",
+            "quote": "A simple approach for knowledge based maze solving is presented for a mobile robot.The artificial intelligence concept like reinforcement learning technique is utilized by the robot to learn the new environment.The robot travels through the environment and identifies the target by following a set of rules.After reaching the target, the robot returns back through the optimum path by avoiding dead ends.For achieving this, the robot uses a line maze solving algorithm which uses a set of replacement rules to replace the wrong paths travelled with the correct ones.The algorithm for this maze solver is qualitative in nature, requiring no map of environment, no image Jacobian, no Homography, no fundamental matrix, and no assumption.The environment is accessible, deterministic and static.The"
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4391577283",
+      "openalex_id": "W4391577283",
+      "doi": "10.48550/arxiv.2402.03337",
+      "title": "Reinforcement-learning robotic sailboats: simulator and preliminary results",
+      "authors": [
+        {
+          "name": "Eduardo Charles Vasconcellos",
+          "orcid": "https://orcid.org/0000-0002-5527-870X"
+        },
+        {
+          "name": "Ronald M Sampaio",
+          "orcid": null
+        },
+        {
+          "name": "A. D.",
+          "orcid": "https://orcid.org/0009-0000-8195-7485"
+        },
+        {
+          "name": "Esteban Clua",
+          "orcid": "https://orcid.org/0000-0001-5650-1718"
+        },
+        {
+          "name": "Preux, Philippe",
+          "orcid": null
+        },
+        {
+          "name": "Raphael Pereira de Oliveira Guerra",
+          "orcid": "https://orcid.org/0000-0002-6371-0662"
+        },
+        {
+          "name": "Luiz Marcos Garcia Gonçalves",
+          "orcid": "https://orcid.org/0000-0002-7735-5630"
+        },
+        {
+          "name": "Luis Martí",
+          "orcid": "https://orcid.org/0000-0003-2789-5062"
+        },
+        {
+          "name": "Hernán Lira",
+          "orcid": "https://orcid.org/0000-0002-5155-587X"
+        },
+        {
+          "name": "Nayat Sánchez-Pi",
+          "orcid": "https://orcid.org/0000-0002-5037-9974"
+        }
+      ],
+      "publication_year": 2024,
+      "venue": "arXiv (Cornell University)",
+      "abstract": "This work focuses on the main challenges and problems in developing a virtual oceanic environment reproducing real experiments using Unmanned Surface Vehicles (USV) digital twins. We introduce the key features for building virtual worlds, considering using Reinforcement Learning (RL) agents for autonomous navigation and control. With this in mind, the main problems concern the definition of the simulation equations (physics and mathematics), their effective implementation, and how to include strategies for simulated control and perception (sensors) to be used with RL. We present the modeling, implementation steps, and challenges required to create a functional digital twin based on a real robotic sailing vessel. The application is immediate for developing navigation algorithms based on RL to be applied on real boats.",
+      "topics": [
+        "Maritime Navigation and Safety",
+        "Reinforcement Learning in Robotics",
+        "Ship Hydrodynamics and Maneuverability",
+        "unmanned surface vehicles",
+        "digital twin"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.2402.03337",
+      "open_access_url": "https://arxiv.org/pdf/2402.03337",
+      "is_open_access": true,
+      "cited_by_count": 4,
+      "work_type": "preprint",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4391577283",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4391577283",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:06.691946Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "This work focuses on the main challenges and problems in developing a virtual oceanic environment reproducing real experiments using Unmanned Surface Vehicles (USV) digital twins.",
+            "fact": "This work focuses on the main challenges and problems in developing a virtual oceanic environment reproducing real experiments using Unmanned Surface Vehicles (USV) digital twins.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "This work focuses on the main challenges and problems in developing a virtual oceanic environment reproducing real experiments using Unmanned Surface Vehicles (USV) digital twins."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Maritime Navigation and Safety",
+            "Reinforcement Learning in Robotics",
+            "Ship Hydrodynamics and Maneuverability",
+            "unmanned surface vehicles",
+            "digital twin"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "We introduce the key features for building virtual worlds, considering using Reinforcement Learning (RL) agents for autonomous navigation and control.",
+              "fact": "We introduce the key features for building virtual worlds, considering using Reinforcement Learning (RL) agents for autonomous navigation and control.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "We introduce the key features for building virtual worlds, considering using Reinforcement Learning (RL) agents for autonomous navigation and control."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2736601468",
+                "title": "Proximal Policy Optimization Algorithms",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1707.06347",
+                "cited_by_count": 40403
+              },
+              {
+                "openalex_id": "W2492811885",
+                "title": "Handbook of Marine Craft Hydrodynamics and Motion Control",
+                "year": 2011,
+                "url": "https://doi.org/10.1002/9781119994138",
+                "cited_by_count": 6478
+              },
+              {
+                "openalex_id": "W2167340365",
+                "title": "Design and use paradigms for gazebo, an open-source multi-robot simulator",
+                "year": 2005,
+                "url": "https://doi.org/10.1109/iros.2004.1389727",
+                "cited_by_count": 4797
+              },
+              {
+                "openalex_id": "W2345644119",
+                "title": "Unmanned surface vehicles: An overview of developments and challenges",
+                "year": 2016,
+                "url": "https://doi.org/10.1016/j.arcontrol.2016.04.018",
+                "cited_by_count": 1407
+              },
+              {
+                "openalex_id": "W2889987506",
+                "title": "Unity: A General Platform for Intelligent Agents",
+                "year": 2018,
+                "url": "https://doi.org/10.48550/arxiv.1809.02627",
+                "cited_by_count": 1352
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W7125651156",
+                "title": "Data-Driven Operational Assessment Method and Digital Twin System for Unmanned Surface Vehicles",
+                "year": 2026,
+                "url": "https://doi.org/10.62762/tmi.2025.444910",
+                "cited_by_count": 5
+              },
+              {
+                "openalex_id": "W4405361737",
+                "title": "A comparison of DRL with APF and A* with PI Control for Trajectory Planning with Obstacle Avoidance for Sailboat Robots",
+                "year": 2024,
+                "url": "https://doi.org/10.1109/lars64411.2024.10786465",
+                "cited_by_count": 4
+              },
+              {
+                "openalex_id": "W7118094072",
+                "title": "KL-divergence-guided adaptive clipping for PPO-MPC-based trajectory tracking of unmanned sailboats",
+                "year": 2026,
+                "url": "https://doi.org/10.1016/j.oceaneng.2025.124035",
+                "cited_by_count": 1
+              },
+              {
+                "openalex_id": "W7169793490",
+                "title": "An Edge-Cloud Service-Oriented Architecture for AIoT-Enabled Autonomous Sailboats",
+                "year": 2026,
+                "url": "https://doi.org/10.2139/ssrn.7149511",
+                "cited_by_count": 0
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics; my abstract says: “We introduce the key features for building virtual worlds, considering using Reinforcement Learning (RL) agents for autonomous navigation and control.”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics"
+          },
+          {
+            "source": "abstract",
+            "quote": "We introduce the key features for building virtual worlds, considering using Reinforcement Learning (RL) agents for autonomous navigation and control."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W7218016610",
+      "openalex_id": "W7218016610",
+      "doi": null,
+      "title": "Adaptive Control Through Reinforcement Learning: Robotic Systems in Action",
+      "authors": [
+        {
+          "name": "Mahammad Shaik",
+          "orcid": null
+        },
+        {
+          "name": "Chetan Sasidhar Ravi",
+          "orcid": null
+        },
+        {
+          "name": "Harika Palaparthy",
+          "orcid": null
+        },
+        {
+          "name": "Kalyan Sadhu",
+          "orcid": null
+        },
+        {
+          "name": "Ashok Kumar Pamidi Venkata",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2018,
+      "venue": "Nanotechnology Perceptions",
+      "abstract": "Reinforcement learning enhances autonomous robot navigation, control, and manipulation. This article addresses the theory and methodology of reinforcement learning in autonomous robotic systems. Robotics study encompasses Q-learning, Deep Q-Networks (DQN), and policy gradient methods.Non-parametric A multitude of robots Q-learning assists reinforcement learning applications in selecting the optimal value estimation technique. Q-learning is proficient in discrete activities but inadequate for continuous actions. Deep Q-Networks enhance the Q-value function by the utilization of deep neural networks. Advanced robotics derive advantages from high-dimensional state spaces. RL.Policy gradient methods, a fundamental reinforcement learning technique, directly optimize policies by estimating reward gradients based on policy parameters. The continuous action space methodology enhances robotic manipulation. Policy gradient methods clearly parameterize and optimize the policy through gradient ascent to instruct robots in complicated actions unattainable by value-based approaches.The essay examines implementations of robotic reinforcement learning algorithms. Reinforcement Learning is employed in practical robots for autonomous navigation, object handling, and intricate synchronization. Multi-robot systems, autonomous vehicles, and robotic manipulators utilize reinforcement learning to navigate and manage products.Robotics As technology progresses, reinforcement learning encounters obstacles. Reinforcement learning algorithms necessitate substantial data to formulate rules; thus, sample efficiency is crucial. Experience replay and transfer learning could enhance sampling efficiency. Robots must be secure and resilient to manage unforeseen circumstances. Researchers establish safety parameters for optimal exploration and performance in learning.Scalability challenges afflict intricate task and condition reinforcement learning algorithms. Hierarchical and multi-agent systems Reinforcement learning streamlines intricate tasks and enhances collaboration among autonomous system agents. Reinforcement learning research must focus algorithmic safety, efficiency, and scalability. Attention mechanisms and neural network meta-learning could improve robots. RL. Reinforcement learning, in conjunction with supervised and unsupervised machine learning, has the potential to enhance autonomous systems. This study examines robotics reinforcement learning both theoretically and experimentally. The essay discusses challenges and advocates for research on reinforcement learning-based autonomous systems for robots.",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Adaptive Dynamic Programming Control",
+        "Robot Manipulation and Learning",
+        "reinforcement learning",
+        "robot control"
+      ],
+      "source_url": "https://nano-ntp.com/index.php/nano/article/view/5081",
+      "open_access_url": "https://nano-ntp.com/index.php/nano/article/view/5081",
+      "is_open_access": true,
+      "cited_by_count": 2,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W7218016610",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W7218016610",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:07.255325Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "This study examines robotics reinforcement learning both theoretically and experimentally.",
+            "fact": "This study examines robotics reinforcement learning both theoretically and experimentally.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "This study examines robotics reinforcement learning both theoretically and experimentally."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Attention mechanisms and neural network meta-learning could improve robots.",
+            "fact": "Attention mechanisms and neural network meta-learning could improve robots.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Attention mechanisms and neural network meta-learning could improve robots."
+              }
+            ]
+          },
+          "interests": [
+            "Reinforcement Learning in Robotics",
+            "Adaptive Dynamic Programming Control",
+            "Robot Manipulation and Learning",
+            "reinforcement learning",
+            "robot control"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [],
+            "follow_ups": [
+              {
+                "openalex_id": "W7203473912",
+                "title": "Educational Robotics and Artificial Intelligence in Adaptive Learning: A Review of Current Advances, Challenges, and Research Opportunities",
+                "year": 2026,
+                "url": "https://doi.org/10.52403/gijash.20260209",
+                "cited_by_count": 0
+              },
+              {
+                "openalex_id": "W7220356106",
+                "title": "Kinematic Design and Optimization of the Mechanical Arm for Agricultural Product Picking Robots",
+                "year": 2025,
+                "url": "https://openalex.org/W7220356106",
+                "cited_by_count": 0
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics, Robot Manipulation and Learning; my abstract says: “This article addresses the theory and methodology of reinforcement learning in autonomous robotic systems.”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics, Robot Manipulation and Learning"
+          },
+          {
+            "source": "abstract",
+            "quote": "This article addresses the theory and methodology of reinforcement learning in autonomous robotic systems."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2324853504",
+      "openalex_id": "W2324853504",
+      "doi": "10.1109/iwcia.2014.6988104",
+      "title": "Response threshold-based task allocation in a reinforcement learning robotic swarm",
+      "authors": [
+        {
+          "name": "Toshiyuki Yasuda",
+          "orcid": "https://orcid.org/0000-0002-6030-866X"
+        },
+        {
+          "name": "Koki Kage",
+          "orcid": null
+        },
+        {
+          "name": "Kazuhiro Ohkura",
+          "orcid": "https://orcid.org/0000-0002-0963-6174"
+        }
+      ],
+      "publication_year": 2014,
+      "venue": "IEEE International Workshop on Computational Intelligence and Applications (IWCIA)",
+      "abstract": "Swarm robotics is a relatively new research area, established as an application of social insects swarm intelligence to multi-robot systems. This paper focuses on the division of labor, and a response threshold model observed in insect societies is applied to a swarm robotic system that performs food foraging. Each robot has a response threshold for leaving their nest and then making a decision by using a reinforcement learning controller for food-searching. In particular, the effect of response threshold reinforcements is investigated.",
+      "topics": [
+        "Modular Robots and Swarm Intelligence",
+        "Metaheuristic Optimization Algorithms Research",
+        "Distributed Control Multi-Agent Systems",
+        "swarm robotics",
+        "response threshold"
+      ],
+      "source_url": "https://doi.org/10.1109/iwcia.2014.6988104",
+      "open_access_url": null,
+      "is_open_access": false,
+      "cited_by_count": 15,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2324853504",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2324853504",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:07.539983Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "This paper focuses on the division of labor, and a response threshold model observed in insect societies is applied to a swarm robotic system that performs food foraging.",
+            "fact": "This paper focuses on the division of labor, and a response threshold model observed in insect societies is applied to a swarm robotic system that performs food foraging.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "This paper focuses on the division of labor, and a response threshold model observed in insect societies is applied to a swarm robotic system that performs food foraging."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Modular Robots and Swarm Intelligence",
+            "Metaheuristic Optimization Algorithms Research",
+            "Distributed Control Multi-Agent Systems",
+            "swarm robotics",
+            "response threshold"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2113206802",
+                "title": "Regulation Of Division Of Labor In Insect Societies",
+                "year": 1992,
+                "url": "https://doi.org/10.1146/annurev.en.37.010192.003225",
+                "cited_by_count": 1446
+              },
+              {
+                "openalex_id": "W2149469814",
+                "title": "Swarm Robotics: From Sources of Inspiration to Domains of Application",
+                "year": 2005,
+                "url": "https://doi.org/10.1007/978-3-540-30552-1_2",
+                "cited_by_count": 1142
+              },
+              {
+                "openalex_id": "W2117910558",
+                "title": "Response threshold reinforcements and division of labour in insect societies",
+                "year": 1998,
+                "url": "https://doi.org/10.1098/rspb.1998.0299",
+                "cited_by_count": 491
+              },
+              {
+                "openalex_id": "W1976486181",
+                "title": "Distributed, Physics-Based Control of Swarms of Vehicles",
+                "year": 2004,
+                "url": "https://doi.org/10.1023/b:auro.0000033970.96785.f2",
+                "cited_by_count": 442
+              },
+              {
+                "openalex_id": "W2025323500",
+                "title": "Quantitative study of the fixed threshold model for the regulation of division of labour in insect societies",
+                "year": 1996,
+                "url": "https://doi.org/10.1098/rspb.1996.0229",
+                "cited_by_count": 412
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2756174616",
+                "title": "Modeling and simulation of dynamic ant colony’s labor division for task allocation of UAV swarm",
+                "year": 2017,
+                "url": "https://doi.org/10.1016/j.physa.2017.08.094",
+                "cited_by_count": 134
+              },
+              {
+                "openalex_id": "W4385417519",
+                "title": "Swarm Robotics: A Survey from a Multi-Tasking Perspective",
+                "year": 2023,
+                "url": "https://doi.org/10.1145/3611652",
+                "cited_by_count": 101
+              },
+              {
+                "openalex_id": "W2761094692",
+                "title": "Distributed task allocation in multi-agent environments using cellular learning automata",
+                "year": 2017,
+                "url": "https://doi.org/10.1007/s00500-017-2839-5",
+                "cited_by_count": 26
+              },
+              {
+                "openalex_id": "W4229007397",
+                "title": "Automatic collective motion tuning using actor-critic deep reinforcement learning",
+                "year": 2022,
+                "url": "https://doi.org/10.1016/j.swevo.2022.101085",
+                "cited_by_count": 24
+              },
+              {
+                "openalex_id": "W2507918964",
+                "title": "A Bio-Inspired Service Discovery and Selection Approach for IoT Applications",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/scc.2016.126",
+                "cited_by_count": 23
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into swarm robotics; my abstract says: “Each robot has a response threshold for leaving their nest and then making a decision by using a reinforcement learning controller for…”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: swarm robotics"
+          },
+          {
+            "source": "abstract",
+            "quote": "Each robot has a response threshold for leaving their nest and then making a decision by using a reinforcement learning controller for food-searching."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W1546066630",
+      "openalex_id": "W1546066630",
+      "doi": null,
+      "title": "Evolving Childhood's Length and Learning Parameters in an Intrinsically Motivated Reinforcement Learning Robot",
+      "authors": [
+        {
+          "name": "Massimiliano Schembri",
+          "orcid": "https://orcid.org/0000-0001-9625-0052"
+        },
+        {
+          "name": "Marco Mirolli",
+          "orcid": "https://orcid.org/0000-0002-9963-6871"
+        },
+        {
+          "name": "Gianluca Baldassarre",
+          "orcid": "https://orcid.org/0000-0002-1277-4447"
+        }
+      ],
+      "publication_year": 2007,
+      "venue": null,
+      "abstract": "The capacity of re-using previously acquired skills can greatly enhance robots ’ learning speed and behavioral complexity. ‘Intrinsically Motivated Reinforcement Learning (IMRL)’ is a framework that exploits this idea and proposes to build agents capable of solving several specific tasks by assembling general-purpose building-block behaviors (‘skills’) previously acquired on the basis of ‘intrinsic motivations’. This paper proposes a novel neural-network hierarchical reinforcement-learning architecture which exploits ‘evolutionary robotics (ER) ’ techniques that not only allow tackling important limits of IMRL, as shown in previous papers, but they also allow investigating two other important issues, namely: (1) the optimization of the parameters that regulate the architecture’s learning processes; (2) the optimization of the time the architecture dedicates to the acquisition of the skills ’ repertoire. These two issues are investigated here through a simulated robot engaged in solving compositional path-following navigation tasks. The main results obtained indicate that the proposed approach allows obtaining a remarkable improvement of performance of the architecture, while at the same time decreasing the time the system needs to learn the skills (‘childhood’), with respect to cases where hand-tuned parameters are used.",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Evolutionary Algorithms and Applications",
+        "Psychiatry, Mental Health, Neuroscience",
+        "evolutionary robotics",
+        "hierarchical reinforcement learning"
+      ],
+      "source_url": "http://gral.ip.rm.cnr.it/Pubblicazioni/English/Book%20Chapters/SchembriMirolliBaldassarre2007_B.pdf",
+      "open_access_url": null,
+      "is_open_access": false,
+      "cited_by_count": 28,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W1546066630",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W1546066630",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:08.014144Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "This paper proposes a novel neural-network hierarchical reinforcement-learning architecture which exploits ‘evolutionary robotics (ER) ’ techniques that not only allow tackling important limits of IMRL, as shown in previous papers, but they also allow investigating two other important issues, namely:…",
+            "fact": "This paper proposes a novel neural-network hierarchical reinforcement-learning architecture which exploits ‘evolutionary robotics (ER) ’ techniques that not only allow tackling important limits of IMRL, as shown in previous papers, but they also allow investigating two other important issues, namely: (1) the optimization of the parameters that regulate the architecture’s learning processes; (2) th",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "This paper proposes a novel neural-network hierarchical reinforcement-learning architecture which exploits ‘evolutionary robotics (ER) ’ techniques that not only allow tackling important limits of IMRL, as shown in previous papers, but they also allow investigating two other important issues, namely: (1) the optimization of the parameters that regulate the architecture’s learning processes; (2) the optimization of the time the architecture dedicates to the acquisition of the skills ’ repertoire."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "The main results obtained indicate that the proposed approach allows obtaining a remarkable improvement of performance of the architecture, while at the same time decreasing the time the system needs to learn the skills (‘childhood’), with respect to cases where hand-tuned parameters are used.",
+            "fact": "The main results obtained indicate that the proposed approach allows obtaining a remarkable improvement of performance of the architecture, while at the same time decreasing the time the system needs to learn the skills (‘childhood’), with respect to cases where hand-tuned parameters are used.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "The main results obtained indicate that the proposed approach allows obtaining a remarkable improvement of performance of the architecture, while at the same time decreasing the time the system needs to learn the skills (‘childhood’), with respect to cases where hand-tuned parameters are used."
+              }
+            ]
+          },
+          "interests": [
+            "Reinforcement Learning in Robotics",
+            "Evolutionary Algorithms and Applications",
+            "Psychiatry, Mental Health, Neuroscience",
+            "evolutionary robotics",
+            "hierarchical reinforcement learning"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2121863487",
+                "title": "Reinforcement Learning: An Introduction",
+                "year": 2005,
+                "url": "https://doi.org/10.1109/tnn.2004.842673",
+                "cited_by_count": 25144
+              },
+              {
+                "openalex_id": "W1763311249",
+                "title": "Conflict, arousal, and curiosity.",
+                "year": 1960,
+                "url": "https://doi.org/10.1037/11164-000",
+                "cited_by_count": 7388
+              },
+              {
+                "openalex_id": "W1585013689",
+                "title": "Motivation reconsidered: The concept of competence.",
+                "year": 1963,
+                "url": "https://doi.org/10.1037/14156-005",
+                "cited_by_count": 4810
+              },
+              {
+                "openalex_id": "W2109910161",
+                "title": "Between MDPs and semi-MDPs: A framework for temporal abstraction in reinforcement learning",
+                "year": 1999,
+                "url": "https://doi.org/10.1016/s0004-3702(99)00052-1",
+                "cited_by_count": 4707
+              },
+              {
+                "openalex_id": "W2101524054",
+                "title": "Intrinsic Motivation Systems for Autonomous Mental Development",
+                "year": 2007,
+                "url": "https://doi.org/10.1109/tevc.2006.890271",
+                "cited_by_count": 1476
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2004303440",
+                "title": "Active learning of inverse models with intrinsically motivated goal exploration in robots",
+                "year": 2012,
+                "url": "https://doi.org/10.1016/j.robot.2012.05.008",
+                "cited_by_count": 597
+              },
+              {
+                "openalex_id": "W1983146955",
+                "title": "Self-organization of early vocal development in infants and machines: the role of intrinsic motivation",
+                "year": 2014,
+                "url": "https://doi.org/10.3389/fpsyg.2013.01006",
+                "cited_by_count": 204
+              },
+              {
+                "openalex_id": "W2144105913",
+                "title": "What are intrinsic motivations? A biological perspective",
+                "year": 2011,
+                "url": "https://doi.org/10.1109/devlrn.2011.6037367",
+                "cited_by_count": 139
+              },
+              {
+                "openalex_id": "W2401657790",
+                "title": "GRAIL: A Goal-Discovering Robotic Architecture for Intrinsically-Motivated Learning",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/tcds.2016.2538961",
+                "cited_by_count": 128
+              },
+              {
+                "openalex_id": "W2022163520",
+                "title": "Which is the best intrinsic motivation signal for learning multiple skills?",
+                "year": 2013,
+                "url": "https://doi.org/10.3389/fnbot.2013.00022",
+                "cited_by_count": 89
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics, evolutionary robotics; my abstract says: “This paper proposes a novel neural-network hierarchical reinforcement-learning architecture which exploits ‘evolutionary robotics (ER) ’ techniques that not only allow tackling important…”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics, evolutionary robotics"
+          },
+          {
+            "source": "abstract",
+            "quote": "This paper proposes a novel neural-network hierarchical reinforcement-learning architecture which exploits ‘evolutionary robotics (ER) ’ techniques that not only allow tackling important limits of IMRL, as shown in previous papers, but they also allow investigating two other important issues, namely: (1) the optimization of the parameters that regulate the architecture’s learning processes; (2) the optimization of the time the architecture dedicates to the acquisition of the skills ’ repertoire."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W1977655452",
+      "openalex_id": "W1977655452",
+      "doi": "10.1177/0278364913495721",
+      "title": "Reinforcement learning in robotics: A survey",
+      "authors": [
+        {
+          "name": "Jens Kober",
+          "orcid": "https://orcid.org/0000-0001-7257-5434"
+        },
+        {
+          "name": "James Andrew Bagnell",
+          "orcid": null
+        },
+        {
+          "name": "Jan Peters",
+          "orcid": "https://orcid.org/0000-0002-5266-8091"
+        }
+      ],
+      "publication_year": 2013,
+      "venue": "The International Journal of Robotics Research",
+      "abstract": "Reinforcement learning offers to robotics a framework and set of tools for the design of sophisticated and hard-to-engineer behaviors. Conversely, the challenges of robotic problems provide both inspiration, impact, and validation for developments in reinforcement learning. The relationship between disciplines has sufficient promise to be likened to that between physics and mathematics. In this article, we attempt to strengthen the links between the two research communities by providing a survey of work in reinforcement learning for behavior generation in robots. We highlight both key challenges in robot reinforcement learning as well as notable successes. We discuss how contributions tamed the complexity of the domain and study the role of algorithms, representations, and prior knowledge in achieving these successes. As a result, a particular focus of our paper lies on the choice between model-based and model-free as well as between value-function-based and policy-search methods. By analyzing a simple problem in some detail we demonstrate how reinforcement learning approaches may be profitably applied, and we note throughout open questions and the tremendous potential for future research.",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Robot Manipulation and Learning",
+        "Adaptive Dynamic Programming Control",
+        "reinforcement learning",
+        "robot behavior generation"
+      ],
+      "source_url": "https://doi.org/10.1177/0278364913495721",
+      "open_access_url": "https://doi.org/10.1184/r1/6560648",
+      "is_open_access": true,
+      "cited_by_count": 4415,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W1977655452",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W1977655452",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:08.626440Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Reinforcement learning offers to robotics a framework and set of tools for the design of sophisticated and hard-to-engineer behaviors.",
+            "fact": "Reinforcement learning offers to robotics a framework and set of tools for the design of sophisticated and hard-to-engineer behaviors.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Reinforcement learning offers to robotics a framework and set of tools for the design of sophisticated and hard-to-engineer behaviors."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "We discuss how contributions tamed the complexity of the domain and study the role of algorithms, representations, and prior knowledge in achieving these successes.",
+            "fact": "We discuss how contributions tamed the complexity of the domain and study the role of algorithms, representations, and prior knowledge in achieving these successes.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We discuss how contributions tamed the complexity of the domain and study the role of algorithms, representations, and prior knowledge in achieving these successes."
+              }
+            ]
+          },
+          "interests": [
+            "Reinforcement Learning in Robotics",
+            "Robot Manipulation and Learning",
+            "Adaptive Dynamic Programming Control",
+            "reinforcement learning",
+            "robot behavior generation"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W1515851193",
+                "title": "Introduction to Reinforcement Learning",
+                "year": 1998,
+                "url": "https://openalex.org/W1515851193",
+                "cited_by_count": 17879
+              },
+              {
+                "openalex_id": "W1574514837",
+                "title": "Optimal Control Theory",
+                "year": 1970,
+                "url": "https://openalex.org/W1574514837",
+                "cited_by_count": 4182
+              },
+              {
+                "openalex_id": "W398859631",
+                "title": "International Conference on Machine Learning (ICML)-2005",
+                "year": 2006,
+                "url": "https://openalex.org/W398859631",
+                "cited_by_count": 2558
+              },
+              {
+                "openalex_id": "W203276351",
+                "title": "Introduction to Stochastic Search and Optimization: Estimation, Simulation, and Control",
+                "year": 2003,
+                "url": "https://doi.org/10.1002/0471722138",
+                "cited_by_count": 2356
+              },
+              {
+                "openalex_id": "W1491843047",
+                "title": "Integrated Architectures for Learning, Planning, and Reacting Based on Approximating Dynamic Programming",
+                "year": 1990,
+                "url": "https://doi.org/10.1016/b978-1-55860-141-3.50030-4",
+                "cited_by_count": 1800
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2766447205",
+                "title": "Mastering the game of Go without human knowledge",
+                "year": 2017,
+                "url": "https://doi.org/10.1038/nature24270",
+                "cited_by_count": 12888
+              },
+              {
+                "openalex_id": "W2979906316",
+                "title": "How artificial intelligence will change the future of marketing",
+                "year": 2019,
+                "url": "https://doi.org/10.1007/s11747-019-00696-0",
+                "cited_by_count": 5073
+              },
+              {
+                "openalex_id": "W4378505261",
+                "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+                "year": 2024,
+                "url": "https://doi.org/10.48550/arxiv.2305.16291",
+                "cited_by_count": 3519
+              },
+              {
+                "openalex_id": "W2615547864",
+                "title": "AirSim: High-Fidelity Visual and Physical Simulation for Autonomous Vehicles",
+                "year": 2017,
+                "url": "https://doi.org/10.1007/978-3-319-67361-5_40",
+                "cited_by_count": 2981
+              },
+              {
+                "openalex_id": "W2964161785",
+                "title": "End-to-End Training of Deep Visuomotor Policies",
+                "year": 2015,
+                "url": "https://doi.org/10.48550/arxiv.1504.00702",
+                "cited_by_count": 2905
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics, Robot Manipulation and Learning; my abstract says: “Reinforcement learning offers to robotics a framework and set of tools for the design of sophisticated and hard-to-engineer behaviors.”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics, Robot Manipulation and Learning"
+          },
+          {
+            "source": "abstract",
+            "quote": "Reinforcement learning offers to robotics a framework and set of tools for the design of sophisticated and hard-to-engineer behaviors."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2109045170",
+      "openalex_id": "W2109045170",
+      "doi": "10.1109/icit.2002.1189323",
+      "title": "Active Bayesian feature weighting in reinforcement learning robot",
+      "authors": [
+        {
+          "name": "Somyot Kaitwanidvilai",
+          "orcid": "https://orcid.org/0009-0005-3255-3851"
+        },
+        {
+          "name": "Manukid Parnichkun",
+          "orcid": "https://orcid.org/0000-0002-1026-8030"
+        }
+      ],
+      "publication_year": 2003,
+      "venue": "IEEE International Conference on Industrial Technology (ICIT)",
+      "abstract": "A priori knowledge incorporation is known to be a bias for robot's exploration. This bias is intended to guide a robot to improve the quality of learning performance by selecting more significant sample in search space. However, main drawbacks of priori bias are that there is no guarantee that the final behavior is optimal and bias may be incorrect when the environment is changing. In this paper, we proposed additional guidance in a framework of active Bayesian network. Pre-defined features and expected utility function in our approach are used to determine the weighting factor of selecting action in Q-learning. We also use \"evidence\" from robot's experience which able to indicate that the current guidance knowledge (bias) is correct or not. This information is used to update parameters of Bayesian network by probabilistic adaptation algorithm. The posterior guidance knowledge can be taken into account based on this updating. Our approach is stated in general framework, which can be applied in any applications. A simple maze navigation problem is presented, using a Nomad200 mobile robot equipped with wireless video camera and frame grabber.",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Robotics and Sensor-Based Localization",
+        "Machine Learning and Algorithms",
+        "reinforcement learning",
+        "robot exploration"
+      ],
+      "source_url": "https://doi.org/10.1109/icit.2002.1189323",
+      "open_access_url": null,
+      "is_open_access": false,
+      "cited_by_count": 3,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2109045170",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2109045170",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:09.256242Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this paper, we proposed additional guidance in a framework of active Bayesian network.",
+            "fact": "In this paper, we proposed additional guidance in a framework of active Bayesian network.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this paper, we proposed additional guidance in a framework of active Bayesian network."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "This bias is intended to guide a robot to improve the quality of learning performance by selecting more significant sample in search space.",
+            "fact": "This bias is intended to guide a robot to improve the quality of learning performance by selecting more significant sample in search space.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "This bias is intended to guide a robot to improve the quality of learning performance by selecting more significant sample in search space."
+              }
+            ]
+          },
+          "interests": [
+            "Reinforcement Learning in Robotics",
+            "Robotics and Sensor-Based Localization",
+            "Machine Learning and Algorithms",
+            "reinforcement learning",
+            "robot exploration"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "Pre-defined features and expected utility function in our approach are used to determine the weighting factor of selecting action in Q-learning.",
+              "fact": "Pre-defined features and expected utility function in our approach are used to determine the weighting factor of selecting action in Q-learning.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Pre-defined features and expected utility function in our approach are used to determine the weighting factor of selecting action in Q-learning."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [
+            {
+              "text": "However, main drawbacks of priori bias are that there is no guarantee that the final behavior is optimal and bias may be incorrect when the environment is changing.",
+              "fact": "However, main drawbacks of priori bias are that there is no guarantee that the final behavior is optimal and bias may be incorrect when the environment is changing.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, main drawbacks of priori bias are that there is no guarantee that the final behavior is optimal and bias may be incorrect when the environment is changing."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W4214717370",
+                "title": "Reinforcement Learning: An Introduction",
+                "year": 1998,
+                "url": "https://doi.org/10.1109/tnn.1998.712192",
+                "cited_by_count": 28549
+              },
+              {
+                "openalex_id": "W2121863487",
+                "title": "Reinforcement Learning: An Introduction",
+                "year": 2005,
+                "url": "https://doi.org/10.1109/tnn.2004.842673",
+                "cited_by_count": 25144
+              },
+              {
+                "openalex_id": "W3011120880",
+                "title": "Learning from Delayed Rewards",
+                "year": 1989,
+                "url": "https://doi.org/10.17863/cam.132164",
+                "cited_by_count": 8111
+              },
+              {
+                "openalex_id": "W4299670631",
+                "title": "Bayesian Networks and Decision Graphs",
+                "year": 2001,
+                "url": "https://doi.org/10.1007/978-1-4757-3502-4",
+                "cited_by_count": 2257
+              },
+              {
+                "openalex_id": "W99485931",
+                "title": "Learning to Learn",
+                "year": 1998,
+                "url": "https://doi.org/10.1007/978-1-4615-5529-2",
+                "cited_by_count": 1461
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W1797128261",
+                "title": "Autonomous agent response learning by a multi-species particle swarm optimization",
+                "year": 2004,
+                "url": "https://doi.org/10.1109/cec.2004.1330938",
+                "cited_by_count": 52
+              },
+              {
+                "openalex_id": "W2272911019",
+                "title": "Genetic-Algorithm-Based Fixed-Structure Robust H∞Loop-Shaping Control of a Pneumatic Servosystem",
+                "year": 2004,
+                "url": "https://doi.org/10.20965/jrm.2004.p0362",
+                "cited_by_count": 45
+              },
+              {
+                "openalex_id": "W2120148306",
+                "title": "Response knowledge learning of autonomous agent",
+                "year": 2005,
+                "url": "https://doi.org/10.1109/ijcnn.2004.1380094",
+                "cited_by_count": 0
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics, Robotics and Sensor-Based Localization; my abstract says: “This bias is intended to guide a robot to improve the quality of learning performance by selecting more significant sample in search…”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics, Robotics and Sensor-Based Localization"
+          },
+          {
+            "source": "abstract",
+            "quote": "This bias is intended to guide a robot to improve the quality of learning performance by selecting more significant sample in search space."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4288045472",
+      "openalex_id": "W4288045472",
+      "doi": "10.1016/j.iswa.2022.200105",
+      "title": "Safe deployment of a reinforcement learning robot using self stabilization",
+      "authors": [
+        {
+          "name": "Nanda Kishore Sreenivas",
+          "orcid": "https://orcid.org/0000-0003-3703-9948"
+        },
+        {
+          "name": "Shrisha Rao",
+          "orcid": "https://orcid.org/0000-0003-0625-5103"
+        }
+      ],
+      "publication_year": 2022,
+      "venue": "Intelligent Systems with Applications",
+      "abstract": "In toy environments like video games, a reinforcement learning agent is deployed and operates within the same state space in which it was trained. However, in robotics applications such as industrial systems or autonomous vehicles, this cannot be guaranteed. A robot can be pushed out of its training space by some unforeseen perturbation, which may cause it to go into an unknown state from which it has not been trained to move towards its goal. While most prior work in the area of RL safety focuses on ensuring safety in the training phase, this paper focuses on ensuring the safe deployment of a robot that has already been trained to operate within a safe space. This work defines a condition on the state and action spaces, that if satisfied, guarantees the robot’s recovery to safety independently. We also propose a strategy and design that facilitate this recovery within a finite number of steps after perturbation. This is implemented and tested against a standard RL model, and the results indicate a significant improvement in performance.",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Safety Systems Engineering in Autonomy",
+        "Robot Manipulation and Learning",
+        "safe reinforcement learning",
+        "self-stabilization"
+      ],
+      "source_url": "https://doi.org/10.1016/j.iswa.2022.200105",
+      "open_access_url": "https://www.sciencedirect.com/science/article/pii/S2667305322000436/pdf",
+      "is_open_access": true,
+      "cited_by_count": 8,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4288045472",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4288045472",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:09.734551Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "While most prior work in the area of RL safety focuses on ensuring safety in the training phase, this paper focuses on ensuring the safe deployment of a robot that has already been trained to operate within a safe space.",
+            "fact": "While most prior work in the area of RL safety focuses on ensuring safety in the training phase, this paper focuses on ensuring the safe deployment of a robot that has already been trained to operate within a safe space.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "While most prior work in the area of RL safety focuses on ensuring safety in the training phase, this paper focuses on ensuring the safe deployment of a robot that has already been trained to operate within a safe space."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "This is implemented and tested against a standard RL model, and the results indicate a significant improvement in performance.",
+            "fact": "This is implemented and tested against a standard RL model, and the results indicate a significant improvement in performance.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "This is implemented and tested against a standard RL model, and the results indicate a significant improvement in performance."
+              }
+            ]
+          },
+          "interests": [
+            "Reinforcement Learning in Robotics",
+            "Safety Systems Engineering in Autonomy",
+            "Robot Manipulation and Learning",
+            "safe reinforcement learning",
+            "self-stabilization"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, in robotics applications such as industrial systems or autonomous vehicles, this cannot be guaranteed.",
+              "fact": "However, in robotics applications such as industrial systems or autonomous vehicles, this cannot be guaranteed.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, in robotics applications such as industrial systems or autonomous vehicles, this cannot be guaranteed."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W1515851193",
+                "title": "Introduction to Reinforcement Learning",
+                "year": 1998,
+                "url": "https://openalex.org/W1515851193",
+                "cited_by_count": 17879
+              },
+              {
+                "openalex_id": "W3037207827",
+                "title": "OpenAI Gym",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1606.01540",
+                "cited_by_count": 9365
+              },
+              {
+                "openalex_id": "W2913668833",
+                "title": "Proceedings of the 25th international conference on Machine learning",
+                "year": 2008,
+                "url": "https://openalex.org/W2913668833",
+                "cited_by_count": 5736
+              },
+              {
+                "openalex_id": "W2462906003",
+                "title": "Concrete Problems in AI Safety",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1606.06565",
+                "cited_by_count": 5401
+              },
+              {
+                "openalex_id": "W2912083425",
+                "title": "Proceedings of the 21st International Conference on Neural Information Processing Systems",
+                "year": 2008,
+                "url": "https://openalex.org/W2912083425",
+                "cited_by_count": 4492
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4405735539",
+                "title": "A Review on Reinforcement Learning for Motion Planning of Robotic Manipulators",
+                "year": 2024,
+                "url": "https://doi.org/10.1155/int/1636497",
+                "cited_by_count": 34
+              },
+              {
+                "openalex_id": "W4405433658",
+                "title": "Hidden-layer configurations in reinforcement learning models for stock portfolio optimization",
+                "year": 2024,
+                "url": "https://doi.org/10.1016/j.iswa.2024.200467",
+                "cited_by_count": 29
+              },
+              {
+                "openalex_id": "W4412697149",
+                "title": "Safety Considerations in Deployment of Robotic Systems – A Systematic Review",
+                "year": 2025,
+                "url": "https://doi.org/10.1002/rob.70022",
+                "cited_by_count": 28
+              },
+              {
+                "openalex_id": "W4407689018",
+                "title": "Multi-robot hierarchical safe reinforcement learning autonomous decision-making strategy based on uniformly ultimate boundedness constraints",
+                "year": 2025,
+                "url": "https://doi.org/10.1038/s41598-025-89285-6",
+                "cited_by_count": 15
+              },
+              {
+                "openalex_id": "W4407010575",
+                "title": "Q-learning global path planning for UAV navigation with pondered priorities",
+                "year": 2025,
+                "url": "https://doi.org/10.1016/j.iswa.2025.200485",
+                "cited_by_count": 15
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics, Robot Manipulation and Learning; my abstract says: “In toy environments like video games, a reinforcement learning agent is deployed and operates within the same state space in which it…”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics, Robot Manipulation and Learning"
+          },
+          {
+            "source": "abstract",
+            "quote": "In toy environments like video games, a reinforcement learning agent is deployed and operates within the same state space in which it was trained."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2404883510",
+      "openalex_id": "W2404883510",
+      "doi": "10.20965/jaciii.2011.p1065",
+      "title": "Improving the Robustness of Instance-Based Reinforcement Learning Robots by Metalearning",
+      "authors": [
+        {
+          "name": "Toshiyuki Yasuda",
+          "orcid": "https://orcid.org/0000-0002-6030-866X"
+        },
+        {
+          "name": "kousuke Araki",
+          "orcid": null
+        },
+        {
+          "name": "Kazuhiro Ohkura",
+          "orcid": "https://orcid.org/0000-0002-0963-6174"
+        }
+      ],
+      "publication_year": 2011,
+      "venue": "Journal of Advanced Computational Intelligence and Intelligent Informatics",
+      "abstract": "Learning autonomous robots have been widely discussed in recent years. Reinforcement learning (RL) is a popular method in this domain. However, its performance is quite sensitive to the segmentation of state and action spaces. To overcome this problem, we developed the new technique Bayesian-discriminationfunction-based RL (BRL). BRL has proven to be more effective than other standard RL algorithms in dealing withmulti-robot system(MRS) problems. However, as in most learning systems, occasional overfitting problems occur in BRL. This paper introduces an extended BRL for improving the robustness of MRSs. Metalearning based on the information entropy of fired rules is adopted for adaptive modification of its learning parameters. Computer simulations are conducted to verify the effectiveness of our proposed method.",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Fuzzy Logic and Control Systems",
+        "AI-based Problem Solving and Planning",
+        "meta-learning",
+        "multi-robot systems"
+      ],
+      "source_url": "https://doi.org/10.20965/jaciii.2011.p1065",
+      "open_access_url": "https://doi.org/10.20965/jaciii.2011.p1065",
+      "is_open_access": true,
+      "cited_by_count": 4,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2404883510",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2404883510",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:10.236266Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "This paper introduces an extended BRL for improving the robustness of MRSs.",
+            "fact": "This paper introduces an extended BRL for improving the robustness of MRSs.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "This paper introduces an extended BRL for improving the robustness of MRSs."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Reinforcement Learning in Robotics",
+            "Fuzzy Logic and Control Systems",
+            "AI-based Problem Solving and Planning",
+            "meta-learning",
+            "multi-robot systems"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "Computer simulations are conducted to verify the effectiveness of our proposed method.",
+              "fact": "Computer simulations are conducted to verify the effectiveness of our proposed method.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Computer simulations are conducted to verify the effectiveness of our proposed method."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [
+            {
+              "text": "However, its performance is quite sensitive to the segmentation of state and action spaces.",
+              "fact": "However, its performance is quite sensitive to the segmentation of state and action spaces.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, its performance is quite sensitive to the segmentation of state and action spaces."
+                }
+              ],
+              "origin": "author_reported"
+            },
+            {
+              "text": "However, as in most learning systems, occasional overfitting problems occur in BRL.",
+              "fact": "However, as in most learning systems, occasional overfitting problems occur in BRL.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, as in most learning systems, occasional overfitting problems occur in BRL."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W4214717370",
+                "title": "Reinforcement Learning: An Introduction",
+                "year": 1998,
+                "url": "https://doi.org/10.1109/tnn.1998.712192",
+                "cited_by_count": 28549
+              },
+              {
+                "openalex_id": "W2121863487",
+                "title": "Reinforcement Learning: An Introduction",
+                "year": 2005,
+                "url": "https://doi.org/10.1109/tnn.2004.842673",
+                "cited_by_count": 25144
+              },
+              {
+                "openalex_id": "W2119717200",
+                "title": "Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning",
+                "year": 1992,
+                "url": "https://doi.org/10.1007/bf00992696",
+                "cited_by_count": 12796
+              },
+              {
+                "openalex_id": "W2124175081",
+                "title": "Generalization in Reinforcement Learning: Successful Examples Using Sparse Coarse Coding",
+                "year": 1995,
+                "url": "https://openalex.org/W2124175081",
+                "cited_by_count": 1430
+              },
+              {
+                "openalex_id": "W2113501460",
+                "title": "Reinforcement Learning in Continuous Time and Space",
+                "year": 2000,
+                "url": "https://doi.org/10.1162/089976600300015961",
+                "cited_by_count": 1164
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2035992850",
+                "title": "Multi-robot Cooperation Based on Continuous Reinforcement Learning with Two State Space Representations",
+                "year": 2013,
+                "url": "https://doi.org/10.1109/smc.2013.760",
+                "cited_by_count": 4
+              },
+              {
+                "openalex_id": "W7137912023",
+                "title": "Bridging the Gap in the Responsible AI Divides",
+                "year": 2026,
+                "url": "https://doi.org/10.48550/arxiv.2603.14495",
+                "cited_by_count": 2
+              },
+              {
+                "openalex_id": "W1501048157",
+                "title": "Robust reinforcement learning technique with bigeminal representation of continuous state space for multi-robot systems",
+                "year": 2012,
+                "url": "https://openalex.org/W1501048157",
+                "cited_by_count": 1
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics, meta-learning; my abstract says: “Reinforcement learning (RL) is a popular method in this domain.”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics, meta-learning"
+          },
+          {
+            "source": "abstract",
+            "quote": "Reinforcement learning (RL) is a popular method in this domain."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W1594783240",
+      "openalex_id": "W1594783240",
+      "doi": null,
+      "title": "Reinforcement Learning for Humanoid Robotics",
+      "authors": [
+        {
+          "name": "Jan Peters",
+          "orcid": "https://orcid.org/0000-0002-5266-8091"
+        },
+        {
+          "name": "Sethu Vijayakumar",
+          "orcid": "https://orcid.org/0000-0003-0649-7241"
+        },
+        {
+          "name": "Stefan Schaal",
+          "orcid": "https://orcid.org/0000-0001-5660-1874"
+        }
+      ],
+      "publication_year": 2003,
+      "venue": "MPG.PuRe (Max Planck Society)",
+      "abstract": "Reinforcement learning offers one of the most general frame-work to take traditional robotics towards true autonomy and versatility. However, applying reinforcement learning to high dimensional movement systems like humanoid robots remains an unsolved problem. In this pa- per, we discuss different approaches of reinforcement learning in terms of their applicability in humanoid robotics. Methods can be coarsely clas- sified into three different categories, i.e., greedy methods, `vanilla‘ policy gradient methods, and natural gradient methods. We discuss that greedy methods are not likely to scale into the domain humanoid robotics as they are problematic when used with function approximation. `Vanilla‘ policy gradient methods on the other hand have been successfully ap- plied on real-world robots including at least one humanoid robot [3]. We demonstrate that these methods can be significantly improved us- ing the natural policy gradient instead of the regular policy gradient. A derivation of the natural policy gradient is provided, proving that the av- erage policy gradient of Kakade [10] is indeed the true natural gradient. A general algorithm for estimating the natural gradient, the Natural Actor-Critic algorithm, is introduced. This algorithm converges to the nearest local minimum of the cost function with respect to the Fisher in- formation metric under suitable conditions. The algorithm outperforms non-natural policy gradients by far in a cart-pole balancing evaluation, and for learning nonlinear dynamic motor primitives for humanoid robot control. It offers a promising route for the development of reinforcement learning for truly high-dimensionally continuous state-action systems.",
+      "topics": [
+        "Reinforcement Learning in Robotics",
+        "Adaptive Dynamic Programming Control",
+        "Robotic Locomotion and Control",
+        "reinforcement learning",
+        "humanoid robots"
+      ],
+      "source_url": "http://hdl.handle.net/11858/00-001M-0000-0013-DBBB-A",
+      "open_access_url": null,
+      "is_open_access": false,
+      "cited_by_count": 411,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W1594783240",
+        "retrieved_at": "2026-11-23T16:00:03.537922+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T16:00:03.537922+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W1594783240",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T16:00:10.688658Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Reinforcement learning offers one of the most general frame-work to take traditional robotics towards true autonomy and versatility.",
+            "fact": "Reinforcement learning offers one of the most general frame-work to take traditional robotics towards true autonomy and versatility.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Reinforcement learning offers one of the most general frame-work to take traditional robotics towards true autonomy and versatility."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "We demonstrate that these methods can be significantly improved us- ing the natural policy gradient instead of the regular policy gradient.",
+            "fact": "We demonstrate that these methods can be significantly improved us- ing the natural policy gradient instead of the regular policy gradient.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We demonstrate that these methods can be significantly improved us- ing the natural policy gradient instead of the regular policy gradient."
+              }
+            ]
+          },
+          "interests": [
+            "Reinforcement Learning in Robotics",
+            "Adaptive Dynamic Programming Control",
+            "Robotic Locomotion and Control",
+            "reinforcement learning",
+            "humanoid robots"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, applying reinforcement learning to high dimensional movement systems like humanoid robots remains an unsolved problem.",
+              "fact": "However, applying reinforcement learning to high dimensional movement systems like humanoid robots remains an unsolved problem.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, applying reinforcement learning to high dimensional movement systems like humanoid robots remains an unsolved problem."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2341171179",
+                "title": "Dynamic Programming",
+                "year": 1966,
+                "url": "https://doi.org/10.1515/9781400835386",
+                "cited_by_count": 15395
+              },
+              {
+                "openalex_id": "W2119717200",
+                "title": "Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning",
+                "year": 1992,
+                "url": "https://doi.org/10.1007/bf00992696",
+                "cited_by_count": 12796
+              },
+              {
+                "openalex_id": "W2155027007",
+                "title": "Policy Gradient Methods for Reinforcement Learning with Function Approximation",
+                "year": 1999,
+                "url": "https://openalex.org/W2155027007",
+                "cited_by_count": 8803
+              },
+              {
+                "openalex_id": "W1970789124",
+                "title": "Natural Gradient Works Efficiently in Learning",
+                "year": 1998,
+                "url": "https://doi.org/10.1162/089976698300017746",
+                "cited_by_count": 3971
+              },
+              {
+                "openalex_id": "W2914656440",
+                "title": "Reinforcement Learning",
+                "year": 1998,
+                "url": "https://doi.org/10.1016/s1474-6670(17)38315-5",
+                "cited_by_count": 3021
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2073384958",
+                "title": "Algorithms for Reinforcement Learning",
+                "year": 2010,
+                "url": "https://doi.org/10.1007/978-3-031-01551-9",
+                "cited_by_count": 1769
+              },
+              {
+                "openalex_id": "W4211008118",
+                "title": "Robot Programming by Demonstration",
+                "year": 2008,
+                "url": "https://doi.org/10.1007/978-3-540-30301-5_60",
+                "cited_by_count": 1402
+              },
+              {
+                "openalex_id": "W2046376809",
+                "title": "A Survey of Actor-Critic Reinforcement Learning: Standard and Natural Policy Gradients",
+                "year": 2012,
+                "url": "https://doi.org/10.1109/tsmcc.2012.2218595",
+                "cited_by_count": 1313
+              },
+              {
+                "openalex_id": "W2125612430",
+                "title": "Reinforcement learning of motor skills with policy gradients",
+                "year": 2008,
+                "url": "https://doi.org/10.1016/j.neunet.2008.02.003",
+                "cited_by_count": 1103
+              },
+              {
+                "openalex_id": "W2172968643",
+                "title": "Natural Actor-Critic",
+                "year": 2008,
+                "url": "https://doi.org/10.1016/j.neucom.2007.11.026",
+                "cited_by_count": 1040
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after reinforcement, learning, robotics — I'm literally into Reinforcement Learning in Robotics, Robotic Locomotion and Control; my abstract says: “Reinforcement learning offers one of the most general frame-work to take traditional robotics towards true autonomy and versatility.”.",
+        "matched_terms": [
+          "reinforcement",
+          "learning",
+          "robotics"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Reinforcement Learning in Robotics, Robotic Locomotion and Control"
+          },
+          {
+            "source": "abstract",
+            "quote": "Reinforcement learning offers one of the most general frame-work to take traditional robotics towards true autonomy and versatility."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+/**
+ * Typed mirrors of the backend API (backend/src/papercrush/schemas.py and
+ * profiles/schema.py). Personality schema_version "2".
+ */
+export type EvidenceSource = 'abstract' | 'metadata' | 'full_text';
+export type ClaimBasis = 'verified_quote' | 'metadata' | 'hypothesis';
+export type SourceCoverage = 'full_text' | 'abstract_only' | 'metadata_only';
+export type VerificationStatus = 'verified' | 'partially_verified' | 'metadata_only';
+export type ProfileStatus =
+  | 'not_requested'
+  | 'pending'
+  | 'running'
+  | 'ready'
+  | 'insufficient_source'
+  | 'failed'
+  | 'superseded';
+
+export interface Evidence {
+  source: EvidenceSource;
+  quote: string;
+}
+
+export interface Claim {
+  text: string;
+  fact?: string | null;
+  basis: ClaimBasis;
+  evidence: Evidence[];
+}
+
+export interface GreenFlag extends Claim {
+  kind: 'architectural' | 'experimental';
+}
+
+export interface RedFlag extends Claim {
+  origin: 'author_reported' | 'ai_inferred';
+}
+
+export interface FamilyMember {
+  openalex_id: string;
+  title: string;
+  year: number | null;
+  url: string | null;
+  cited_by_count: number;
+}
+
+export interface FamilyTree {
+  status: 'available' | 'none_found' | 'unavailable';
+  source: string;
+  foundations: FamilyMember[];
+  follow_ups: FamilyMember[];
+}
+
+export interface PaperPersonality {
+  schema_version: string;
+  paper_id: string;
+  generator_version: string;
+  prompt_version: string;
+  provider: string;
+  model: string;
+  generated_at: string;
+  source_coverage: SourceCoverage;
+  verification_status: VerificationStatus;
+  disclaimer: string;
+  about_me: Claim;
+  biggest_flex: Claim | null;
+  interests: string[];
+  looking_for: Claim[];
+  green_flags: GreenFlag[];
+  red_flags: RedFlag[];
+  family_tree: FamilyTree;
+}
+
+export interface ProfileOut {
+  status: ProfileStatus;
+  generator_version: string;
+  source_basis?: string | null;
+  provider?: string | null;
+  model?: string | null;
+  generated_at?: string | null;
+  personality: PaperPersonality | null;
+}
+
+export interface MatchExplanation {
+  text: string;
+  matched_terms: string[];
+  evidence: Evidence[];
+  method: string;
+  strength: 'strong' | 'partial' | 'weak' | string;
+}
+
+export interface Author {
+  name: string;
+  orcid?: string | null;
+}
+
+export interface Paper {
+  id: string;
+  openalex_id: string;
+  doi: string | null;
+  title: string;
+  authors: Author[];
+  publication_year: number | null;
+  venue: string | null;
+  abstract: string | null;
+  topics: string[];
+  source_url: string;
+  open_access_url: string | null;
+  is_open_access: boolean;
+  cited_by_count: number;
+  work_type: string | null;
+  is_mock: boolean;
+  provenance: { metadata_source: string; source_record_url: string; retrieved_at: string };
+  profile: ProfileOut;
+  match?: MatchExplanation | null;
+}
+
+export type SearchMode = 'relevance' | 'latest' | 'most_cited';
+
+export interface DeckResult {
+  papers: Paper[];
+  /** Served-candidate tracking for future evaluation (see CLAUDE.md). */
+  algorithmVersion: string;
+  sourceLabel: string;
+  notice?: string;
+}
+
+export function paperLink(p: Paper): string {
+  return p.open_access_url ?? (p.doi ? `https://doi.org/${p.doi}` : p.source_url);
+}
+
+export function authorLine(p: Paper, max = 3): string {
+  if (p.authors.length === 0) return 'Authors not listed';
+  const names = p.authors.slice(0, max).map((a) => a.name);
+  return p.authors.length > max ? `${names.join(', ')} et al.` : names.join(', ');
+}

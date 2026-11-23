@@ -1,0 +1,3016 @@
+{
+  "kind": "offline_snapshot",
+  "notice": "Offline snapshot of REAL papers retrieved from OpenAlex. Metadata and links are unmodified; personalities were produced by the extractive generator (verbatim abstract sentences, no LLM) and the family tree comes from OpenAlex citations.",
+  "query": "protein structure prediction deep learning",
+  "mode": "relevance",
+  "generated_at": "2026-11-23T15:59:07.917782+00:00",
+  "algorithm_version": "offline-snapshot-v1",
+  "result_count": 15,
+  "results": [
+    {
+      "id": "W3000982932",
+      "openalex_id": "W3000982932",
+      "doi": "10.1016/j.csbj.2019.12.011",
+      "title": "Deep learning methods in protein structure prediction",
+      "authors": [
+        {
+          "name": "Mirko Torrisi",
+          "orcid": "https://orcid.org/0000-0003-3016-3655"
+        },
+        {
+          "name": "Gianluca Pollastri",
+          "orcid": "https://orcid.org/0000-0002-5825-4949"
+        },
+        {
+          "name": "Quan Le",
+          "orcid": "https://orcid.org/0000-0001-6513-8340"
+        }
+      ],
+      "publication_year": 2020,
+      "venue": "Computational and Structural Biotechnology Journal",
+      "abstract": "Protein Structure Prediction is a central topic in Structural Bioinformatics. Since the '60s statistical methods, followed by increasingly complex Machine Learning and recently Deep Learning methods, have been employed to predict protein structural information at various levels of detail. In this review, we briefly introduce the problem of protein structure prediction and essential elements of Deep Learning (such as Convolutional Neural Networks, Recurrent Neural Networks and basic feed-forward Neural Networks they are founded on), after which we discuss the evolution of predictive methods for one-dimensional and two-dimensional Protein Structure Annotations, from the simple statistical methods of the early days, to the computationally intensive highly-sophisticated Deep Learning algorithms of the last decade. In the process, we review the growth of the databases these algorithms are based on, and how this has impacted our ability to leverage knowledge about evolution and co-evolution to achieve improved predictions. We conclude this review outlining the current role of Deep Learning techniques within the wider pipelines to predict protein structures and trying to anticipate what challenges and opportunities may arise next.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Machine Learning in Bioinformatics",
+        "Enzyme Structure and Function",
+        "protein structure prediction",
+        "deep learning"
+      ],
+      "source_url": "https://doi.org/10.1016/j.csbj.2019.12.011",
+      "open_access_url": "https://doi.org/10.1016/j.csbj.2019.12.011",
+      "is_open_access": true,
+      "cited_by_count": 335,
+      "work_type": "review",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3000982932",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3000982932",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:07.917809Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Protein Structure Prediction is a central topic in Structural Bioinformatics.",
+            "fact": "Protein Structure Prediction is a central topic in Structural Bioinformatics.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Protein Structure Prediction is a central topic in Structural Bioinformatics."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "In the process, we review the growth of the databases these algorithms are based on, and how this has impacted our ability to leverage knowledge about evolution and co-evolution to achieve improved predictions.",
+            "fact": "In the process, we review the growth of the databases these algorithms are based on, and how this has impacted our ability to leverage knowledge about evolution and co-evolution to achieve improved predictions.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In the process, we review the growth of the databases these algorithms are based on, and how this has impacted our ability to leverage knowledge about evolution and co-evolution to achieve improved predictions."
+              }
+            ]
+          },
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Machine Learning in Bioinformatics",
+            "Enzyme Structure and Function",
+            "protein structure prediction",
+            "deep learning"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2064675550",
+                "title": "Long Short-Term Memory",
+                "year": 1997,
+                "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+                "cited_by_count": 134075
+              },
+              {
+                "openalex_id": "W1498436455",
+                "title": "Learning representations by back-propagating errors",
+                "year": 1986,
+                "url": "https://doi.org/10.1038/323533a0",
+                "cited_by_count": 41635
+              },
+              {
+                "openalex_id": "W2045777307",
+                "title": "Principles that Govern the Folding of Protein Chains",
+                "year": 1973,
+                "url": "https://doi.org/10.1126/science.181.4096.223",
+                "cited_by_count": 8618
+              },
+              {
+                "openalex_id": "W2049695588",
+                "title": "Prediction of protein conformation",
+                "year": 1974,
+                "url": "https://doi.org/10.1021/bi00699a002",
+                "cited_by_count": 3692
+              },
+              {
+                "openalex_id": "W2016170088",
+                "title": "Intrinsically unstructured proteins: re-assessing the protein structure-function paradigm",
+                "year": 1999,
+                "url": "https://doi.org/10.1006/jmbi.1999.3110",
+                "cited_by_count": 3356
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4324143928",
+                "title": "AlphaFold2 and its applications in the fields of biology and medicine",
+                "year": 2023,
+                "url": "https://doi.org/10.1038/s41392-023-01381-z",
+                "cited_by_count": 749
+              },
+              {
+                "openalex_id": "W3112951420",
+                "title": "Artificial intelligence and machine learning‐aided drug discovery in central nervous system diseases: State‐of‐the‐arts and future directions",
+                "year": 2020,
+                "url": "https://doi.org/10.1002/med.21764",
+                "cited_by_count": 538
+              },
+              {
+                "openalex_id": "W3087507349",
+                "title": "A survey on deep learning in medicine: Why, how and when?",
+                "year": 2020,
+                "url": "https://doi.org/10.1016/j.inffus.2020.09.006",
+                "cited_by_count": 412
+              },
+              {
+                "openalex_id": "W3100159300",
+                "title": "Deep Learning in Protein Structural Modeling and Design",
+                "year": 2020,
+                "url": "https://doi.org/10.1016/j.patter.2020.100142",
+                "cited_by_count": 270
+              },
+              {
+                "openalex_id": "W3012957873",
+                "title": "Air Pollution Prediction Using Long Short-Term Memory (LSTM) and Deep Autoencoder (DAE) Models",
+                "year": 2020,
+                "url": "https://doi.org/10.3390/su12062570",
+                "cited_by_count": 268
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Machine Learning in Bioinformatics; my abstract says: “In this review, we briefly introduce the problem of protein structure prediction and essential elements of Deep Learning (such as Convolutional Neural…”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Machine Learning in Bioinformatics"
+          },
+          {
+            "source": "abstract",
+            "quote": "In this review, we briefly introduce the problem of protein structure prediction and essential elements of Deep Learning (such as Convolutional Neural Networks, Recurrent Neural Networks and basic feed-forward Neural Networks they are founded on), after which we discuss the evolution of predictive methods for one-dimensional and two-dimensional Protein Structure Annotations, from the simple statistical methods of the early days, to the computationally intensive highly-sophisticated Deep Learning algorithms of the last decade."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3165545667",
+      "openalex_id": "W3165545667",
+      "doi": "10.3390/ijms22115553",
+      "title": "Deep Learning-Based Advances in Protein Structure Prediction",
+      "authors": [
+        {
+          "name": "Subash Chandra Pakhrin",
+          "orcid": "https://orcid.org/0009-0009-3310-2939"
+        },
+        {
+          "name": "Bikash Shrestha",
+          "orcid": "https://orcid.org/0000-0001-6349-3007"
+        },
+        {
+          "name": "Badri Adhikari",
+          "orcid": "https://orcid.org/0000-0002-1547-0238"
+        },
+        {
+          "name": "Dukka B. KC",
+          "orcid": "https://orcid.org/0000-0001-7443-1928"
+        }
+      ],
+      "publication_year": 2021,
+      "venue": "International Journal of Molecular Sciences",
+      "abstract": "Obtaining an accurate description of protein structure is a fundamental step toward understanding the underpinning of biology. Although recent advances in experimental approaches have greatly enhanced our capabilities to experimentally determine protein structures, the gap between the number of protein sequences and known protein structures is ever increasing. Computational protein structure prediction is one of the ways to fill this gap. Recently, the protein structure prediction field has witnessed a lot of advances due to Deep Learning (DL)-based approaches as evidenced by the success of AlphaFold2 in the most recent Critical Assessment of protein Structure Prediction (CASP14). In this article, we highlight important milestones and progresses in the field of protein structure prediction due to DL-based methods as observed in CASP experiments. We describe advances in various steps of protein structure prediction pipeline viz. protein contact map prediction, protein distogram prediction, protein real-valued distance prediction, and Quality Assessment/refinement. We also highlight some end-to-end DL-based approaches for protein structure prediction approaches. Additionally, as there have been some recent DL-based advances in protein structure determination using Cryo-Electron (Cryo-EM) microscopy based, we also highlight some of the important progress in the field. Finally, we provide an outlook and possible future research directions for DL-based approaches in the protein structure prediction arena.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Machine Learning in Bioinformatics",
+        "Enzyme Structure and Function",
+        "protein structure prediction",
+        "deep learning"
+      ],
+      "source_url": "https://doi.org/10.3390/ijms22115553",
+      "open_access_url": "https://www.mdpi.com/1422-0067/22/11/5553/pdf?version=1622004144",
+      "is_open_access": true,
+      "cited_by_count": 130,
+      "work_type": "review",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3165545667",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3165545667",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:08.755529Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "We describe advances in various steps of protein structure prediction pipeline viz. protein contact map prediction, protein distogram prediction, protein real-valued distance prediction, and Quality Assessment/refinement.",
+            "fact": "We describe advances in various steps of protein structure prediction pipeline viz. protein contact map prediction, protein distogram prediction, protein real-valued distance prediction, and Quality Assessment/refinement.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We describe advances in various steps of protein structure prediction pipeline viz. protein contact map prediction, protein distogram prediction, protein real-valued distance prediction, and Quality Assessment/refinement."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Machine Learning in Bioinformatics",
+            "Enzyme Structure and Function",
+            "protein structure prediction",
+            "deep learning"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "Additionally, as there have been some recent DL-based advances in protein structure determination using Cryo-Electron (Cryo-EM) microscopy based, we also highlight some of the important progress in the field.",
+              "fact": "Additionally, as there have been some recent DL-based advances in protein structure determination using Cryo-Electron (Cryo-EM) microscopy based, we also highlight some of the important progress in the field.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Additionally, as there have been some recent DL-based advances in protein structure determination using Cryo-Electron (Cryo-EM) microscopy based, we also highlight some of the important progress in the field."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2194775991",
+                "title": "Deep Residual Learning for Image Recognition",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.90",
+                "cited_by_count": 292680
+              },
+              {
+                "openalex_id": "W1901129140",
+                "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+                "year": 2015,
+                "url": "https://doi.org/10.1007/978-3-319-24574-4_28",
+                "cited_by_count": 120725
+              },
+              {
+                "openalex_id": "W2896457183",
+                "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+                "year": 2018,
+                "url": "https://doi.org/10.48550/arxiv.1810.04805",
+                "cited_by_count": 83883
+              },
+              {
+                "openalex_id": "W2158714788",
+                "title": "Gapped BLAST and PSI-BLAST: a new generation of protein database search programs",
+                "year": 1997,
+                "url": "https://doi.org/10.1093/nar/25.17.3389",
+                "cited_by_count": 79668
+              },
+              {
+                "openalex_id": "W2112796928",
+                "title": "Gradient-based learning applied to document recognition",
+                "year": 1998,
+                "url": "https://doi.org/10.1109/5.726791",
+                "cited_by_count": 73756
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4321254242",
+                "title": "Artificial intelligence for drug discovery: Resources, methods, and applications",
+                "year": 2023,
+                "url": "https://doi.org/10.1016/j.omtn.2023.02.019",
+                "cited_by_count": 337
+              },
+              {
+                "openalex_id": "W4411182927",
+                "title": "Multimodal AI in Biomedicine: Pioneering the Future of Biomaterials, Diagnostics, and Personalized Healthcare",
+                "year": 2025,
+                "url": "https://doi.org/10.3390/nano15120895",
+                "cited_by_count": 154
+              },
+              {
+                "openalex_id": "W4391849804",
+                "title": "Computational drug development for membrane protein targets",
+                "year": 2024,
+                "url": "https://doi.org/10.1038/s41587-023-01987-2",
+                "cited_by_count": 71
+              },
+              {
+                "openalex_id": "W4381686770",
+                "title": "A large expert-curated cryo-EM image dataset for machine learning protein particle picking",
+                "year": 2023,
+                "url": "https://doi.org/10.1038/s41597-023-02280-2",
+                "cited_by_count": 71
+              },
+              {
+                "openalex_id": "W4389781208",
+                "title": "Revolutionizing Biological Science: The Synergy of Genomics in Health, Bioinformatics, Agriculture, and Artificial Intelligence",
+                "year": 2023,
+                "url": "https://doi.org/10.1089/omi.2023.0197",
+                "cited_by_count": 68
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Machine Learning in Bioinformatics; my abstract says: “Recently, the protein structure prediction field has witnessed a lot of advances due to Deep Learning (DL)-based approaches as evidenced by the…”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Machine Learning in Bioinformatics"
+          },
+          {
+            "source": "abstract",
+            "quote": "Recently, the protein structure prediction field has witnessed a lot of advances due to Deep Learning (DL)-based approaches as evidenced by the success of AlphaFold2 in the most recent Critical Assessment of protein Structure Prediction (CASP14)."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4401209403",
+      "openalex_id": "W4401209403",
+      "doi": "10.3390/ijms25158426",
+      "title": "AI-Driven Deep Learning Techniques in Protein Structure Prediction",
+      "authors": [
+        {
+          "name": "Lingtao Chen",
+          "orcid": "https://orcid.org/0000-0002-8345-2250"
+        },
+        {
+          "name": "Qiaomu Li",
+          "orcid": "https://orcid.org/0000-0001-5325-9276"
+        },
+        {
+          "name": "Kazi Fahim Ahmad Nasif",
+          "orcid": "https://orcid.org/0009-0002-3601-0617"
+        },
+        {
+          "name": "Ying Xie",
+          "orcid": "https://orcid.org/0000-0003-4573-7797"
+        },
+        {
+          "name": "Bobin Deng",
+          "orcid": null
+        },
+        {
+          "name": "Shuteng Niu",
+          "orcid": "https://orcid.org/0000-0002-1069-9236"
+        },
+        {
+          "name": "Seyedamin Pouriyeh",
+          "orcid": "https://orcid.org/0000-0002-5746-2914"
+        },
+        {
+          "name": "Zhiyu Dai",
+          "orcid": "https://orcid.org/0000-0002-2945-7923"
+        },
+        {
+          "name": "Jiawei Chen",
+          "orcid": "https://orcid.org/0009-0005-3862-282X"
+        },
+        {
+          "name": "Yixin Xie",
+          "orcid": "https://orcid.org/0000-0002-4436-3474"
+        }
+      ],
+      "publication_year": 2024,
+      "venue": "International Journal of Molecular Sciences",
+      "abstract": "Protein structure prediction is important for understanding their function and behavior. This review study presents a comprehensive review of the computational models used in predicting protein structure. It covers the progression from established protein modeling to state-of-the-art artificial intelligence (AI) frameworks. The paper will start with a brief introduction to protein structures, protein modeling, and AI. The section on established protein modeling will discuss homology modeling, ab initio modeling, and threading. The next section is deep learning-based models. It introduces some state-of-the-art AI models, such as AlphaFold (AlphaFold, AlphaFold2, AlphaFold3), RoseTTAFold, ProteinBERT, etc. This section also discusses how AI techniques have been integrated into established frameworks like Swiss-Model, Rosetta, and I-TASSER. The model performance is compared using the rankings of CASP14 (Critical Assessment of Structure Prediction) and CASP15. CASP16 is ongoing, and its results are not included in this review. Continuous Automated Model EvaluatiOn (CAMEO) complements the biennial CASP experiment. Template modeling score (TM-score), global distance test total score (GDT_TS), and Local Distance Difference Test (lDDT) score are discussed too. This paper then acknowledges the ongoing difficulties in predicting protein structure and emphasizes the necessity of additional searches like dynamic protein behavior, conformational changes, and protein-protein interactions. In the application section, this paper introduces some applications in various fields like drug design, industry, education, and novel protein development. In summary, this paper provides a comprehensive overview of the latest advancements in established protein modeling and deep learning-based models for protein structure predictions. It emphasizes the significant advancements achieved by AI and identifies potential areas for further investigation.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Machine Learning in Bioinformatics",
+        "Enzyme Structure and Function",
+        "protein structure prediction",
+        "deep learning"
+      ],
+      "source_url": "https://doi.org/10.3390/ijms25158426",
+      "open_access_url": "https://doi.org/10.3390/ijms25158426",
+      "is_open_access": true,
+      "cited_by_count": 174,
+      "work_type": "review",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4401209403",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4401209403",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:09.280791Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "This paper then acknowledges the ongoing difficulties in predicting protein structure and emphasizes the necessity of additional searches like dynamic protein behavior, conformational changes, and protein-protein interactions.",
+            "fact": "This paper then acknowledges the ongoing difficulties in predicting protein structure and emphasizes the necessity of additional searches like dynamic protein behavior, conformational changes, and protein-protein interactions.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "This paper then acknowledges the ongoing difficulties in predicting protein structure and emphasizes the necessity of additional searches like dynamic protein behavior, conformational changes, and protein-protein interactions."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "It introduces some state-of-the-art AI models, such as AlphaFold (AlphaFold, AlphaFold2, AlphaFold3), RoseTTAFold, ProteinBERT, etc.",
+            "fact": "It introduces some state-of-the-art AI models, such as AlphaFold (AlphaFold, AlphaFold2, AlphaFold3), RoseTTAFold, ProteinBERT, etc.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "It introduces some state-of-the-art AI models, such as AlphaFold (AlphaFold, AlphaFold2, AlphaFold3), RoseTTAFold, ProteinBERT, etc."
+              }
+            ]
+          },
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Machine Learning in Bioinformatics",
+            "Enzyme Structure and Function",
+            "protein structure prediction",
+            "deep learning"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2064675550",
+                "title": "Long Short-Term Memory",
+                "year": 1997,
+                "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+                "cited_by_count": 134075
+              },
+              {
+                "openalex_id": "W2055043387",
+                "title": "Basic Local Alignment Search Tool",
+                "year": 1990,
+                "url": "https://doi.org/10.1016/s0022-2836(05)80360-2",
+                "cited_by_count": 110066
+              },
+              {
+                "openalex_id": "W2158714788",
+                "title": "Gapped BLAST and PSI-BLAST: a new generation of protein database search programs",
+                "year": 1997,
+                "url": "https://doi.org/10.1093/nar/25.17.3389",
+                "cited_by_count": 79668
+              },
+              {
+                "openalex_id": "W1803102843",
+                "title": "The Phyre2 web portal for protein modeling, prediction and analysis",
+                "year": 2015,
+                "url": "https://doi.org/10.1038/nprot.2015.053",
+                "cited_by_count": 10688
+              },
+              {
+                "openalex_id": "W2060809301",
+                "title": "SWISS-MODEL: an automated protein homology-modeling server",
+                "year": 2003,
+                "url": "https://doi.org/10.1093/nar/gkg520",
+                "cited_by_count": 6187
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4407956434",
+                "title": "The future of pharmaceuticals: Artificial intelligence in drug discovery and development",
+                "year": 2025,
+                "url": "https://doi.org/10.1016/j.jpha.2025.101248",
+                "cited_by_count": 264
+              },
+              {
+                "openalex_id": "W4409409587",
+                "title": "AlphaFold3: An Overview of Applications and Performance Insights",
+                "year": 2025,
+                "url": "https://doi.org/10.3390/ijms26083671",
+                "cited_by_count": 187
+              },
+              {
+                "openalex_id": "W4411182927",
+                "title": "Multimodal AI in Biomedicine: Pioneering the Future of Biomaterials, Diagnostics, and Personalized Healthcare",
+                "year": 2025,
+                "url": "https://doi.org/10.3390/nano15120895",
+                "cited_by_count": 154
+              },
+              {
+                "openalex_id": "W4403436542",
+                "title": "Accelerating enzyme discovery and engineering with high-throughput screening",
+                "year": 2026,
+                "url": "https://doi.org/10.1039/d4np00031e",
+                "cited_by_count": 80
+              },
+              {
+                "openalex_id": "W4412121370",
+                "title": "Current Bioinformatics Tools in Precision Oncology",
+                "year": 2025,
+                "url": "https://doi.org/10.1002/mco2.70243",
+                "cited_by_count": 78
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Machine Learning in Bioinformatics; my abstract says: “In summary, this paper provides a comprehensive overview of the latest advancements in established protein modeling and deep learning-based models for protein…”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Machine Learning in Bioinformatics"
+          },
+          {
+            "source": "abstract",
+            "quote": "In summary, this paper provides a comprehensive overview of the latest advancements in established protein modeling and deep learning-based models for protein structure predictions."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2059136964",
+      "openalex_id": "W2059136964",
+      "doi": "10.1109/tcbb.2014.2343960",
+      "title": "A Deep Learning Network Approach to ab initio Protein Secondary Structure Prediction",
+      "authors": [
+        {
+          "name": "Matt Spencer",
+          "orcid": null
+        },
+        {
+          "name": "Jesse Eickholt",
+          "orcid": "https://orcid.org/0000-0002-1764-1838"
+        },
+        {
+          "name": "Jianlin Cheng",
+          "orcid": "https://orcid.org/0000-0003-0305-2853"
+        }
+      ],
+      "publication_year": 2014,
+      "venue": "IEEE Transactions on Computational Biology and Bioinformatics",
+      "abstract": "Ab initio protein secondary structure (SS) predictions are utilized to generate tertiary structure predictions, which are increasingly demanded due to the rapid discovery of proteins. Although recent developments have slightly exceeded previous methods of SS prediction, accuracy has stagnated around 80 percent and many wonder if prediction cannot be advanced beyond this ceiling. Disciplines that have traditionally employed neural networks are experimenting with novel deep learning techniques in attempts to stimulate progress. Since neural networks have historically played an important role in SS prediction, we wanted to determine whether deep learning could contribute to the advancement of this field as well. We developed an SS predictor that makes use of the position-specific scoring matrix generated by PSI-BLAST and deep learning network architectures, which we call DNSS. Graphical processing units and CUDA software optimize the deep network architecture and efficiently train the deep networks. Optimal parameters for the training process were determined, and a workflow comprising three separately trained deep networks was constructed in order to make refined predictions. This deep learning network approach was used to predict SS for a fully independent test dataset of 198 proteins, achieving a Q3 accuracy of 80.7 percent and a Sov accuracy of 74.2 percent.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Machine Learning in Bioinformatics",
+        "Enzyme Structure and Function",
+        "secondary structure prediction",
+        "ab initio prediction"
+      ],
+      "source_url": "https://doi.org/10.1109/tcbb.2014.2343960",
+      "open_access_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/4348072",
+      "is_open_access": true,
+      "cited_by_count": 337,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2059136964",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2059136964",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:10.163966Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Ab initio protein secondary structure (SS) predictions are utilized to generate tertiary structure predictions, which are increasingly demanded due to the rapid discovery of proteins.",
+            "fact": "Ab initio protein secondary structure (SS) predictions are utilized to generate tertiary structure predictions, which are increasingly demanded due to the rapid discovery of proteins.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Ab initio protein secondary structure (SS) predictions are utilized to generate tertiary structure predictions, which are increasingly demanded due to the rapid discovery of proteins."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "This deep learning network approach was used to predict SS for a fully independent test dataset of 198 proteins, achieving a Q3 accuracy of 80.7 percent and a Sov accuracy of 74.2 percent.",
+            "fact": "This deep learning network approach was used to predict SS for a fully independent test dataset of 198 proteins, achieving a Q3 accuracy of 80.7 percent and a Sov accuracy of 74.2 percent.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "This deep learning network approach was used to predict SS for a fully independent test dataset of 198 proteins, achieving a Q3 accuracy of 80.7 percent and a Sov accuracy of 74.2 percent."
+              }
+            ]
+          },
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Machine Learning in Bioinformatics",
+            "Enzyme Structure and Function",
+            "secondary structure prediction",
+            "ab initio prediction"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2158714788",
+                "title": "Gapped BLAST and PSI-BLAST: a new generation of protein database search programs",
+                "year": 1997,
+                "url": "https://doi.org/10.1093/nar/25.17.3389",
+                "cited_by_count": 79668
+              },
+              {
+                "openalex_id": "W2130479394",
+                "title": "The Protein Data Bank",
+                "year": 2000,
+                "url": "https://doi.org/10.1093/nar/28.1.235",
+                "cited_by_count": 45485
+              },
+              {
+                "openalex_id": "W2100495367",
+                "title": "Reducing the Dimensionality of Data with Neural Networks",
+                "year": 2006,
+                "url": "https://doi.org/10.1126/science.1127647",
+                "cited_by_count": 24642
+              },
+              {
+                "openalex_id": "W2136922672",
+                "title": "A Fast Learning Algorithm for Deep Belief Nets",
+                "year": 2006,
+                "url": "https://doi.org/10.1162/neco.2006.18.7.1527",
+                "cited_by_count": 19254
+              },
+              {
+                "openalex_id": "W2153187042",
+                "title": "Protein secondary structure prediction based on position-specific scoring matrices 1 1Edited by G. Von Heijne",
+                "year": 1999,
+                "url": "https://doi.org/10.1006/jmbi.1999.3091",
+                "cited_by_count": 6168
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2243397390",
+                "title": "DeepFool: A Simple and Accurate Method to Fool Deep Neural Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.282",
+                "cited_by_count": 6454
+              },
+              {
+                "openalex_id": "W2951934944",
+                "title": "Opportunities and obstacles for deep learning in biology and medicine",
+                "year": 2018,
+                "url": "https://doi.org/10.1098/rsif.2017.0387",
+                "cited_by_count": 2789
+              },
+              {
+                "openalex_id": "W2311607323",
+                "title": "Deep learning in bioinformatics",
+                "year": 2016,
+                "url": "https://doi.org/10.1093/bib/bbw068",
+                "cited_by_count": 1864
+              },
+              {
+                "openalex_id": "W2502949459",
+                "title": "Deep learning for computational biology",
+                "year": 2016,
+                "url": "https://doi.org/10.15252/msb.20156651",
+                "cited_by_count": 1740
+              },
+              {
+                "openalex_id": "W2775031014",
+                "title": "A Transdisciplinary Review of Deep Learning Research and Its Relevance for Water Resources Scientists",
+                "year": 2018,
+                "url": "https://doi.org/10.1029/2018wr022643",
+                "cited_by_count": 1595
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Machine Learning in Bioinformatics; my abstract says: “Ab initio protein secondary structure (SS) predictions are utilized to generate tertiary structure predictions, which are increasingly demanded due to the rapid…”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Machine Learning in Bioinformatics"
+          },
+          {
+            "source": "abstract",
+            "quote": "Ab initio protein secondary structure (SS) predictions are utilized to generate tertiary structure predictions, which are increasingly demanded due to the rapid discovery of proteins."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4402753025",
+      "openalex_id": "W4402753025",
+      "doi": "10.1002/mef2.96",
+      "title": "Deep learning methods for protein structure prediction",
+      "authors": [
+        {
+          "name": "Yiming Qin",
+          "orcid": null
+        },
+        {
+          "name": "Zihan Chen",
+          "orcid": "https://orcid.org/0000-0001-6567-0206"
+        },
+        {
+          "name": "Peng Ye",
+          "orcid": "https://orcid.org/0000-0002-5802-465X"
+        },
+        {
+          "name": "Ying Xiao",
+          "orcid": null
+        },
+        {
+          "name": "Tian Zhong",
+          "orcid": null
+        },
+        {
+          "name": "Xi Yu",
+          "orcid": "https://orcid.org/0000-0001-5726-2392"
+        }
+      ],
+      "publication_year": 2024,
+      "venue": "MedComm – Future Medicine",
+      "abstract": "Protein structure prediction (PSP) has been a prominent topic in bioinformatics and computational biology, aiming to predict protein function and structure from sequence data. The three‐dimensional conformation of proteins is pivotal for their intricate biological roles. With the advancement of computational capabilities and the adoption of deep learning (DL) technologies (especially Transformer network architectures), the PSP field has ushered in a brand‐new era of “neuralization.” Here, we focus on reviewing the evolution of PSP from traditional to modern deep learning‐based approaches and the characteristics of various structural prediction methods. This emphasizes the advantages of deep learning‐based hybrid prediction methods over traditional approaches. This study also provides a summary analysis of widely used bioinformatics databases and the latest structure prediction models. It discusses deep learning networks and algorithmic optimization for model training, validation, and evaluation. In addition, a summary discussion of the major advances in deep learning‐based protein structure prediction is presented. The update of AlphaFold 3 further extends the boundaries of prediction models, especially in protein‐small molecule structure prediction. This marks a key shift toward a holistic approach in biomolecular structure elucidation, aiming at solving almost all sequence‐to‐structure puzzles in various biological phenomena.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Machine Learning in Bioinformatics",
+        "Enzyme Structure and Function",
+        "protein structure prediction",
+        "deep learning"
+      ],
+      "source_url": "https://doi.org/10.1002/mef2.96",
+      "open_access_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/mef2.96",
+      "is_open_access": true,
+      "cited_by_count": 35,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4402753025",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4402753025",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:10.737719Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "This study also provides a summary analysis of widely used bioinformatics databases and the latest structure prediction models.",
+            "fact": "This study also provides a summary analysis of widely used bioinformatics databases and the latest structure prediction models.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "This study also provides a summary analysis of widely used bioinformatics databases and the latest structure prediction models."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Machine Learning in Bioinformatics",
+            "Enzyme Structure and Function",
+            "protein structure prediction",
+            "deep learning"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W2064675550",
+                "title": "Long Short-Term Memory",
+                "year": 1997,
+                "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+                "cited_by_count": 134075
+              },
+              {
+                "openalex_id": "W2919115771",
+                "title": "Deep learning",
+                "year": 2015,
+                "url": "https://doi.org/10.1038/nature14539",
+                "cited_by_count": 111682
+              },
+              {
+                "openalex_id": "W2112796928",
+                "title": "Gradient-based learning applied to document recognition",
+                "year": 1998,
+                "url": "https://doi.org/10.1109/5.726791",
+                "cited_by_count": 73756
+              },
+              {
+                "openalex_id": "W2130479394",
+                "title": "The Protein Data Bank",
+                "year": 2000,
+                "url": "https://doi.org/10.1093/nar/28.1.235",
+                "cited_by_count": 45485
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4409409587",
+                "title": "AlphaFold3: An Overview of Applications and Performance Insights",
+                "year": 2025,
+                "url": "https://doi.org/10.3390/ijms26083671",
+                "cited_by_count": 187
+              },
+              {
+                "openalex_id": "W4411922717",
+                "title": "Generative AI for drug discovery and protein design: the next frontier in AI-driven molecular science",
+                "year": 2025,
+                "url": "https://doi.org/10.1016/j.medidd.2025.100213",
+                "cited_by_count": 107
+              },
+              {
+                "openalex_id": "W4414924793",
+                "title": "Enhancing stability of enzymes for industrial applications: molecular insights and emerging approaches",
+                "year": 2025,
+                "url": "https://doi.org/10.1007/s11274-025-04568-4",
+                "cited_by_count": 45
+              },
+              {
+                "openalex_id": "W4411383519",
+                "title": "LncRNA–Protein Interactions: A Key to Deciphering LncRNA Mechanisms",
+                "year": 2025,
+                "url": "https://doi.org/10.3390/biom15060881",
+                "cited_by_count": 26
+              },
+              {
+                "openalex_id": "W4409277211",
+                "title": "Use of AI-methods over MD simulations in the sampling of conformational ensembles in IDPs",
+                "year": 2025,
+                "url": "https://doi.org/10.3389/fmolb.2025.1542267",
+                "cited_by_count": 24
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Machine Learning in Bioinformatics; my abstract says: “In addition, a summary discussion of the major advances in deep learning‐based protein structure prediction is presented.”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Machine Learning in Bioinformatics"
+          },
+          {
+            "source": "abstract",
+            "quote": "In addition, a summary discussion of the major advances in deep learning‐based protein structure prediction is presented."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4391338754",
+      "openalex_id": "W4391338754",
+      "doi": "10.1038/s44320-024-00016-x",
+      "title": "Deep learning for protein structure prediction and design—progress and applications",
+      "authors": [
+        {
+          "name": "Jürgen Jänes",
+          "orcid": "https://orcid.org/0000-0002-2540-1236"
+        },
+        {
+          "name": "Pedro Beltrão",
+          "orcid": "https://orcid.org/0000-0002-2724-7703"
+        }
+      ],
+      "publication_year": 2024,
+      "venue": "Molecular Systems Biology",
+      "abstract": "Proteins are the key molecular machines that orchestrate all biological processes of the cell. Most proteins fold into three-dimensional shapes that are critical for their function. Studying the 3D shape of proteins can inform us of the mechanisms that underlie biological processes in living cells and can have practical applications in the study of disease mutations or the discovery of novel drug treatments. Here, we review the progress made in sequence-based prediction of protein structures with a focus on applications that go beyond the prediction of single monomer structures. This includes the application of deep learning methods for the prediction of structures of protein complexes, different conformations, the evolution of protein structures and the application of these methods to protein design. These developments create new opportunities for research that will have impact across many areas of biomedical research.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Machine Learning in Bioinformatics",
+        "Enzyme Structure and Function",
+        "protein structure prediction",
+        "protein design"
+      ],
+      "source_url": "https://doi.org/10.1038/s44320-024-00016-x",
+      "open_access_url": "https://doi.org/10.1038/s44320-024-00016-x",
+      "is_open_access": true,
+      "cited_by_count": 84,
+      "work_type": "review",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4391338754",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4391338754",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:11.260313Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Proteins are the key molecular machines that orchestrate all biological processes of the cell.",
+            "fact": "Proteins are the key molecular machines that orchestrate all biological processes of the cell.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Proteins are the key molecular machines that orchestrate all biological processes of the cell."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Machine Learning in Bioinformatics",
+            "Enzyme Structure and Function",
+            "protein structure prediction",
+            "protein design"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W3177828909",
+                "title": "Highly accurate protein structure prediction with AlphaFold",
+                "year": 2021,
+                "url": "https://doi.org/10.1038/s41586-021-03819-2",
+                "cited_by_count": 51808
+              },
+              {
+                "openalex_id": "W4281790889",
+                "title": "ColabFold: making protein folding accessible to all",
+                "year": 2022,
+                "url": "https://doi.org/10.1038/s41592-022-01488-1",
+                "cited_by_count": 10094
+              },
+              {
+                "openalex_id": "W3186179742",
+                "title": "Accurate prediction of protein structures and interactions using a three-track neural network",
+                "year": 2021,
+                "url": "https://doi.org/10.1126/science.abj8754",
+                "cited_by_count": 6290
+              },
+              {
+                "openalex_id": "W3202105508",
+                "title": "Protein complex prediction with AlphaFold-Multimer",
+                "year": 2021,
+                "url": "https://doi.org/10.1101/2021.10.04.463034",
+                "cited_by_count": 4542
+              },
+              {
+                "openalex_id": "W3146944767",
+                "title": "Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences",
+                "year": 2021,
+                "url": "https://doi.org/10.1073/pnas.2016239118",
+                "cited_by_count": 4205
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4411182927",
+                "title": "Multimodal AI in Biomedicine: Pioneering the Future of Biomaterials, Diagnostics, and Personalized Healthcare",
+                "year": 2025,
+                "url": "https://doi.org/10.3390/nano15120895",
+                "cited_by_count": 154
+              },
+              {
+                "openalex_id": "W4414156966",
+                "title": "Machine Learning for Enhancing Metaheuristics in Global Optimization: A Comprehensive Review",
+                "year": 2025,
+                "url": "https://doi.org/10.3390/math13182909",
+                "cited_by_count": 49
+              },
+              {
+                "openalex_id": "W7201884562",
+                "title": "Artificial intelligence in drug discovery — what it is, where we stand and the path forward",
+                "year": 2026,
+                "url": "https://doi.org/10.1038/s41573-026-01496-2",
+                "cited_by_count": 47
+              },
+              {
+                "openalex_id": "W4411032325",
+                "title": "Cyclic Peptide Therapeutic Agents Discovery: Computational and Artificial Intelligence-Driven Strategies",
+                "year": 2025,
+                "url": "https://doi.org/10.1021/acs.jmedchem.5c00712",
+                "cited_by_count": 35
+              },
+              {
+                "openalex_id": "W4414202196",
+                "title": "The Role of AI-Driven De Novo Protein Design in the Exploration of the Protein Functional Universe",
+                "year": 2025,
+                "url": "https://doi.org/10.3390/biology14091268",
+                "cited_by_count": 25
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Machine Learning in Bioinformatics; my abstract says: “This includes the application of deep learning methods for the prediction of structures of protein complexes, different conformations, the evolution of protein…”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Machine Learning in Bioinformatics"
+          },
+          {
+            "source": "abstract",
+            "quote": "This includes the application of deep learning methods for the prediction of structures of protein complexes, different conformations, the evolution of protein structures and the application of these methods to protein design."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2966057938",
+      "openalex_id": "W2966057938",
+      "doi": "10.1002/prot.25792",
+      "title": "Deep‐learning contact‐map guided protein structure prediction in CASP13",
+      "authors": [
+        {
+          "name": "Wei Hui Zheng",
+          "orcid": "https://orcid.org/0000-0002-2984-9003"
+        },
+        {
+          "name": "Yang Li",
+          "orcid": "https://orcid.org/0000-0003-2480-1972"
+        },
+        {
+          "name": "Chengxin Zhang",
+          "orcid": "https://orcid.org/0000-0001-7290-1324"
+        },
+        {
+          "name": "Robin Pearce",
+          "orcid": "https://orcid.org/0000-0001-6402-734X"
+        },
+        {
+          "name": "S. M. Mortuza",
+          "orcid": "https://orcid.org/0000-0003-3432-1497"
+        },
+        {
+          "name": "Yang Zhang",
+          "orcid": "https://orcid.org/0000-0002-2739-1916"
+        }
+      ],
+      "publication_year": 2019,
+      "venue": "Proteins Structure Function and Bioinformatics",
+      "abstract": "We report the results of two fully automated structure prediction pipelines, \"Zhang-Server\" and \"QUARK\", in CASP13. The pipelines were built upon the C-I-TASSER and C-QUARK programs, which in turn are based on I-TASSER and QUARK but with three new modules: (a) a novel multiple sequence alignment (MSA) generation protocol to construct deep sequence-profiles for contact prediction; (b) an improved meta-method, NeBcon, which combines multiple contact predictors, including ResPRE that predicts contact-maps by coupling precision-matrices with deep residual convolutional neural-networks; and (c) an optimized contact potential to guide structure assembly simulations. For 50 CASP13 FM domains that lacked homologous templates, average TM-scores of the first models produced by C-I-TASSER and C-QUARK were 28% and 56% higher than those constructed by I-TASSER and QUARK, respectively. For the first time, contact-map predictions demonstrated usefulness on TBM domains with close homologous templates, where TM-scores of C-I-TASSER models were significantly higher than those of I-TASSER models with a P-value <.05. Detailed data analyses showed that the success of C-I-TASSER and C-QUARK was mainly due to the increased accuracy of deep-learning-based contact-maps, as well as the careful balance between sequence-based contact restraints, threading templates, and generic knowledge-based potentials. Nevertheless, challenges still remain for predicting quaternary structure of multi-domain proteins, due to the difficulties in domain partitioning and domain reassembly. In addition, contact prediction in terminal regions was often unsatisfactory due to the sparsity of MSAs. Development of new contact-based domain partitioning and assembly methods and training contact models on sparse MSAs may help address these issues.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Enzyme Structure and Function",
+        "Machine Learning in Bioinformatics",
+        "protein structure prediction",
+        "contact map prediction"
+      ],
+      "source_url": "https://doi.org/10.1002/prot.25792",
+      "open_access_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/prot.25792",
+      "is_open_access": true,
+      "cited_by_count": 220,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2966057938",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2966057938",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:11.786843Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "We report the results of two fully automated structure prediction pipelines, \"Zhang-Server\" and \"QUARK\", in CASP13.",
+            "fact": "We report the results of two fully automated structure prediction pipelines, \"Zhang-Server\" and \"QUARK\", in CASP13.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We report the results of two fully automated structure prediction pipelines, \"Zhang-Server\" and \"QUARK\", in CASP13."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "The pipelines were built upon the C-I-TASSER and C-QUARK programs, which in turn are based on I-TASSER and QUARK but with three new modules: (a) a novel multiple sequence alignment (MSA) generation protocol to construct deep sequence-profiles for contact prediction; (b) an improved meta-method, NeBcon, which combines multiple contact predictors, including ResPRE that predicts contact-maps by coupl",
+            "fact": "The pipelines were built upon the C-I-TASSER and C-QUARK programs, which in turn are based on I-TASSER and QUARK but with three new modules: (a) a novel multiple sequence alignment (MSA) generation protocol to construct deep sequence-profiles for contact prediction; (b) an improved meta-method, NeBcon, which combines multiple contact predictors, including ResPRE that predicts contact-maps by coupl",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "The pipelines were built upon the C-I-TASSER and C-QUARK programs, which in turn are based on I-TASSER and QUARK but with three new modules: (a) a novel multiple sequence alignment (MSA) generation protocol to construct deep sequence-profiles for contact prediction; (b) an improved meta-method, NeBcon, which combines multiple contact predictors, including ResPRE that predicts contact-maps by coupling precision-matrices with deep residual convolutional neural-networks; and (c) an optimized contact potential to guide structure assembly simulations."
+              }
+            ]
+          },
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Enzyme Structure and Function",
+            "Machine Learning in Bioinformatics",
+            "protein structure prediction",
+            "contact map prediction"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2194775991",
+                "title": "Deep Residual Learning for Image Recognition",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.90",
+                "cited_by_count": 292680
+              },
+              {
+                "openalex_id": "W1522301498",
+                "title": "Adam: A Method for Stochastic Optimization",
+                "year": 2014,
+                "url": "https://doi.org/10.48550/arxiv.1412.6980",
+                "cited_by_count": 123922
+              },
+              {
+                "openalex_id": "W2037312364",
+                "title": "I-TASSER: a unified platform for automated protein structure and function prediction",
+                "year": 2010,
+                "url": "https://doi.org/10.1038/nprot.2010.5",
+                "cited_by_count": 6784
+              },
+              {
+                "openalex_id": "W2153187042",
+                "title": "Protein secondary structure prediction based on position-specific scoring matrices 1 1Edited by G. Von Heijne",
+                "year": 1999,
+                "url": "https://doi.org/10.1006/jmbi.1999.3091",
+                "cited_by_count": 6168
+              },
+              {
+                "openalex_id": "W1987134040",
+                "title": "The I-TASSER Suite: protein structure and function prediction",
+                "year": 2014,
+                "url": "https://doi.org/10.1038/nmeth.3213",
+                "cited_by_count": 6084
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3177828909",
+                "title": "Highly accurate protein structure prediction with AlphaFold",
+                "year": 2021,
+                "url": "https://doi.org/10.1038/s41586-021-03819-2",
+                "cited_by_count": 51808
+              },
+              {
+                "openalex_id": "W2997234557",
+                "title": "Improved protein structure prediction using predicted interresidue orientations",
+                "year": 2020,
+                "url": "https://doi.org/10.1073/pnas.1914677117",
+                "cited_by_count": 1528
+              },
+              {
+                "openalex_id": "W2944245644",
+                "title": "Macromolecular modeling and design in Rosetta: recent methods and frameworks",
+                "year": 2020,
+                "url": "https://doi.org/10.1038/s41592-020-0848-2",
+                "cited_by_count": 997
+              },
+              {
+                "openalex_id": "W3173197060",
+                "title": "Folding non-homologous proteins by coupling deep-learning contact maps with I-TASSER assembly simulations",
+                "year": 2021,
+                "url": "https://doi.org/10.1016/j.crmeth.2021.100014",
+                "cited_by_count": 663
+              },
+              {
+                "openalex_id": "W4295165394",
+                "title": "I-TASSER-MTD: a deep-learning-based platform for multi-domain protein structure and function prediction",
+                "year": 2022,
+                "url": "https://doi.org/10.1038/s41596-022-00728-0",
+                "cited_by_count": 600
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Enzyme Structure and Function; my abstract says: “The pipelines were built upon the C-I-TASSER and C-QUARK programs, which in turn are based on I-TASSER and QUARK but with three…”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Enzyme Structure and Function"
+          },
+          {
+            "source": "abstract",
+            "quote": "The pipelines were built upon the C-I-TASSER and C-QUARK programs, which in turn are based on I-TASSER and QUARK but with three new modules: (a) a novel multiple sequence alignment (MSA) generation protocol to construct deep sequence-profiles for contact prediction; (b) an improved meta-method, NeBcon, which combines multiple contact predictors, including ResPRE that predicts contact-maps by coupling precision-matrices with deep residual convolutional neural-networks; and (c) an optimized contact potential to guide structure assembly simulations."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4409112594",
+      "openalex_id": "W4409112594",
+      "doi": "10.3389/fphar.2025.1498662",
+      "title": "Protein structure prediction via deep learning: an in-depth review",
+      "authors": [
+        {
+          "name": "Yajie Meng",
+          "orcid": "https://orcid.org/0000-0002-2384-1158"
+        },
+        {
+          "name": "Zhuang Zhang",
+          "orcid": "https://orcid.org/0000-0001-6908-1513"
+        },
+        {
+          "name": "Chang Zhou",
+          "orcid": "https://orcid.org/0000-0001-9241-702X"
+        },
+        {
+          "name": "Xianfang Tang",
+          "orcid": "https://orcid.org/0000-0002-6895-2898"
+        },
+        {
+          "name": "Xinrong Hu",
+          "orcid": "https://orcid.org/0000-0001-6563-669X"
+        },
+        {
+          "name": "Geng Tian",
+          "orcid": null
+        },
+        {
+          "name": "Jialiang Yang",
+          "orcid": "https://orcid.org/0000-0003-4689-8672"
+        },
+        {
+          "name": "Yuhua Yao",
+          "orcid": "https://orcid.org/0000-0002-4611-0075"
+        }
+      ],
+      "publication_year": 2025,
+      "venue": "Frontiers in Pharmacology",
+      "abstract": "The application of deep learning algorithms in protein structure prediction has greatly influenced drug discovery and development. Accurate protein structures are crucial for understanding biological processes and designing effective therapeutics. Traditionally, experimental methods like X-ray crystallography, nuclear magnetic resonance, and cryo-electron microscopy have been the gold standard for determining protein structures. However, these approaches are often costly, inefficient, and time-consuming. At the same time, the number of known protein sequences far exceeds the number of experimentally determined structures, creating a gap that necessitates the use of computational approaches. Deep learning has emerged as a promising solution to address this challenge over the past decade. This review provides a comprehensive guide to applying deep learning methodologies and tools in protein structure prediction. We initially outline the databases related to the protein structure prediction, then delve into the recently developed large language models as well as state-of-the-art deep learning-based methods. The review concludes with a perspective on the future of predicting protein structure, highlighting potential challenges and opportunities.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Machine Learning in Bioinformatics",
+        "Enzyme Structure and Function",
+        "protein structure prediction",
+        "deep learning"
+      ],
+      "source_url": "https://doi.org/10.3389/fphar.2025.1498662",
+      "open_access_url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2025.1498662/pdf",
+      "is_open_access": true,
+      "cited_by_count": 62,
+      "work_type": "review",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4409112594",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4409112594",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:12.324625Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "The application of deep learning algorithms in protein structure prediction has greatly influenced drug discovery and development.",
+            "fact": "The application of deep learning algorithms in protein structure prediction has greatly influenced drug discovery and development.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "The application of deep learning algorithms in protein structure prediction has greatly influenced drug discovery and development."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "We initially outline the databases related to the protein structure prediction, then delve into the recently developed large language models as well as state-of-the-art deep learning-based methods.",
+            "fact": "We initially outline the databases related to the protein structure prediction, then delve into the recently developed large language models as well as state-of-the-art deep learning-based methods.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We initially outline the databases related to the protein structure prediction, then delve into the recently developed large language models as well as state-of-the-art deep learning-based methods."
+              }
+            ]
+          },
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Machine Learning in Bioinformatics",
+            "Enzyme Structure and Function",
+            "protein structure prediction",
+            "deep learning"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, these approaches are often costly, inefficient, and time-consuming.",
+              "fact": "However, these approaches are often costly, inefficient, and time-consuming.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, these approaches are often costly, inefficient, and time-consuming."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2130479394",
+                "title": "The Protein Data Bank",
+                "year": 2000,
+                "url": "https://doi.org/10.1093/nar/28.1.235",
+                "cited_by_count": 45485
+              },
+              {
+                "openalex_id": "W2015642465",
+                "title": "SWISS‐MODEL and the Swiss‐Pdb Viewer: An environment for comparative protein modeling",
+                "year": 1997,
+                "url": "https://doi.org/10.1002/elps.1150181505",
+                "cited_by_count": 12491
+              },
+              {
+                "openalex_id": "W1803102843",
+                "title": "The Phyre2 web portal for protein modeling, prediction and analysis",
+                "year": 2015,
+                "url": "https://doi.org/10.1038/nprot.2015.053",
+                "cited_by_count": 10688
+              },
+              {
+                "openalex_id": "W2035503835",
+                "title": "Inference of Macromolecular Assemblies from Crystalline State",
+                "year": 2007,
+                "url": "https://doi.org/10.1016/j.jmb.2007.05.022",
+                "cited_by_count": 10664
+              },
+              {
+                "openalex_id": "W2045777307",
+                "title": "Principles that Govern the Folding of Protein Chains",
+                "year": 1973,
+                "url": "https://doi.org/10.1126/science.181.4096.223",
+                "cited_by_count": 8618
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W7128250554",
+                "title": "Microbial enzymes for plastic degradation: a comprehensive review of current status and emerging trends",
+                "year": 2026,
+                "url": "https://doi.org/10.1007/s10532-026-10248-3",
+                "cited_by_count": 14
+              },
+              {
+                "openalex_id": "W7161120192",
+                "title": "Beyond sequence similarity: toward function-based screening of nucleic acid synthesis",
+                "year": 2026,
+                "url": "https://doi.org/10.3389/fbioe.2026.1832724",
+                "cited_by_count": 11
+              },
+              {
+                "openalex_id": "W7117294395",
+                "title": "Geometric deep learning assists protein engineering. Opportunities and Challenges",
+                "year": 2025,
+                "url": "https://doi.org/10.1016/j.biotechadv.2025.108790",
+                "cited_by_count": 9
+              },
+              {
+                "openalex_id": "W7125374263",
+                "title": "Advances in NMR Spectroscopy for biological systems: Principles, techniques, and their growing scope",
+                "year": 2026,
+                "url": "https://doi.org/10.1016/j.biotechadv.2026.108809",
+                "cited_by_count": 7
+              },
+              {
+                "openalex_id": "W7163695050",
+                "title": "CryoFSL: an annotation-efficient, few-shot learning framework for robust protein particle picking in cryo-electron microscopy micrographs",
+                "year": 2026,
+                "url": "https://doi.org/10.1093/bib/bbag285",
+                "cited_by_count": 6
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Machine Learning in Bioinformatics; my abstract says: “The application of deep learning algorithms in protein structure prediction has greatly influenced drug discovery and development.”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Machine Learning in Bioinformatics"
+          },
+          {
+            "source": "abstract",
+            "quote": "The application of deep learning algorithms in protein structure prediction has greatly influenced drug discovery and development."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2918296775",
+      "openalex_id": "W2918296775",
+      "doi": "10.1038/s41598-019-40314-1",
+      "title": "DESTINI: A deep-learning approach to contact-driven protein structure prediction",
+      "authors": [
+        {
+          "name": "Mu Gao",
+          "orcid": "https://orcid.org/0000-0002-0378-3704"
+        },
+        {
+          "name": "Hongyi Zhou",
+          "orcid": "https://orcid.org/0000-0002-6617-8237"
+        },
+        {
+          "name": "Jeffrey Skolnick",
+          "orcid": "https://orcid.org/0000-0002-1877-4958"
+        }
+      ],
+      "publication_year": 2019,
+      "venue": "Scientific Reports",
+      "abstract": "The amino acid sequence of a protein encodes the blueprint of its native structure. To predict the corresponding structural fold from the protein's sequence is one of most challenging problems in computational biology. In this work, we introduce DESTINI (deep structural inference for proteins), a novel computational approach that combines a deep-learning algorithm for protein residue/residue contact prediction with template-based structural modelling. For the first time, the significantly improved predictive ability is demonstrated in the large-scale tertiary structure prediction of over 1,200 single-domain proteins. DESTINI successfully predicts the tertiary structure of four times the number of \"hard\" targets (those with poor quality templates) that were previously intractable, viz, a \"glass-ceiling\" for previous template-based approaches, and also improves model quality for \"easy\" targets (those with good quality templates). The significantly better performance by DESTINI is largely due to the incorporation of better contact prediction into template modelling. To understand why deep-learning accomplishes more accurate contact prediction, systematic clustering reveals that deep-learning predicts coherent, native-like contact patterns compared to co-evolutionary analysis. Taken together, this work presents a promising strategy towards solving the protein structure prediction problem.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Machine Learning in Bioinformatics",
+        "Enzyme Structure and Function",
+        "protein structure prediction",
+        "protein contact prediction"
+      ],
+      "source_url": "https://doi.org/10.1038/s41598-019-40314-1",
+      "open_access_url": "https://www.nature.com/articles/s41598-019-40314-1.pdf",
+      "is_open_access": true,
+      "cited_by_count": 77,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2918296775",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2918296775",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:12.970566Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this work, we introduce DESTINI (deep structural inference for proteins), a novel computational approach that combines a deep-learning algorithm for protein residue/residue contact prediction with template-based structural modelling.",
+            "fact": "In this work, we introduce DESTINI (deep structural inference for proteins), a novel computational approach that combines a deep-learning algorithm for protein residue/residue contact prediction with template-based structural modelling.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this work, we introduce DESTINI (deep structural inference for proteins), a novel computational approach that combines a deep-learning algorithm for protein residue/residue contact prediction with template-based structural modelling."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "For the first time, the significantly improved predictive ability is demonstrated in the large-scale tertiary structure prediction of over 1,200 single-domain proteins.",
+            "fact": "For the first time, the significantly improved predictive ability is demonstrated in the large-scale tertiary structure prediction of over 1,200 single-domain proteins.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "For the first time, the significantly improved predictive ability is demonstrated in the large-scale tertiary structure prediction of over 1,200 single-domain proteins."
+              }
+            ]
+          },
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Machine Learning in Bioinformatics",
+            "Enzyme Structure and Function",
+            "protein structure prediction",
+            "protein contact prediction"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2194775991",
+                "title": "Deep Residual Learning for Image Recognition",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.90",
+                "cited_by_count": 292680
+              },
+              {
+                "openalex_id": "W2163605009",
+                "title": "ImageNet classification with deep convolutional neural networks",
+                "year": 2017,
+                "url": "https://doi.org/10.1145/3065386",
+                "cited_by_count": 118527
+              },
+              {
+                "openalex_id": "W2158714788",
+                "title": "Gapped BLAST and PSI-BLAST: a new generation of protein database search programs",
+                "year": 1997,
+                "url": "https://doi.org/10.1093/nar/25.17.3389",
+                "cited_by_count": 79668
+              },
+              {
+                "openalex_id": "W2029667189",
+                "title": "VMD: Visual molecular dynamics",
+                "year": 1996,
+                "url": "https://doi.org/10.1016/0263-7855(96)00018-5",
+                "cited_by_count": 72209
+              },
+              {
+                "openalex_id": "W2395611524",
+                "title": "Fully Convolutional Networks for Semantic Segmentation",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/tpami.2016.2572683",
+                "cited_by_count": 16583
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3206508404",
+                "title": "Artificial intelligence and machine learning approaches for drug design: challenges and opportunities for the pharmaceutical industries",
+                "year": 2021,
+                "url": "https://doi.org/10.1007/s11030-021-10326-z",
+                "cited_by_count": 278
+              },
+              {
+                "openalex_id": "W3201869122",
+                "title": "AlphaFold 2: Why It Works and Its Implications for Understanding the Relationships of Protein Sequence, Structure, and Function",
+                "year": 2021,
+                "url": "https://doi.org/10.1021/acs.jcim.1c01114",
+                "cited_by_count": 274
+              },
+              {
+                "openalex_id": "W3087184316",
+                "title": "Deep Learning in Proteomics",
+                "year": 2020,
+                "url": "https://doi.org/10.1002/pmic.201900335",
+                "cited_by_count": 190
+              },
+              {
+                "openalex_id": "W3136078519",
+                "title": "Incorporating Machine Learning into Established Bioinformatics Frameworks",
+                "year": 2021,
+                "url": "https://doi.org/10.3390/ijms22062903",
+                "cited_by_count": 174
+              },
+              {
+                "openalex_id": "W3100571307",
+                "title": "Homology modeling in the time of collective and artificial intelligence",
+                "year": 2020,
+                "url": "https://doi.org/10.1016/j.csbj.2020.11.007",
+                "cited_by_count": 167
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Machine Learning in Bioinformatics; my abstract says: “In this work, we introduce DESTINI (deep structural inference for proteins), a novel computational approach that combines a deep-learning algorithm for protein…”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Machine Learning in Bioinformatics"
+          },
+          {
+            "source": "abstract",
+            "quote": "In this work, we introduce DESTINI (deep structural inference for proteins), a novel computational approach that combines a deep-learning algorithm for protein residue/residue contact prediction with template-based structural modelling."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4328048207",
+      "openalex_id": "W4328048207",
+      "doi": "10.1038/s41587-023-01704-z",
+      "title": "Protein structure prediction with in-cell photo-crosslinking mass spectrometry and deep learning",
+      "authors": [
+        {
+          "name": "Kolja Stahl",
+          "orcid": "https://orcid.org/0000-0002-9990-7643"
+        },
+        {
+          "name": "Andrea Graziadei",
+          "orcid": "https://orcid.org/0000-0001-7709-6002"
+        },
+        {
+          "name": "Therese Dau",
+          "orcid": "https://orcid.org/0000-0003-0251-9490"
+        },
+        {
+          "name": "Oliver Brock",
+          "orcid": "https://orcid.org/0000-0002-3719-7754"
+        },
+        {
+          "name": "Juri Rappsilber",
+          "orcid": "https://orcid.org/0000-0001-5999-1310"
+        }
+      ],
+      "publication_year": 2023,
+      "venue": "Nature Biotechnology",
+      "abstract": "While AlphaFold2 can predict accurate protein structures from the primary sequence, challenges remain for proteins that undergo conformational changes or for which few homologous sequences are known. Here we introduce AlphaLink, a modified version of the AlphaFold2 algorithm that incorporates experimental distance restraint information into its network architecture. By employing sparse experimental contacts as anchor points, AlphaLink improves on the performance of AlphaFold2 in predicting challenging targets. We confirm this experimentally by using the noncanonical amino acid photo-leucine to obtain information on residue-residue contacts inside cells by crosslinking mass spectrometry. The program can predict distinct conformations of proteins on the basis of the distance restraints provided, demonstrating the value of experimental data in driving protein structure prediction. The noise-tolerant framework for integrating data in protein structure prediction presented here opens a path to accurate characterization of protein structures from in-cell data.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Machine Learning in Bioinformatics",
+        "Enzyme Structure and Function",
+        "protein structure prediction",
+        "AlphaFold2"
+      ],
+      "source_url": "https://doi.org/10.1038/s41587-023-01704-z",
+      "open_access_url": "https://www.nature.com/articles/s41587-023-01704-z.pdf",
+      "is_open_access": true,
+      "cited_by_count": 191,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4328048207",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4328048207",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:13.423024Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Here we introduce AlphaLink, a modified version of the AlphaFold2 algorithm that incorporates experimental distance restraint information into its network architecture.",
+            "fact": "Here we introduce AlphaLink, a modified version of the AlphaFold2 algorithm that incorporates experimental distance restraint information into its network architecture.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Here we introduce AlphaLink, a modified version of the AlphaFold2 algorithm that incorporates experimental distance restraint information into its network architecture."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "By employing sparse experimental contacts as anchor points, AlphaLink improves on the performance of AlphaFold2 in predicting challenging targets.",
+            "fact": "By employing sparse experimental contacts as anchor points, AlphaLink improves on the performance of AlphaFold2 in predicting challenging targets.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "By employing sparse experimental contacts as anchor points, AlphaLink improves on the performance of AlphaFold2 in predicting challenging targets."
+              }
+            ]
+          },
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Machine Learning in Bioinformatics",
+            "Enzyme Structure and Function",
+            "protein structure prediction",
+            "AlphaFold2"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "We confirm this experimentally by using the noncanonical amino acid photo-leucine to obtain information on residue-residue contacts inside cells by crosslinking mass spectrometry.",
+              "fact": "We confirm this experimentally by using the noncanonical amino acid photo-leucine to obtain information on residue-residue contacts inside cells by crosslinking mass spectrometry.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "We confirm this experimentally by using the noncanonical amino acid photo-leucine to obtain information on residue-residue contacts inside cells by crosslinking mass spectrometry."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W3177828909",
+                "title": "Highly accurate protein structure prediction with AlphaFold",
+                "year": 2021,
+                "url": "https://doi.org/10.1038/s41586-021-03819-2",
+                "cited_by_count": 51808
+              },
+              {
+                "openalex_id": "W2080752012",
+                "title": "MaxQuant enables high peptide identification rates, individualized p.p.b.-range mass accuracies and proteome-wide protein quantification",
+                "year": 2008,
+                "url": "https://doi.org/10.1038/nbt.1511",
+                "cited_by_count": 16297
+              },
+              {
+                "openalex_id": "W2081465448",
+                "title": "A cross-platform toolkit for mass spectrometry and proteomics",
+                "year": 2012,
+                "url": "https://doi.org/10.1038/nbt.2377",
+                "cited_by_count": 4557
+              },
+              {
+                "openalex_id": "W2607310450",
+                "title": "MSFragger: ultrafast and comprehensive peptide identification in mass spectrometry–based proteomics",
+                "year": 2017,
+                "url": "https://doi.org/10.1038/nmeth.4256",
+                "cited_by_count": 2675
+              },
+              {
+                "openalex_id": "W2761688050",
+                "title": "20 years of the SMART protein domain annotation resource",
+                "year": 2017,
+                "url": "https://doi.org/10.1093/nar/gkx922",
+                "cited_by_count": 2330
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4395676185",
+                "title": "Induced pluripotent stem cells (iPSCs): molecular mechanisms of induction and applications",
+                "year": 2024,
+                "url": "https://doi.org/10.1038/s41392-024-01809-0",
+                "cited_by_count": 610
+              },
+              {
+                "openalex_id": "W4407959379",
+                "title": "Mass-spectrometry-based proteomics: from single cells to clinical applications",
+                "year": 2025,
+                "url": "https://doi.org/10.1038/s41586-025-08584-0",
+                "cited_by_count": 419
+              },
+              {
+                "openalex_id": "W4382601731",
+                "title": "Modeling conformational states of proteins with AlphaFold",
+                "year": 2023,
+                "url": "https://doi.org/10.1016/j.sbi.2023.102645",
+                "cited_by_count": 210
+              },
+              {
+                "openalex_id": "W4402364312",
+                "title": "Modelling protein complexes with crosslinking mass spectrometry and deep learning",
+                "year": 2024,
+                "url": "https://doi.org/10.1038/s41467-024-51771-2",
+                "cited_by_count": 127
+              },
+              {
+                "openalex_id": "W4401478001",
+                "title": "De novo generation of SARS-CoV-2 antibody CDRH3 with a pre-trained generative large language model",
+                "year": 2024,
+                "url": "https://doi.org/10.1038/s41467-024-50903-y",
+                "cited_by_count": 95
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Machine Learning in Bioinformatics; my abstract says: “The program can predict distinct conformations of proteins on the basis of the distance restraints provided, demonstrating the value of experimental data…”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Machine Learning in Bioinformatics"
+          },
+          {
+            "source": "abstract",
+            "quote": "The program can predict distinct conformations of proteins on the basis of the distance restraints provided, demonstrating the value of experimental data in driving protein structure prediction."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2951639995",
+      "openalex_id": "W2951639995",
+      "doi": "10.1002/prot.25697",
+      "title": "Protein tertiary structure modeling driven by deep learning and contact distance prediction in CASP13",
+      "authors": [
+        {
+          "name": "Jie Hou",
+          "orcid": "https://orcid.org/0000-0002-8584-5154"
+        },
+        {
+          "name": "Tianqi Wu",
+          "orcid": "https://orcid.org/0000-0002-1545-3462"
+        },
+        {
+          "name": "Renzhi Cao",
+          "orcid": "https://orcid.org/0000-0002-8345-343X"
+        },
+        {
+          "name": "Jianlin Cheng",
+          "orcid": "https://orcid.org/0000-0003-0305-2853"
+        }
+      ],
+      "publication_year": 2019,
+      "venue": "Proteins Structure Function and Bioinformatics",
+      "abstract": "Predicting residue-residue distance relationships (eg, contacts) has become the key direction to advance protein structure prediction since 2014 CASP11 experiment, while deep learning has revolutionized the technology for contact and distance distribution prediction since its debut in 2012 CASP10 experiment. During 2018 CASP13 experiment, we enhanced our MULTICOM protein structure prediction system with three major components: contact distance prediction based on deep convolutional neural networks, distance-driven template-free (ab initio) modeling, and protein model ranking empowered by deep learning and contact prediction. Our experiment demonstrates that contact distance prediction and deep learning methods are the key reasons that MULTICOM was ranked 3rd out of all 98 predictors in both template-free and template-based structure modeling in CASP13. Deep convolutional neural network can utilize global information in pairwise residue-residue features such as coevolution scores to substantially improve contact distance prediction, which played a decisive role in correctly folding some free modeling and hard template-based modeling targets. Deep learning also successfully integrated one-dimensional structural features, two-dimensional contact information, and three-dimensional structural quality scores to improve protein model quality assessment, where the contact prediction was demonstrated to consistently enhance ranking of protein models for the first time. The success of MULTICOM system clearly shows that protein contact distance prediction and model selection driven by deep learning holds the key of solving protein structure prediction problem. However, there are still challenges in accurately predicting protein contact distance when there are few homologous sequences, folding proteins from noisy contact distances, and ranking models of hard targets.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Machine Learning in Bioinformatics",
+        "Enzyme Structure and Function",
+        "protein structure prediction",
+        "residue-residue contacts"
+      ],
+      "source_url": "https://doi.org/10.1002/prot.25697",
+      "open_access_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/prot.25697",
+      "is_open_access": true,
+      "cited_by_count": 176,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2951639995",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2951639995",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:13.986511Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Predicting residue-residue distance relationships (eg, contacts) has become the key direction to advance protein structure prediction since 2014 CASP11 experiment, while deep learning has revolutionized the technology for contact and distance distribution prediction since its debut in 2012 CASP10 experiment.",
+            "fact": "Predicting residue-residue distance relationships (eg, contacts) has become the key direction to advance protein structure prediction since 2014 CASP11 experiment, while deep learning has revolutionized the technology for contact and distance distribution prediction since its debut in 2012 CASP10 experiment.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Predicting residue-residue distance relationships (eg, contacts) has become the key direction to advance protein structure prediction since 2014 CASP11 experiment, while deep learning has revolutionized the technology for contact and distance distribution prediction since its debut in 2012 CASP10 experiment."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Deep convolutional neural network can utilize global information in pairwise residue-residue features such as coevolution scores to substantially improve contact distance prediction, which played a decisive role in correctly folding some free modeling and hard template-based modeling targets.",
+            "fact": "Deep convolutional neural network can utilize global information in pairwise residue-residue features such as coevolution scores to substantially improve contact distance prediction, which played a decisive role in correctly folding some free modeling and hard template-based modeling targets.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Deep convolutional neural network can utilize global information in pairwise residue-residue features such as coevolution scores to substantially improve contact distance prediction, which played a decisive role in correctly folding some free modeling and hard template-based modeling targets."
+              }
+            ]
+          },
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Machine Learning in Bioinformatics",
+            "Enzyme Structure and Function",
+            "protein structure prediction",
+            "residue-residue contacts"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "During 2018 CASP13 experiment, we enhanced our MULTICOM protein structure prediction system with three major components: contact distance prediction based on deep convolutional neural networks, distance-driven template-free (ab initio) modeling, and protein model ranking empowered by deep learning and contact prediction.",
+              "fact": "During 2018 CASP13 experiment, we enhanced our MULTICOM protein structure prediction system with three major components: contact distance prediction based on deep convolutional neural networks, distance-driven template-free (ab initio) modeling, and protein model ranking empowered by deep learning and contact prediction.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "During 2018 CASP13 experiment, we enhanced our MULTICOM protein structure prediction system with three major components: contact distance prediction based on deep convolutional neural networks, distance-driven template-free (ab initio) modeling, and protein model ranking empowered by deep learning and contact prediction."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [
+            {
+              "text": "However, there are still challenges in accurately predicting protein contact distance when there are few homologous sequences, folding proteins from noisy contact distances, and ranking models of hard targets.",
+              "fact": "However, there are still challenges in accurately predicting protein contact distance when there are few homologous sequences, folding proteins from noisy contact distances, and ranking models of hard targets.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, there are still challenges in accurately predicting protein contact distance when there are few homologous sequences, folding proteins from noisy contact distances, and ranking models of hard targets."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2055043387",
+                "title": "Basic Local Alignment Search Tool",
+                "year": 1990,
+                "url": "https://doi.org/10.1016/s0022-2836(05)80360-2",
+                "cited_by_count": 110066
+              },
+              {
+                "openalex_id": "W2158714788",
+                "title": "Gapped BLAST and PSI-BLAST: a new generation of protein database search programs",
+                "year": 1997,
+                "url": "https://doi.org/10.1093/nar/25.17.3389",
+                "cited_by_count": 79668
+              },
+              {
+                "openalex_id": "W2008708467",
+                "title": "Dictionary of protein secondary structure: Pattern recognition of hydrogen‐bonded and geometrical features",
+                "year": 1983,
+                "url": "https://doi.org/10.1002/bip.360221211",
+                "cited_by_count": 16791
+              },
+              {
+                "openalex_id": "W2135621733",
+                "title": "HMMER web server: interactive sequence similarity searching",
+                "year": 2011,
+                "url": "https://doi.org/10.1093/nar/gkr367",
+                "cited_by_count": 6812
+              },
+              {
+                "openalex_id": "W2037312364",
+                "title": "I-TASSER: a unified platform for automated protein structure and function prediction",
+                "year": 2010,
+                "url": "https://doi.org/10.1038/nprot.2010.5",
+                "cited_by_count": 6784
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2997234557",
+                "title": "Improved protein structure prediction using predicted interresidue orientations",
+                "year": 2020,
+                "url": "https://doi.org/10.1073/pnas.1914677117",
+                "cited_by_count": 1528
+              },
+              {
+                "openalex_id": "W2987335406",
+                "title": "QMEANDisCo—distance constraints applied on model quality estimation",
+                "year": 2019,
+                "url": "https://doi.org/10.1093/bioinformatics/btz828",
+                "cited_by_count": 1193
+              },
+              {
+                "openalex_id": "W3000982932",
+                "title": "Deep learning methods in protein structure prediction",
+                "year": 2020,
+                "url": "https://doi.org/10.1016/j.csbj.2019.12.011",
+                "cited_by_count": 335
+              },
+              {
+                "openalex_id": "W3100159300",
+                "title": "Deep Learning in Protein Structural Modeling and Design",
+                "year": 2020,
+                "url": "https://doi.org/10.1016/j.patter.2020.100142",
+                "cited_by_count": 270
+              },
+              {
+                "openalex_id": "W3009548091",
+                "title": "HLPpred-Fuse: improved and robust prediction of hemolytic peptide and its activity by fusing multiple feature representation",
+                "year": 2020,
+                "url": "https://doi.org/10.1093/bioinformatics/btaa160",
+                "cited_by_count": 225
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Machine Learning in Bioinformatics; my abstract says: “Predicting residue-residue distance relationships (eg, contacts) has become the key direction to advance protein structure prediction since 2014 CASP11 experiment, while deep…”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Machine Learning in Bioinformatics"
+          },
+          {
+            "source": "abstract",
+            "quote": "Predicting residue-residue distance relationships (eg, contacts) has become the key direction to advance protein structure prediction since 2014 CASP11 experiment, while deep learning has revolutionized the technology for contact and distance distribution prediction since its debut in 2012 CASP10 experiment."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2900086514",
+      "openalex_id": "W2900086514",
+      "doi": "10.14419/ijet.v7i4.5.20037",
+      "title": "Deep Learning Approaches for Protein Structure Prediction",
+      "authors": [
+        {
+          "name": "Khatri Chandni",
+          "orcid": null
+        },
+        {
+          "name": "Mrudang D. Pandya",
+          "orcid": null
+        },
+        {
+          "name": "Sunil Jardosh",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2018,
+      "venue": "International Journal of Engineering & Technology",
+      "abstract": "In recent years, Machine Learning techniques that are based on Deep Learning networks that show a great promise in research communities.Successful methods for deep learning involve Artificial Neural Networks and Machine Learning. Deep Learning solves severa problems in bioinformatics. Protein Structure Prediction is one of the most important fields that can be solving using Deep Learning approaches.These protein are categorized on basis of occurrence of amino acid patterns occur to extract the feature. In these paper aimed to review work based on protein structure prediction solve using Deep Learning Networks. Objective is to review motivate and facilitatethese deep learn the network for predicting protein sequences using Deep Learning.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Machine Learning in Bioinformatics",
+        "Computational Drug Discovery Methods",
+        "protein structure prediction",
+        "deep learning"
+      ],
+      "source_url": "https://doi.org/10.14419/ijet.v7i4.5.20037",
+      "open_access_url": "https://www.sciencepubco.com/index.php/ijet/article/download/20037/9358",
+      "is_open_access": true,
+      "cited_by_count": 3,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2900086514",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2900086514",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:14.536619Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In recent years, Machine Learning techniques that are based on Deep Learning networks that show a great promise in research communities.Successful methods for deep learning involve Artificial Neural Networks and Machine Learning.",
+            "fact": "In recent years, Machine Learning techniques that are based on Deep Learning networks that show a great promise in research communities.Successful methods for deep learning involve Artificial Neural Networks and Machine Learning.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In recent years, Machine Learning techniques that are based on Deep Learning networks that show a great promise in research communities.Successful methods for deep learning involve Artificial Neural Networks and Machine Learning."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Machine Learning in Bioinformatics",
+            "Computational Drug Discovery Methods",
+            "protein structure prediction",
+            "deep learning"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2136922672",
+                "title": "A Fast Learning Algorithm for Deep Belief Nets",
+                "year": 2006,
+                "url": "https://doi.org/10.1162/neco.2006.18.7.1527",
+                "cited_by_count": 19254
+              },
+              {
+                "openalex_id": "W2029476353",
+                "title": "JPred4: a protein secondary structure prediction server",
+                "year": 2015,
+                "url": "https://doi.org/10.1093/nar/gkv332",
+                "cited_by_count": 1930
+              },
+              {
+                "openalex_id": "W1998399571",
+                "title": "Deep Machine Learning - A New Frontier in Artificial Intelligence Research [Research Frontier]",
+                "year": 2010,
+                "url": "https://doi.org/10.1109/mci.2010.938364",
+                "cited_by_count": 1493
+              },
+              {
+                "openalex_id": "W2036317923",
+                "title": "Learning Complex, Extended Sequences Using the Principle of History Compression",
+                "year": 1992,
+                "url": "https://doi.org/10.1162/neco.1992.4.2.234",
+                "cited_by_count": 554
+              },
+              {
+                "openalex_id": "W2059136964",
+                "title": "A Deep Learning Network Approach to ab initio Protein Secondary Structure Prediction",
+                "year": 2014,
+                "url": "https://doi.org/10.1109/tcbb.2014.2343960",
+                "cited_by_count": 337
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3136612332",
+                "title": "AFExNet: An Adversarial Autoencoder for Differentiating Breast Cancer Sub-Types and Extracting Biologically Relevant Genes",
+                "year": 2021,
+                "url": "https://doi.org/10.1109/tcbb.2021.3066086",
+                "cited_by_count": 20
+              },
+              {
+                "openalex_id": "W4407043056",
+                "title": "Structural Modeling of Drug Targets, Validation, and Binding Site Analysis for Applications in Veterinary Drug Discovery",
+                "year": 2025,
+                "url": "https://doi.org/10.1007/978-981-97-7395-4_11",
+                "cited_by_count": 0
+              },
+              {
+                "openalex_id": "W2958419070",
+                "title": "Deep learning in classifying cancer subtypes, extracting relevant genes and identifying novel mutations",
+                "year": 2019,
+                "url": "https://doi.org/10.25439/rmt.27589272",
+                "cited_by_count": 0
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Machine Learning in Bioinformatics; my abstract says: “Protein Structure Prediction is one of the most important fields that can be solving using Deep Learning approaches.These protein are categorized on…”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Machine Learning in Bioinformatics"
+          },
+          {
+            "source": "abstract",
+            "quote": "Protein Structure Prediction is one of the most important fields that can be solving using Deep Learning approaches.These protein are categorized on basis of occurrence of amino acid patterns occur to extract the feature."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3114047206",
+      "openalex_id": "W3114047206",
+      "doi": "10.1186/s12864-020-07249-8",
+      "title": "Template-based prediction of protein structure with deep learning",
+      "authors": [
+        {
+          "name": "Haicang Zhang",
+          "orcid": "https://orcid.org/0000-0001-6268-4258"
+        },
+        {
+          "name": "Yufeng Shen",
+          "orcid": "https://orcid.org/0000-0002-1299-5979"
+        }
+      ],
+      "publication_year": 2020,
+      "venue": "BMC Genomics",
+      "abstract": "BACKGROUND: Accurate prediction of protein structure is fundamentally important to understand biological function of proteins. Template-based modeling, including protein threading and homology modeling, is a popular method for protein tertiary structure prediction. However, accurate template-query alignment and template selection are still very challenging, especially for the proteins with only distant homologs available. RESULTS: We propose a new template-based modelling method called ThreaderAI to improve protein tertiary structure prediction. ThreaderAI formulates the task of aligning query sequence with template as the classical pixel classification problem in computer vision and naturally applies deep residual neural network in prediction. ThreaderAI first employs deep learning to predict residue-residue aligning probability matrix by integrating sequence profile, predicted sequential structural features, and predicted residue-residue contacts, and then builds template-query alignment by applying a dynamic programming algorithm on the probability matrix. We evaluated our methods both in generating accurate template-query alignment and protein threading. Experimental results show that ThreaderAI outperforms currently popular template-based modelling methods HHpred, CNFpred, and the latest contact-assisted method CEthreader, especially on the proteins that do not have close homologs with known structures. In particular, in terms of alignment accuracy measured with TM-score, ThreaderAI outperforms HHpred, CNFpred, and CEthreader by 56, 13, and 11%, respectively, on template-query pairs at the similarity of fold level from SCOPe data. And on CASP13's TBM-hard data, ThreaderAI outperforms HHpred, CNFpred, and CEthreader by 16, 9 and 8% in terms of TM-score, respectively. CONCLUSIONS: These results demonstrate that with the help of deep learning, ThreaderAI can significantly improve the accuracy of template-based structure prediction, especially for distant-homology proteins.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Machine Learning in Bioinformatics",
+        "Enzyme Structure and Function",
+        "protein structure prediction",
+        "template-based modeling"
+      ],
+      "source_url": "https://doi.org/10.1186/s12864-020-07249-8",
+      "open_access_url": "https://bmcgenomics.biomedcentral.com/track/pdf/10.1186/s12864-020-07249-8",
+      "is_open_access": true,
+      "cited_by_count": 42,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3114047206",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3114047206",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:14.984550Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "RESULTS: We propose a new template-based modelling method called ThreaderAI to improve protein tertiary structure prediction.",
+            "fact": "RESULTS: We propose a new template-based modelling method called ThreaderAI to improve protein tertiary structure prediction.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "RESULTS: We propose a new template-based modelling method called ThreaderAI to improve protein tertiary structure prediction."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "In particular, in terms of alignment accuracy measured with TM-score, ThreaderAI outperforms HHpred, CNFpred, and CEthreader by 56, 13, and 11%, respectively, on template-query pairs at the similarity of fold level from SCOPe data.",
+            "fact": "In particular, in terms of alignment accuracy measured with TM-score, ThreaderAI outperforms HHpred, CNFpred, and CEthreader by 56, 13, and 11%, respectively, on template-query pairs at the similarity of fold level from SCOPe data.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In particular, in terms of alignment accuracy measured with TM-score, ThreaderAI outperforms HHpred, CNFpred, and CEthreader by 56, 13, and 11%, respectively, on template-query pairs at the similarity of fold level from SCOPe data."
+              }
+            ]
+          },
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Machine Learning in Bioinformatics",
+            "Enzyme Structure and Function",
+            "protein structure prediction",
+            "template-based modeling"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, accurate template-query alignment and template selection are still very challenging, especially for the proteins with only distant homologs available.",
+              "fact": "However, accurate template-query alignment and template selection are still very challenging, especially for the proteins with only distant homologs available.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, accurate template-query alignment and template selection are still very challenging, especially for the proteins with only distant homologs available."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2194775991",
+                "title": "Deep Residual Learning for Image Recognition",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.90",
+                "cited_by_count": 292680
+              },
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W2158714788",
+                "title": "Gapped BLAST and PSI-BLAST: a new generation of protein database search programs",
+                "year": 1997,
+                "url": "https://doi.org/10.1093/nar/25.17.3389",
+                "cited_by_count": 79668
+              },
+              {
+                "openalex_id": "W1903029394",
+                "title": "Fully convolutional networks for semantic segmentation",
+                "year": 2015,
+                "url": "https://doi.org/10.1109/cvpr.2015.7298965",
+                "cited_by_count": 45492
+              },
+              {
+                "openalex_id": "W2008708467",
+                "title": "Dictionary of protein secondary structure: Pattern recognition of hydrogen‐bonded and geometrical features",
+                "year": 1983,
+                "url": "https://doi.org/10.1002/bip.360221211",
+                "cited_by_count": 16791
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4388129865",
+                "title": "Deep Learning for Genomics: From Early Neural Nets to Modern Large Language Models",
+                "year": 2023,
+                "url": "https://doi.org/10.3390/ijms242115858",
+                "cited_by_count": 196
+              },
+              {
+                "openalex_id": "W4401209403",
+                "title": "AI-Driven Deep Learning Techniques in Protein Structure Prediction",
+                "year": 2024,
+                "url": "https://doi.org/10.3390/ijms25158426",
+                "cited_by_count": 174
+              },
+              {
+                "openalex_id": "W4385454156",
+                "title": "Advancements in small molecule drug design: A structural perspective",
+                "year": 2023,
+                "url": "https://doi.org/10.1016/j.drudis.2023.103730",
+                "cited_by_count": 137
+              },
+              {
+                "openalex_id": "W3213543645",
+                "title": "Graph neural network-based fault diagnosis: a review",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2111.08185",
+                "cited_by_count": 122
+              },
+              {
+                "openalex_id": "W4409112594",
+                "title": "Protein structure prediction via deep learning: an in-depth review",
+                "year": 2025,
+                "url": "https://doi.org/10.3389/fphar.2025.1498662",
+                "cited_by_count": 62
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Machine Learning in Bioinformatics; my abstract says: “CONCLUSIONS: These results demonstrate that with the help of deep learning, ThreaderAI can significantly improve the accuracy of template-based structure prediction, especially…”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Machine Learning in Bioinformatics"
+          },
+          {
+            "source": "abstract",
+            "quote": "CONCLUSIONS: These results demonstrate that with the help of deep learning, ThreaderAI can significantly improve the accuracy of template-based structure prediction, especially for distant-homology proteins."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W4318716433",
+      "openalex_id": "W4318716433",
+      "doi": "10.1016/j.sbi.2023.102529",
+      "title": "Deep learning for protein complex structure prediction",
+      "authors": [
+        {
+          "name": "Patrick Bryant",
+          "orcid": "https://orcid.org/0000-0003-3439-1866"
+        }
+      ],
+      "publication_year": 2023,
+      "venue": "Current Opinion in Structural Biology",
+      "abstract": "Recent developments in the structure prediction of protein complexes have resulted in accuracies rivalling experimental methods in many cases. The high accuracy is mainly observed in dimeric complexes and other problems such as protein disorder and predicting the structure of host-pathogen interactions remain. This review highlights the foundation for current accurate structure prediction of protein complexes and possible ways to address the remaining limitations.",
+      "topics": [
+        "Protein Structure and Dynamics",
+        "Enzyme Structure and Function",
+        "Machine Learning in Bioinformatics",
+        "protein complex structure prediction",
+        "deep learning"
+      ],
+      "source_url": "https://doi.org/10.1016/j.sbi.2023.102529",
+      "open_access_url": "https://doi.org/10.1016/j.sbi.2023.102529",
+      "is_open_access": true,
+      "cited_by_count": 54,
+      "work_type": "review",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W4318716433",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W4318716433",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:15.563485Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Recent developments in the structure prediction of protein complexes have resulted in accuracies rivalling experimental methods in many cases.",
+            "fact": "Recent developments in the structure prediction of protein complexes have resulted in accuracies rivalling experimental methods in many cases.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Recent developments in the structure prediction of protein complexes have resulted in accuracies rivalling experimental methods in many cases."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Protein Structure and Dynamics",
+            "Enzyme Structure and Function",
+            "Machine Learning in Bioinformatics",
+            "protein complex structure prediction",
+            "deep learning"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "This review highlights the foundation for current accurate structure prediction of protein complexes and possible ways to address the remaining limitations.",
+              "fact": "This review highlights the foundation for current accurate structure prediction of protein complexes and possible ways to address the remaining limitations.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "This review highlights the foundation for current accurate structure prediction of protein complexes and possible ways to address the remaining limitations."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W3177828909",
+                "title": "Highly accurate protein structure prediction with AlphaFold",
+                "year": 2021,
+                "url": "https://doi.org/10.1038/s41586-021-03819-2",
+                "cited_by_count": 51808
+              },
+              {
+                "openalex_id": "W3202105508",
+                "title": "Protein complex prediction with AlphaFold-Multimer",
+                "year": 2021,
+                "url": "https://doi.org/10.1101/2021.10.04.463034",
+                "cited_by_count": 4542
+              },
+              {
+                "openalex_id": "W3146944767",
+                "title": "Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences",
+                "year": 2021,
+                "url": "https://doi.org/10.1073/pnas.2016239118",
+                "cited_by_count": 4205
+              },
+              {
+                "openalex_id": "W3183475563",
+                "title": "Highly accurate protein structure prediction for the human proteome",
+                "year": 2021,
+                "url": "https://doi.org/10.1038/s41586-021-03828-1",
+                "cited_by_count": 3305
+              },
+              {
+                "openalex_id": "W2161151688",
+                "title": "Scoring function for automated assessment of protein structure template quality",
+                "year": 2004,
+                "url": "https://doi.org/10.1002/prot.20264",
+                "cited_by_count": 2792
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4386483965",
+                "title": "Revolutionizing Medicinal Chemistry: The Application of Artificial Intelligence (AI) in Early Drug Discovery",
+                "year": 2023,
+                "url": "https://doi.org/10.3390/ph16091259",
+                "cited_by_count": 249
+              },
+              {
+                "openalex_id": "W4396935885",
+                "title": "Iron-sulfur protein odyssey: exploring their cluster functional versatility and challenging identification",
+                "year": 2024,
+                "url": "https://doi.org/10.1093/mtomcs/mfae025",
+                "cited_by_count": 64
+              },
+              {
+                "openalex_id": "W4389455428",
+                "title": "High-Speed Atomic Force Microscopy for Filming Protein Molecules in Dynamic Action",
+                "year": 2023,
+                "url": "https://doi.org/10.1146/annurev-biophys-030722-113353",
+                "cited_by_count": 59
+              },
+              {
+                "openalex_id": "W4389887572",
+                "title": "Recent Advances and Challenges in Protein Structure Prediction",
+                "year": 2023,
+                "url": "https://doi.org/10.1021/acs.jcim.3c01324",
+                "cited_by_count": 51
+              },
+              {
+                "openalex_id": "W4387729537",
+                "title": "Challenges in bridging the gap between protein structure prediction and functional interpretation",
+                "year": 2023,
+                "url": "https://doi.org/10.1002/prot.26614",
+                "cited_by_count": 43
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Protein Structure and Dynamics, Enzyme Structure and Function; my abstract says: “Recent developments in the structure prediction of protein complexes have resulted in accuracies rivalling experimental methods in many cases.”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Protein Structure and Dynamics, Enzyme Structure and Function"
+          },
+          {
+            "source": "abstract",
+            "quote": "Recent developments in the structure prediction of protein complexes have resulted in accuracies rivalling experimental methods in many cases."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3184615727",
+      "openalex_id": "W3184615727",
+      "doi": "10.1093/bib/bbab540",
+      "title": "Protein–RNA interaction prediction with deep learning: structure matters",
+      "authors": [
+        {
+          "name": "Junkang Wei",
+          "orcid": "https://orcid.org/0000-0001-5666-2140"
+        },
+        {
+          "name": "Siyuan Chen",
+          "orcid": "https://orcid.org/0009-0001-8475-0305"
+        },
+        {
+          "name": "Licheng Zong",
+          "orcid": "https://orcid.org/0000-0001-5418-005X"
+        },
+        {
+          "name": "Xin Gao",
+          "orcid": "https://orcid.org/0000-0002-3367-3725"
+        },
+        {
+          "name": "Yu Li",
+          "orcid": "https://orcid.org/0000-0002-3664-6722"
+        }
+      ],
+      "publication_year": 2021,
+      "venue": "Briefings in Bioinformatics",
+      "abstract": "Protein-RNA interactions are of vital importance to a variety of cellular activities. Both experimental and computational techniques have been developed to study the interactions. Because of the limitation of the previous database, especially the lack of protein structure data, most of the existing computational methods rely heavily on the sequence data, with only a small portion of the methods utilizing the structural information. Recently, AlphaFold has revolutionized the entire protein and biology field. Foreseeably, the protein-RNA interaction prediction will also be promoted significantly in the upcoming years. In this work, we give a thorough review of this field, surveying both the binding site and binding preference prediction problems and covering the commonly used datasets, features and models. We also point out the potential challenges and opportunities in this field. This survey summarizes the development of the RNA-binding protein-RNA interaction field in the past and foresees its future development in the post-AlphaFold era.",
+      "topics": [
+        "RNA Research and Splicing",
+        "Machine Learning in Bioinformatics",
+        "RNA and protein synthesis mechanisms",
+        "protein-RNA interaction prediction",
+        "RNA-binding proteins"
+      ],
+      "source_url": "https://doi.org/10.1093/bib/bbab540",
+      "open_access_url": "https://academic.oup.com/bib/article-pdf/23/1/bbab540/42231707/bbab540.pdf",
+      "is_open_access": true,
+      "cited_by_count": 105,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3184615727",
+        "retrieved_at": "2026-11-23T15:59:07.917782+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:07.917782+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3184615727",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:16.036147Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this work, we give a thorough review of this field, surveying both the binding site and binding preference prediction problems and covering the commonly used datasets, features and models.",
+            "fact": "In this work, we give a thorough review of this field, surveying both the binding site and binding preference prediction problems and covering the commonly used datasets, features and models.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this work, we give a thorough review of this field, surveying both the binding site and binding preference prediction problems and covering the commonly used datasets, features and models."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "RNA Research and Splicing",
+            "Machine Learning in Bioinformatics",
+            "RNA and protein synthesis mechanisms",
+            "protein-RNA interaction prediction",
+            "RNA-binding proteins"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "Because of the limitation of the previous database, especially the lack of protein structure data, most of the existing computational methods rely heavily on the sequence data, with only a small portion of the methods utilizing the structural information.",
+              "fact": "Because of the limitation of the previous database, especially the lack of protein structure data, most of the existing computational methods rely heavily on the sequence data, with only a small portion of the methods utilizing the structural information.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Because of the limitation of the previous database, especially the lack of protein structure data, most of the existing computational methods rely heavily on the sequence data, with only a small portion of the methods utilizing the structural information."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2158714788",
+                "title": "Gapped BLAST and PSI-BLAST: a new generation of protein database search programs",
+                "year": 1997,
+                "url": "https://doi.org/10.1093/nar/25.17.3389",
+                "cited_by_count": 79668
+              },
+              {
+                "openalex_id": "W1959608418",
+                "title": "Auto-Encoding Variational Bayes",
+                "year": 2013,
+                "url": "https://doi.org/10.48550/arxiv.1312.6114",
+                "cited_by_count": 45017
+              },
+              {
+                "openalex_id": "W2008708467",
+                "title": "Dictionary of protein secondary structure: Pattern recognition of hydrogen‐bonded and geometrical features",
+                "year": 1983,
+                "url": "https://doi.org/10.1002/bip.360221211",
+                "cited_by_count": 16791
+              },
+              {
+                "openalex_id": "W1019830208",
+                "title": "Predicting the sequence specificities of DNA- and RNA-binding proteins by deep learning",
+                "year": 2015,
+                "url": "https://doi.org/10.1038/nbt.3300",
+                "cited_by_count": 3263
+              },
+              {
+                "openalex_id": "W2098571862",
+                "title": "RNAstructure: software for RNA secondary structure prediction and analysis",
+                "year": 2010,
+                "url": "https://doi.org/10.1186/1471-2105-11-129",
+                "cited_by_count": 2225
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4290546063",
+                "title": "Interpretable RNA Foundation Model from Unannotated Data for Highly Accurate RNA Structure and Function Predictions",
+                "year": 2022,
+                "url": "https://doi.org/10.1101/2022.08.06.503062",
+                "cited_by_count": 379
+              },
+              {
+                "openalex_id": "W4280501739",
+                "title": "Structural biology of CRISPR–Cas immunity and genome editing enzymes",
+                "year": 2022,
+                "url": "https://doi.org/10.1038/s41579-022-00739-4",
+                "cited_by_count": 202
+              },
+              {
+                "openalex_id": "W4392500218",
+                "title": "Prediction of protein–ligand binding affinity via deep learning models",
+                "year": 2024,
+                "url": "https://doi.org/10.1093/bib/bbae081",
+                "cited_by_count": 122
+              },
+              {
+                "openalex_id": "W4378349624",
+                "title": "Recent trends in RNA informatics: a review of machine learning and deep learning for RNA secondary structure prediction and RNA drug discovery",
+                "year": 2023,
+                "url": "https://doi.org/10.1093/bib/bbad186",
+                "cited_by_count": 121
+              },
+              {
+                "openalex_id": "W4387377472",
+                "title": "tRNA renovatio: Rebirth through fragmentation",
+                "year": 2023,
+                "url": "https://doi.org/10.1016/j.molcel.2023.09.016",
+                "cited_by_count": 116
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after protein, structure, prediction, deep — I'm literally into Machine Learning in Bioinformatics, RNA and protein synthesis mechanisms; my abstract says: “Because of the limitation of the previous database, especially the lack of protein structure data, most of the existing computational methods rely…”.",
+        "matched_terms": [
+          "protein",
+          "structure",
+          "prediction",
+          "deep",
+          "learning"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Machine Learning in Bioinformatics, RNA and protein synthesis mechanisms"
+          },
+          {
+            "source": "abstract",
+            "quote": "Because of the limitation of the previous database, especially the lack of protein structure data, most of the existing computational methods rely heavily on the sequence data, with only a small portion of the methods utilizing the structural information."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    }
+  ]
+}

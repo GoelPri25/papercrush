@@ -1,0 +1,67 @@
+{
+  "_note": "Hand-written example of the structured output the LLM is asked to return for a real paper. Used as a test fixture: every quote must verify against the real abstract.",
+  "about_me": {
+    "fact": "The paper proposes the Transformer, a sequence transduction architecture based solely on attention, without recurrence or convolutions.",
+    "persona_text": "Hi, I'm the Transformer! I ditched recurrence and convolutions entirely and run on attention alone. Simple architecture, big ambitions in sequence transduction.",
+    "evidence_quotes": [
+      "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely"
+    ]
+  },
+  "biggest_flex": {
+    "fact": "It reaches 28.4 BLEU on WMT 2014 English-to-German, more than 2 BLEU above the previous best results, including ensembles.",
+    "persona_text": "28.4 BLEU on WMT 2014 English-to-German, beating the previous best (ensembles included) by over 2 BLEU. Just saying.",
+    "evidence_quotes": [
+      "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU"
+    ]
+  },
+  "looking_for": [
+    {
+      "persona_text": "Machine translation projects that want quality without slow training.",
+      "is_hypothesis": false,
+      "evidence_quotes": [
+        "Experiments on two machine translation tasks show these models to be superior in quality"
+      ]
+    },
+    {
+      "persona_text": "Structured prediction like constituency parsing.",
+      "is_hypothesis": false,
+      "evidence_quotes": [
+        "applying it successfully to English constituency parsing"
+      ]
+    },
+    {
+      "persona_text": "Other sequence-to-sequence tasks such as summarisation (not tested in my abstract).",
+      "is_hypothesis": true,
+      "evidence_quotes": []
+    }
+  ],
+  "green_flags": [
+    {
+      "kind": "architectural",
+      "fact": "The architecture is more parallelizable than recurrent alternatives and trains in less time.",
+      "persona_text": "I'm built to parallelize, so training doesn't drag on.",
+      "evidence_quotes": [
+        "more parallelizable and requiring significantly less time to train"
+      ]
+    },
+    {
+      "kind": "experimental",
+      "fact": "A new single-model state-of-the-art BLEU of 41.8 on WMT 2014 English-to-French after 3.5 days of training on eight GPUs.",
+      "persona_text": "New single-model record on WMT 2014 English-to-French: 41.8 BLEU after only 3.5 days on eight GPUs.",
+      "evidence_quotes": [
+        "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs"
+      ]
+    }
+  ],
+  "red_flags": [
+    {
+      "origin": "ai_inferred",
+      "fact": "The abstract only reports results on machine translation and English constituency parsing.",
+      "persona_text": "My abstract only shows me on translation and parsing; other tasks are still a blind date.",
+      "evidence_quotes": [
+        "Experiments on two machine translation tasks",
+        "applying it successfully to English constituency parsing"
+      ]
+    }
+  ]
+}

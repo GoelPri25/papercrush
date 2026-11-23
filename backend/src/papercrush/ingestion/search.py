@@ -13,6 +13,7 @@ from papercrush.ingestion.dedupe import dedupe_papers
 from papercrush.ingestion.normalize import normalize_work
 from papercrush.ingestion.openalex import OpenAlexClient
 from papercrush.ingestion.repository import upsert_papers
+from papercrush.matching import explain_match
 from papercrush.models import SearchLog
 from papercrush.profiles.jobs import enqueue_profiles, latest_profiles
 from papercrush.schemas import PaperOut, SearchParams, SearchResponse
@@ -80,5 +81,12 @@ class SearchService:
             algorithm_version=ALGORITHM_VERSION,
             result_count=len(rows),
             source_total=page.total,
-            results=[PaperOut.from_row(r, profiles.get(r.id)) for r in rows],
+            results=[
+                PaperOut.from_row(
+                    r,
+                    profiles.get(r.id),
+                    explain_match(params.q, title=r.title, abstract=r.abstract, topics=r.topics),
+                )
+                for r in rows
+            ],
         )

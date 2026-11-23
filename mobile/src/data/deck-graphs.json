@@ -1,0 +1,3163 @@
+{
+  "kind": "offline_snapshot",
+  "notice": "Offline snapshot of REAL papers retrieved from OpenAlex. Metadata and links are unmodified; personalities were produced by the extractive generator (verbatim abstract sentences, no LLM) and the family tree comes from OpenAlex citations.",
+  "query": "graph neural networks",
+  "mode": "relevance",
+  "generated_at": "2026-11-23T15:59:19.056324+00:00",
+  "algorithm_version": "offline-snapshot-v1",
+  "result_count": 15,
+  "results": [
+    {
+      "id": "W2116341502",
+      "openalex_id": "W2116341502",
+      "doi": "10.1109/tnn.2008.2005605",
+      "title": "The Graph Neural Network Model",
+      "authors": [
+        {
+          "name": "Franco Scarselli",
+          "orcid": "https://orcid.org/0000-0003-1307-0772"
+        },
+        {
+          "name": "Marco Gori",
+          "orcid": "https://orcid.org/0000-0001-6337-5430"
+        },
+        {
+          "name": "Ah Chung Tsoi",
+          "orcid": "https://orcid.org/0000-0003-2904-7008"
+        },
+        {
+          "name": "Markus Hagenbuchner",
+          "orcid": "https://orcid.org/0000-0002-4884-753X"
+        },
+        {
+          "name": "Gabriele Monfardini",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2008,
+      "venue": "IEEE Transactions on Neural Networks",
+      "abstract": "Many underlying relationships among data in several areas of science and engineering, e.g., computer vision, molecular chemistry, molecular biology, pattern recognition, and data mining, can be represented in terms of graphs. In this paper, we propose a new neural network model, called graph neural network (GNN) model, that extends existing neural network methods for processing the data represented in graph domains. This GNN model, which can directly process most of the practically useful types of graphs, e.g., acyclic, cyclic, directed, and undirected, implements a function tau(G,n) is an element of IR(m) that maps a graph G and one of its nodes n into an m-dimensional Euclidean space. A supervised learning algorithm is derived to estimate the parameters of the proposed GNN model. The computational cost of the proposed algorithm is also considered. Some experimental results are shown to validate the proposed learning algorithm, and to demonstrate its generalization capabilities.",
+      "topics": [
+        "Advanced Graph Neural Networks",
+        "Graph Theory and Algorithms",
+        "Neural Networks and Applications",
+        "graph neural networks",
+        "graph-structured data"
+      ],
+      "source_url": "https://doi.org/10.1109/tnn.2008.2005605",
+      "open_access_url": null,
+      "is_open_access": false,
+      "cited_by_count": 12801,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2116341502",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2116341502",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:19.056379Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this paper, we propose a new neural network model, called graph neural network (GNN) model, that extends existing neural network methods for processing the data represented in graph domains.",
+            "fact": "In this paper, we propose a new neural network model, called graph neural network (GNN) model, that extends existing neural network methods for processing the data represented in graph domains.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this paper, we propose a new neural network model, called graph neural network (GNN) model, that extends existing neural network methods for processing the data represented in graph domains."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Advanced Graph Neural Networks",
+            "Graph Theory and Algorithms",
+            "Neural Networks and Applications",
+            "graph neural networks",
+            "graph-structured data"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "A supervised learning algorithm is derived to estimate the parameters of the proposed GNN model.",
+              "fact": "A supervised learning algorithm is derived to estimate the parameters of the proposed GNN model.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "A supervised learning algorithm is derived to estimate the parameters of the proposed GNN model."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W1554663460",
+                "title": "Neural networks for pattern recognition",
+                "year": 1994,
+                "url": "https://doi.org/10.5860/choice.31-5500",
+                "cited_by_count": 18813
+              },
+              {
+                "openalex_id": "W1594563152",
+                "title": "Real and Complex Analysis.",
+                "year": 1987,
+                "url": "https://doi.org/10.2307/2348852",
+                "cited_by_count": 10746
+              },
+              {
+                "openalex_id": "W26772505",
+                "title": "Lecture Notes in Artificial Intelligence",
+                "year": 1999,
+                "url": "https://openalex.org/W26772505",
+                "cited_by_count": 7462
+              },
+              {
+                "openalex_id": "W2002011878",
+                "title": "Neural networks: A comprehensive foundation",
+                "year": 1995,
+                "url": "https://doi.org/10.1016/0967-0661(95)90080-2",
+                "cited_by_count": 7291
+              },
+              {
+                "openalex_id": "W1479807131",
+                "title": "Semi-Supervised Learning",
+                "year": 2006,
+                "url": "https://doi.org/10.7551/mitpress/9780262033589.001.0001",
+                "cited_by_count": 5537
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2519887557",
+                "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1609.02907",
+                "cited_by_count": 42368
+              },
+              {
+                "openalex_id": "W2766453196",
+                "title": "Graph Attention Networks",
+                "year": 2017,
+                "url": "https://doi.org/10.17863/cam.48429",
+                "cited_by_count": 27956
+              },
+              {
+                "openalex_id": "W2624431344",
+                "title": "Inductive Representation Learning on Large Graphs",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.02216",
+                "cited_by_count": 24336
+              },
+              {
+                "openalex_id": "W2907492528",
+                "title": "A Comprehensive Survey on Graph Neural Networks",
+                "year": 2020,
+                "url": "https://doi.org/10.1109/tnnls.2020.2978386",
+                "cited_by_count": 15964
+              },
+              {
+                "openalex_id": "W2963091558",
+                "title": "Non-local Neural Networks",
+                "year": 2018,
+                "url": "https://doi.org/10.1109/cvpr.2018.00813",
+                "cited_by_count": 13385
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, Graph Theory and Algorithms; my abstract says: “In this paper, we propose a new neural network model, called graph neural network (GNN) model, that extends existing neural network methods…”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, Graph Theory and Algorithms"
+          },
+          {
+            "source": "abstract",
+            "quote": "In this paper, we propose a new neural network model, called graph neural network (GNN) model, that extends existing neural network methods for processing the data represented in graph domains."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2914721378",
+      "openalex_id": "W2914721378",
+      "doi": "10.1145/3308558.3313488",
+      "title": "Graph Neural Networks for Social Recommendation",
+      "authors": [
+        {
+          "name": "Wenqi Fan",
+          "orcid": "https://orcid.org/0000-0002-4049-1233"
+        },
+        {
+          "name": "Yao Ma",
+          "orcid": "https://orcid.org/0000-0002-4985-8724"
+        },
+        {
+          "name": "Qing Li",
+          "orcid": "https://orcid.org/0000-0003-3370-471X"
+        },
+        {
+          "name": "Yuan He",
+          "orcid": "https://orcid.org/0000-0001-8462-3907"
+        },
+        {
+          "name": "Eric Zhao",
+          "orcid": "https://orcid.org/0009-0000-4969-2376"
+        },
+        {
+          "name": "Jiliang Tang",
+          "orcid": "https://orcid.org/0000-0001-7125-3898"
+        },
+        {
+          "name": "Dawei Yin",
+          "orcid": "https://orcid.org/0000-0002-0684-6205"
+        }
+      ],
+      "publication_year": 2019,
+      "venue": "International World Wide Web Conference (WWW)",
+      "abstract": "In recent years, Graph Neural Networks (GNNs), which can naturally integrate node information and topological structure, have been demonstrated to be powerful in learning on graph data. These advantages of GNNs provide great potential to advance social recommendation since data in social recommender systems can be represented as user-user social graph and user-item graph; and learning latent factors of users and items is the key. However, building social recommender systems based on GNNs faces challenges. For example, the user-item graph encodes both interactions and their associated opinions; social relations have heterogeneous strengths; users involve in two graphs (e.g., the user-user social graph and the user-item graph). To address the three aforementioned challenges simultaneously, in this paper, we present a novel graph neural network framework (GraphRec) for social recommendations. In particular, we provide a principled approach to jointly capture interactions and opinions in the user-item graph and propose the framework GraphRec, which coherently models two graphs and heterogeneous strengths. Extensive experiments on two real-world datasets demonstrate the effectiveness of the proposed framework GraphRec.",
+      "topics": [
+        "Recommender Systems and Techniques",
+        "Advanced Graph Neural Networks",
+        "Complex Network Analysis Techniques",
+        "social recommendation",
+        "graph neural networks"
+      ],
+      "source_url": "https://doi.org/10.1145/3308558.3313488",
+      "open_access_url": "https://doi.org/10.1145/3308558.3313488",
+      "is_open_access": true,
+      "cited_by_count": 2821,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2914721378",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2914721378",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:19.612926Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "To address the three aforementioned challenges simultaneously, in this paper, we present a novel graph neural network framework (GraphRec) for social recommendations.",
+            "fact": "To address the three aforementioned challenges simultaneously, in this paper, we present a novel graph neural network framework (GraphRec) for social recommendations.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "To address the three aforementioned challenges simultaneously, in this paper, we present a novel graph neural network framework (GraphRec) for social recommendations."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Recommender Systems and Techniques",
+            "Advanced Graph Neural Networks",
+            "Complex Network Analysis Techniques",
+            "social recommendation",
+            "graph neural networks"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "In particular, we provide a principled approach to jointly capture interactions and opinions in the user-item graph and propose the framework GraphRec, which coherently models two graphs and heterogeneous strengths.",
+              "fact": "In particular, we provide a principled approach to jointly capture interactions and opinions in the user-item graph and propose the framework GraphRec, which coherently models two graphs and heterogeneous strengths.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "In particular, we provide a principled approach to jointly capture interactions and opinions in the user-item graph and propose the framework GraphRec, which coherently models two graphs and heterogeneous strengths."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [
+            {
+              "text": "However, building social recommender systems based on GNNs faces challenges.",
+              "fact": "However, building social recommender systems based on GNNs faces challenges.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, building social recommender systems based on GNNs faces challenges."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2095705004",
+                "title": "Dropout: a simple way to prevent neural networks from overfitting",
+                "year": 2014,
+                "url": "https://openalex.org/W2095705004",
+                "cited_by_count": 51959
+              },
+              {
+                "openalex_id": "W2519887557",
+                "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1609.02907",
+                "cited_by_count": 42368
+              },
+              {
+                "openalex_id": "W2624431344",
+                "title": "Inductive Representation Learning on Large Graphs",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.02216",
+                "cited_by_count": 24336
+              },
+              {
+                "openalex_id": "W2130354913",
+                "title": "Birds of a Feather: Homophily in Social Networks",
+                "year": 2001,
+                "url": "https://doi.org/10.1146/annurev.soc.27.1.415",
+                "cited_by_count": 22866
+              },
+              {
+                "openalex_id": "W2962756421",
+                "title": "node2vec: Scalable Feature Learning for Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.1145/2939672.2939754",
+                "cited_by_count": 14511
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3152893301",
+                "title": "Graph neural networks: A review of methods and applications",
+                "year": 2020,
+                "url": "https://doi.org/10.1016/j.aiopen.2021.01.001",
+                "cited_by_count": 9386
+              },
+              {
+                "openalex_id": "W3097300053",
+                "title": "Graph Neural Networks in Recommender Systems: A Survey",
+                "year": 2022,
+                "url": "https://doi.org/10.1145/3535101",
+                "cited_by_count": 2204
+              },
+              {
+                "openalex_id": "W4401857375",
+                "title": "A Survey on RAG Meeting LLMs: Towards Retrieval-Augmented Large Language Models",
+                "year": 2024,
+                "url": "https://doi.org/10.1145/3637528.3671470",
+                "cited_by_count": 2077
+              },
+              {
+                "openalex_id": "W3091993229",
+                "title": "A Survey on Knowledge Graph-Based Recommender Systems",
+                "year": 2020,
+                "url": "https://doi.org/10.1109/tkde.2020.3028705",
+                "cited_by_count": 1297
+              },
+              {
+                "openalex_id": "W4315977496",
+                "title": "A Survey of Graph Neural Networks for Recommender Systems: Challenges, Methods, and Directions",
+                "year": 2023,
+                "url": "https://doi.org/10.1145/3568022",
+                "cited_by_count": 1095
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, Complex Network Analysis Techniques; my abstract says: “In recent years, Graph Neural Networks (GNNs), which can naturally integrate node information and topological structure, have been demonstrated to be powerful…”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, Complex Network Analysis Techniques"
+          },
+          {
+            "source": "abstract",
+            "quote": "In recent years, Graph Neural Networks (GNNs), which can naturally integrate node information and topological structure, have been demonstrated to be powerful in learning on graph data."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3007332492",
+      "openalex_id": "W3007332492",
+      "doi": "10.48550/arxiv.2003.00982",
+      "title": "Benchmarking Graph Neural Networks",
+      "authors": [
+        {
+          "name": "Vijay Prakash Dwivedi",
+          "orcid": "https://orcid.org/0000-0003-1836-4323"
+        },
+        {
+          "name": "Chaitanya K. Joshi",
+          "orcid": "https://orcid.org/0000-0003-4722-1815"
+        },
+        {
+          "name": "Anh Tuan Luu",
+          "orcid": "https://orcid.org/0000-0001-6062-207X"
+        },
+        {
+          "name": "Thomas Laurent",
+          "orcid": "https://orcid.org/0000-0002-0953-774X"
+        },
+        {
+          "name": "Yoshua Bengio",
+          "orcid": "https://orcid.org/0000-0002-9322-3515"
+        },
+        {
+          "name": "Xavier Bresson",
+          "orcid": "https://orcid.org/0000-0002-7109-461X"
+        }
+      ],
+      "publication_year": 2020,
+      "venue": "arXiv (Cornell University)",
+      "abstract": "In the last few years, graph neural networks (GNNs) have become the standard toolkit for analyzing and learning from data on graphs. This emerging field has witnessed an extensive growth of promising techniques that have been applied with success to computer science, mathematics, biology, physics and chemistry. But for any successful field to become mainstream and reliable, benchmarks must be developed to quantify progress. This led us in March 2020 to release a benchmark framework that i) comprises of a diverse collection of mathematical and real-world graphs, ii) enables fair model comparison with the same parameter budget to identify key architectures, iii) has an open-source, easy-to-use and reproducible code infrastructure, and iv) is flexible for researchers to experiment with new theoretical ideas. As of December 2022, the GitHub repository has reached 2,000 stars and 380 forks, which demonstrates the utility of the proposed open-source framework through the wide usage by the GNN community. In this paper, we present an updated version of our benchmark with a concise presentation of the aforementioned framework characteristics, an additional medium-sized molecular dataset AQSOL, similar to the popular ZINC, but with a real-world measured chemical target, and discuss how this framework can be leveraged to explore new GNN designs and insights. As a proof of value of our benchmark, we study the case of graph positional encoding (PE) in GNNs, which was introduced with this benchmark and has since spurred interest of exploring more powerful PE for Transformers and GNNs in a robust experimental setting.",
+      "topics": [
+        "Advanced Graph Neural Networks",
+        "Computational Drug Discovery Methods",
+        "Graph Theory and Algorithms",
+        "graph neural networks",
+        "benchmarking framework"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.2003.00982",
+      "open_access_url": "https://arxiv.org/pdf/2003.00982",
+      "is_open_access": true,
+      "cited_by_count": 1065,
+      "work_type": "preprint",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3007332492",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3007332492",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:20.174052Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this paper, we present an updated version of our benchmark with a concise presentation of the aforementioned framework characteristics, an additional medium-sized molecular dataset AQSOL, similar to the popular ZINC, but with a real-world measured chemical target, and discuss…",
+            "fact": "In this paper, we present an updated version of our benchmark with a concise presentation of the aforementioned framework characteristics, an additional medium-sized molecular dataset AQSOL, similar to the popular ZINC, but with a real-world measured chemical target, and discuss how this framework can be leveraged to explore new GNN designs and insights.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this paper, we present an updated version of our benchmark with a concise presentation of the aforementioned framework characteristics, an additional medium-sized molecular dataset AQSOL, similar to the popular ZINC, but with a real-world measured chemical target, and discuss how this framework can be leveraged to explore new GNN designs and insights."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Advanced Graph Neural Networks",
+            "Computational Drug Discovery Methods",
+            "Graph Theory and Algorithms",
+            "graph neural networks",
+            "benchmarking framework"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "As of December 2022, the GitHub repository has reached 2,000 stars and 380 forks, which demonstrates the utility of the proposed open-source framework through the wide usage by the GNN community.",
+              "fact": "As of December 2022, the GitHub repository has reached 2,000 stars and 380 forks, which demonstrates the utility of the proposed open-source framework through the wide usage by the GNN community.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "As of December 2022, the GitHub repository has reached 2,000 stars and 380 forks, which demonstrates the utility of the proposed open-source framework through the wide usage by the GNN community."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2194775991",
+                "title": "Deep Residual Learning for Image Recognition",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.90",
+                "cited_by_count": 292680
+              },
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W1522301498",
+                "title": "Adam: A Method for Stochastic Optimization",
+                "year": 2014,
+                "url": "https://doi.org/10.48550/arxiv.1412.6980",
+                "cited_by_count": 123922
+              },
+              {
+                "openalex_id": "W2163605009",
+                "title": "ImageNet classification with deep convolutional neural networks",
+                "year": 2017,
+                "url": "https://doi.org/10.1145/3065386",
+                "cited_by_count": 118527
+              },
+              {
+                "openalex_id": "W2108598243",
+                "title": "ImageNet: A large-scale hierarchical image database",
+                "year": 2009,
+                "url": "https://doi.org/10.1109/cvpr.2009.5206848",
+                "cited_by_count": 87811
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3152893301",
+                "title": "Graph neural networks: A review of methods and applications",
+                "year": 2020,
+                "url": "https://doi.org/10.1016/j.aiopen.2021.01.001",
+                "cited_by_count": 9386
+              },
+              {
+                "openalex_id": "W3021975806",
+                "title": "Open Graph Benchmark: Datasets for Machine Learning on Graphs",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2005.00687",
+                "cited_by_count": 4262
+              },
+              {
+                "openalex_id": "W3102419180",
+                "title": "Graph Contrastive Learning with Augmentations",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2010.13902",
+                "cited_by_count": 3271
+              },
+              {
+                "openalex_id": "W3171970564",
+                "title": "How Attentive are Graph Attention Networks?",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2105.14491",
+                "cited_by_count": 2334
+              },
+              {
+                "openalex_id": "W7133244177",
+                "title": "Recipe for a General, Powerful, Scalable Graph Transformer",
+                "year": 2022,
+                "url": "https://doi.org/10.52202/068431-1054",
+                "cited_by_count": 1461
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, Graph Theory and Algorithms; my abstract says: “In the last few years, graph neural networks (GNNs) have become the standard toolkit for analyzing and learning from data on graphs.”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, Graph Theory and Algorithms"
+          },
+          {
+            "source": "abstract",
+            "quote": "In the last few years, graph neural networks (GNNs) have become the standard toolkit for analyzing and learning from data on graphs."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3042770487",
+      "openalex_id": "W3042770487",
+      "doi": "10.1145/3394486.3403076",
+      "title": "Towards Deeper Graph Neural Networks",
+      "authors": [
+        {
+          "name": "Meng Liu",
+          "orcid": "https://orcid.org/0000-0002-9420-3874"
+        },
+        {
+          "name": "Hongyang Gao",
+          "orcid": "https://orcid.org/0000-0002-9020-9080"
+        },
+        {
+          "name": "Shuiwang Ji",
+          "orcid": "https://orcid.org/0000-0002-4205-4563"
+        }
+      ],
+      "publication_year": 2020,
+      "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+      "abstract": "Graph neural networks have shown significant success in the field of graph representation learning. Graph convolutions perform neighborhood aggregation and represent one of the most important graph operations. Nevertheless, one layer of these neighborhood aggregation methods only consider immediate neighbors, and the performance decreases when going deeper to enable larger receptive fields. Several recent studies attribute this performance deterioration to the over-smoothing issue, which states that repeated propagation makes node representations of different classes indistinguishable. In this work, we study this observation systematically and develop new insights towards deeper graph neural networks. First, we provide a systematical analysis on this issue and argue that the key factor compromising the performance significantly is the entanglement of representation transformation and propagation in current graph convolution operations. After decoupling these two operations, deeper graph neural networks can be used to learn graph node representations from larger receptive fields. We further provide a theoretical analysis of the above observation when building very deep models, which can serve as a rigorous and gentle description of the over-smoothing issue. Based on our theoretical and empirical analysis, we propose Deep Adaptive Graph Neural Network (DAGNN) to adaptively incorporate information from large receptive fields. A set of experiments on citation, co-authorship, and co-purchase datasets have confirmed our analysis and insights and demonstrated the superiority of our proposed methods.",
+      "topics": [
+        "Advanced Graph Neural Networks",
+        "Graph Theory and Algorithms",
+        "Complex Network Analysis Techniques",
+        "graph neural networks",
+        "over-smoothing"
+      ],
+      "source_url": "https://doi.org/10.1145/3394486.3403076",
+      "open_access_url": "https://arxiv.org/pdf/2007.09296",
+      "is_open_access": true,
+      "cited_by_count": 798,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3042770487",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3042770487",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:20.869430Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this work, we study this observation systematically and develop new insights towards deeper graph neural networks.",
+            "fact": "In this work, we study this observation systematically and develop new insights towards deeper graph neural networks.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this work, we study this observation systematically and develop new insights towards deeper graph neural networks."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Advanced Graph Neural Networks",
+            "Graph Theory and Algorithms",
+            "Complex Network Analysis Techniques",
+            "graph neural networks",
+            "over-smoothing"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "Based on our theoretical and empirical analysis, we propose Deep Adaptive Graph Neural Network (DAGNN) to adaptively incorporate information from large receptive fields.",
+              "fact": "Based on our theoretical and empirical analysis, we propose Deep Adaptive Graph Neural Network (DAGNN) to adaptively incorporate information from large receptive fields.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Based on our theoretical and empirical analysis, we propose Deep Adaptive Graph Neural Network (DAGNN) to adaptively incorporate information from large receptive fields."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2187089797",
+                "title": "Visualizing Data using t-SNE",
+                "year": 2008,
+                "url": "https://openalex.org/W2187089797",
+                "cited_by_count": 61609
+              },
+              {
+                "openalex_id": "W2519887557",
+                "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1609.02907",
+                "cited_by_count": 42368
+              },
+              {
+                "openalex_id": "W2137983211",
+                "title": "Multilayer feedforward networks are universal approximators",
+                "year": 1989,
+                "url": "https://doi.org/10.1016/0893-6080(89)90020-8",
+                "cited_by_count": 28857
+              },
+              {
+                "openalex_id": "W2766453196",
+                "title": "Graph Attention Networks",
+                "year": 2017,
+                "url": "https://doi.org/10.17863/cam.48429",
+                "cited_by_count": 27956
+              },
+              {
+                "openalex_id": "W2624431344",
+                "title": "Inductive Representation Learning on Large Graphs",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.02216",
+                "cited_by_count": 24336
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3102419180",
+                "title": "Graph Contrastive Learning with Augmentations",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2010.13902",
+                "cited_by_count": 3271
+              },
+              {
+                "openalex_id": "W3097300053",
+                "title": "Graph Neural Networks in Recommender Systems: A Survey",
+                "year": 2022,
+                "url": "https://doi.org/10.1145/3535101",
+                "cited_by_count": 2204
+              },
+              {
+                "openalex_id": "W3187966659",
+                "title": "Masked Label Prediction: Unified Message Passing Model for Semi-Supervised Classification",
+                "year": 2021,
+                "url": "https://doi.org/10.24963/ijcai.2021/214",
+                "cited_by_count": 1459
+              },
+              {
+                "openalex_id": "W3116637551",
+                "title": "Explainability in Graph Neural Networks: A Taxonomic Survey",
+                "year": 2022,
+                "url": "https://doi.org/10.1109/tpami.2022.3204236",
+                "cited_by_count": 1155
+              },
+              {
+                "openalex_id": "W3168547639",
+                "title": "Graph Transformer Networks: Learning meta-path graphs to improve GNNs",
+                "year": 2022,
+                "url": "https://doi.org/10.1016/j.neunet.2022.05.026",
+                "cited_by_count": 913
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, Graph Theory and Algorithms; my abstract says: “Graph neural networks have shown significant success in the field of graph representation learning.”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, Graph Theory and Algorithms"
+          },
+          {
+            "source": "abstract",
+            "quote": "Graph neural networks have shown significant success in the field of graph representation learning."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2900470550",
+      "openalex_id": "W2900470550",
+      "doi": "10.48550/arxiv.1811.05868",
+      "title": "Pitfalls of Graph Neural Network Evaluation",
+      "authors": [
+        {
+          "name": "Oleksandr Shchur",
+          "orcid": "https://orcid.org/0000-0001-7627-5295"
+        },
+        {
+          "name": "Maximilian Mumme",
+          "orcid": null
+        },
+        {
+          "name": "Aleksandar Bojchevski",
+          "orcid": null
+        },
+        {
+          "name": "Stephan Günnemann",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2018,
+      "venue": "arXiv (Cornell University)",
+      "abstract": "Semi-supervised node classification in graphs is a fundamental problem in graph mining, and the recently proposed graph neural networks (GNNs) have achieved unparalleled results on this task. Due to their massive success, GNNs have attracted a lot of attention, and many novel architectures have been put forward. In this paper we show that existing evaluation strategies for GNN models have serious shortcomings. We show that using the same train/validation/test splits of the same datasets, as well as making significant changes to the training procedure (e.g. early stopping criteria) precludes a fair comparison of different architectures. We perform a thorough empirical evaluation of four prominent GNN models and show that considering different splits of the data leads to dramatically different rankings of models. Even more importantly, our findings suggest that simpler GNN architectures are able to outperform the more sophisticated ones if the hyperparameters and the training procedure are tuned fairly for all models.",
+      "topics": [
+        "Advanced Graph Neural Networks",
+        "Graph Theory and Algorithms",
+        "Complex Network Analysis Techniques",
+        "graph neural networks",
+        "semi-supervised node classification"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.1811.05868",
+      "open_access_url": "https://arxiv.org/pdf/1811.05868",
+      "is_open_access": true,
+      "cited_by_count": 2229,
+      "work_type": "preprint",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2900470550",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2900470550",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:21.354705Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this paper we show that existing evaluation strategies for GNN models have serious shortcomings.",
+            "fact": "In this paper we show that existing evaluation strategies for GNN models have serious shortcomings.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this paper we show that existing evaluation strategies for GNN models have serious shortcomings."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Semi-supervised node classification in graphs is a fundamental problem in graph mining, and the recently proposed graph neural networks (GNNs) have achieved unparalleled results on this task.",
+            "fact": "Semi-supervised node classification in graphs is a fundamental problem in graph mining, and the recently proposed graph neural networks (GNNs) have achieved unparalleled results on this task.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Semi-supervised node classification in graphs is a fundamental problem in graph mining, and the recently proposed graph neural networks (GNNs) have achieved unparalleled results on this task."
+              }
+            ]
+          },
+          "interests": [
+            "Advanced Graph Neural Networks",
+            "Graph Theory and Algorithms",
+            "Complex Network Analysis Techniques",
+            "graph neural networks",
+            "semi-supervised node classification"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "We show that using the same train/validation/test splits of the same datasets, as well as making significant changes to the training procedure (e.g. early stopping criteria) precludes a fair comparison of different architectures.",
+              "fact": "We show that using the same train/validation/test splits of the same datasets, as well as making significant changes to the training procedure (e.g. early stopping criteria) precludes a fair comparison of different architectures.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "We show that using the same train/validation/test splits of the same datasets, as well as making significant changes to the training procedure (e.g. early stopping criteria) precludes a fair comparison of different architectures."
+                }
+              ],
+              "kind": "architectural"
+            },
+            {
+              "text": "Even more importantly, our findings suggest that simpler GNN architectures are able to outperform the more sophisticated ones if the hyperparameters and the training procedure are tuned fairly for all models.",
+              "fact": "Even more importantly, our findings suggest that simpler GNN architectures are able to outperform the more sophisticated ones if the hyperparameters and the training procedure are tuned fairly for all models.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Even more importantly, our findings suggest that simpler GNN architectures are able to outperform the more sophisticated ones if the hyperparameters and the training procedure are tuned fairly for all models."
+                }
+              ],
+              "kind": "experimental"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2964121744",
+                "title": "Adam: A Method for Stochastic Optimization",
+                "year": 2015,
+                "url": "https://doi.org/10.48550/arxiv.1412.6980",
+                "cited_by_count": 140919
+              },
+              {
+                "openalex_id": "W2519887557",
+                "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1609.02907",
+                "cited_by_count": 42368
+              },
+              {
+                "openalex_id": "W2766453196",
+                "title": "Graph Attention Networks",
+                "year": 2017,
+                "url": "https://doi.org/10.17863/cam.48429",
+                "cited_by_count": 27956
+              },
+              {
+                "openalex_id": "W1480376833",
+                "title": "The Elements of Statistical Learning",
+                "year": 2001,
+                "url": "https://doi.org/10.1007/978-0-387-21606-5",
+                "cited_by_count": 27579
+              },
+              {
+                "openalex_id": "W1533861849",
+                "title": "Understanding the difficulty of training deep feedforward neural networks",
+                "year": 2010,
+                "url": "https://openalex.org/W1533861849",
+                "cited_by_count": 24638
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2907492528",
+                "title": "A Comprehensive Survey on Graph Neural Networks",
+                "year": 2020,
+                "url": "https://doi.org/10.1109/tnnls.2020.2978386",
+                "cited_by_count": 15964
+              },
+              {
+                "openalex_id": "W3152893301",
+                "title": "Graph neural networks: A review of methods and applications",
+                "year": 2020,
+                "url": "https://doi.org/10.1016/j.aiopen.2021.01.001",
+                "cited_by_count": 9386
+              },
+              {
+                "openalex_id": "W2918342466",
+                "title": "Fast Graph Representation Learning with PyTorch Geometric",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1903.02428",
+                "cited_by_count": 6505
+              },
+              {
+                "openalex_id": "W3021975806",
+                "title": "Open Graph Benchmark: Datasets for Machine Learning on Graphs",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2005.00687",
+                "cited_by_count": 4262
+              },
+              {
+                "openalex_id": "W3011667710",
+                "title": "Deep Learning on Graphs: A Survey",
+                "year": 2020,
+                "url": "https://doi.org/10.1109/tkde.2020.2981333",
+                "cited_by_count": 2126
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, Graph Theory and Algorithms; my abstract says: “Semi-supervised node classification in graphs is a fundamental problem in graph mining, and the recently proposed graph neural networks (GNNs) have achieved…”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, Graph Theory and Algorithms"
+          },
+          {
+            "source": "abstract",
+            "quote": "Semi-supervised node classification in graphs is a fundamental problem in graph mining, and the recently proposed graph neural networks (GNNs) have achieved unparalleled results on this task."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2907492528",
+      "openalex_id": "W2907492528",
+      "doi": "10.1109/tnnls.2020.2978386",
+      "title": "A Comprehensive Survey on Graph Neural Networks",
+      "authors": [
+        {
+          "name": "Zonghan Wu",
+          "orcid": "https://orcid.org/0000-0003-4450-7738"
+        },
+        {
+          "name": "Shirui Pan",
+          "orcid": "https://orcid.org/0000-0003-0794-527X"
+        },
+        {
+          "name": "Fengwen Chen",
+          "orcid": null
+        },
+        {
+          "name": "Guodong Long",
+          "orcid": "https://orcid.org/0000-0003-3740-9515"
+        },
+        {
+          "name": "Chengqi Zhang",
+          "orcid": "https://orcid.org/0000-0001-5715-7154"
+        },
+        {
+          "name": "Philip S. Yu",
+          "orcid": "https://orcid.org/0000-0002-3491-5968"
+        }
+      ],
+      "publication_year": 2020,
+      "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+      "abstract": "Deep learning has revolutionized many machine learning tasks in recent years, ranging from image classification and video processing to speech recognition and natural language understanding. The data in these tasks are typically represented in the Euclidean space. However, there is an increasing number of applications, where data are generated from non-Euclidean domains and are represented as graphs with complex relationships and interdependency between objects. The complexity of graph data has imposed significant challenges on the existing machine learning algorithms. Recently, many studies on extending deep learning approaches for graph data have emerged. In this article, we provide a comprehensive overview of graph neural networks (GNNs) in data mining and machine learning fields. We propose a new taxonomy to divide the state-of-the-art GNNs into four categories, namely, recurrent GNNs, convolutional GNNs, graph autoencoders, and spatial-temporal GNNs. We further discuss the applications of GNNs across various domains and summarize the open-source codes, benchmark data sets, and model evaluation of GNNs. Finally, we propose potential research directions in this rapidly growing field.",
+      "topics": [
+        "Advanced Graph Neural Networks",
+        "Graph Theory and Algorithms",
+        "Recommender Systems and Techniques",
+        "graph neural networks",
+        "graph data"
+      ],
+      "source_url": "https://doi.org/10.1109/tnnls.2020.2978386",
+      "open_access_url": "https://arxiv.org/pdf/1901.00596",
+      "is_open_access": true,
+      "cited_by_count": 15964,
+      "work_type": "review",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2907492528",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2907492528",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:21.810799Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "We propose a new taxonomy to divide the state-of-the-art GNNs into four categories, namely, recurrent GNNs, convolutional GNNs, graph autoencoders, and spatial-temporal GNNs.",
+            "fact": "We propose a new taxonomy to divide the state-of-the-art GNNs into four categories, namely, recurrent GNNs, convolutional GNNs, graph autoencoders, and spatial-temporal GNNs.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We propose a new taxonomy to divide the state-of-the-art GNNs into four categories, namely, recurrent GNNs, convolutional GNNs, graph autoencoders, and spatial-temporal GNNs."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Advanced Graph Neural Networks",
+            "Graph Theory and Algorithms",
+            "Recommender Systems and Techniques",
+            "graph neural networks",
+            "graph data"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, there is an increasing number of applications, where data are generated from non-Euclidean domains and are represented as graphs with complex relationships and interdependency between objects.",
+              "fact": "However, there is an increasing number of applications, where data are generated from non-Euclidean domains and are represented as graphs with complex relationships and interdependency between objects.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, there is an increasing number of applications, where data are generated from non-Euclidean domains and are represented as graphs with complex relationships and interdependency between objects."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2194775991",
+                "title": "Deep Residual Learning for Image Recognition",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.90",
+                "cited_by_count": 292680
+              },
+              {
+                "openalex_id": "W2064675550",
+                "title": "Long Short-Term Memory",
+                "year": 1997,
+                "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+                "cited_by_count": 134075
+              },
+              {
+                "openalex_id": "W639708223",
+                "title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/tpami.2016.2577031",
+                "cited_by_count": 80979
+              },
+              {
+                "openalex_id": "W2112796928",
+                "title": "Gradient-based learning applied to document recognition",
+                "year": 1998,
+                "url": "https://doi.org/10.1109/5.726791",
+                "cited_by_count": 73756
+              },
+              {
+                "openalex_id": "W1483870316",
+                "title": "You Only Look Once: Unified, Real-Time Object Detection",
+                "year": 2016,
+                "url": "https://doi.org/10.1109/cvpr.2016.91",
+                "cited_by_count": 67693
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3152893301",
+                "title": "Graph neural networks: A review of methods and applications",
+                "year": 2020,
+                "url": "https://doi.org/10.1016/j.aiopen.2021.01.001",
+                "cited_by_count": 9386
+              },
+              {
+                "openalex_id": "W2965341826",
+                "title": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling",
+                "year": 2019,
+                "url": "https://doi.org/10.24963/ijcai.2019/264",
+                "cited_by_count": 4612
+              },
+              {
+                "openalex_id": "W2916106175",
+                "title": "Simplifying Graph Convolutional Networks",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1902.07153",
+                "cited_by_count": 4369
+              },
+              {
+                "openalex_id": "W3010336026",
+                "title": "Knowledge Graphs",
+                "year": 2021,
+                "url": "https://doi.org/10.1145/3447772",
+                "cited_by_count": 3841
+              },
+              {
+                "openalex_id": "W4365512576",
+                "title": "ChatGPT: A comprehensive review on background, applications, key challenges, bias, ethics, limitations and future scope",
+                "year": 2023,
+                "url": "https://doi.org/10.1016/j.iotcps.2023.04.003",
+                "cited_by_count": 3592
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, Graph Theory and Algorithms; my abstract says: “In this article, we provide a comprehensive overview of graph neural networks (GNNs) in data mining and machine learning fields.”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, Graph Theory and Algorithms"
+          },
+          {
+            "source": "abstract",
+            "quote": "In this article, we provide a comprehensive overview of graph neural networks (GNNs) in data mining and machine learning fields."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2970726356",
+      "openalex_id": "W2970726356",
+      "doi": "10.48550/arxiv.1910.12892",
+      "title": "Hyperbolic Graph Neural Networks",
+      "authors": [
+        {
+          "name": "Qi Liu",
+          "orcid": "https://orcid.org/0000-0001-5378-6404"
+        },
+        {
+          "name": "Maximilian Nickel",
+          "orcid": "https://orcid.org/0000-0001-5006-0827"
+        },
+        {
+          "name": "Douwe Kiela",
+          "orcid": null
+        }
+      ],
+      "publication_year": 2019,
+      "venue": "neural information processing systems",
+      "abstract": "Learning from graph-structured data is an important task in machine learning and artificial intelligence, for which Graph Neural Networks (GNNs) have shown great promise. Motivated by recent advances in geometric representation learning, we propose a novel GNN architecture for learning representations on Riemannian manifolds with differentiable exponential and logarithmic maps. We develop a scalable algorithm for modeling the structural properties of graphs, comparing Euclidean and hyperbolic geometry. In our experiments, we show that hyperbolic GNNs can lead to substantial improvements on various benchmark datasets.",
+      "topics": [
+        "Advanced Graph Neural Networks",
+        "Topological and Geometric Data Analysis",
+        "Neural Networks and Applications",
+        "hyperbolic graph neural networks",
+        "graph neural networks"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.1910.12892",
+      "open_access_url": "https://proceedings.neurips.cc/paper_files/paper/2019/file/103303dd56a731e377d01f6a37badae3-Paper.pdf",
+      "is_open_access": true,
+      "cited_by_count": 351,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2970726356",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2970726356",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:22.308713Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Motivated by recent advances in geometric representation learning, we propose a novel GNN architecture for learning representations on Riemannian manifolds with differentiable exponential and logarithmic maps.",
+            "fact": "Motivated by recent advances in geometric representation learning, we propose a novel GNN architecture for learning representations on Riemannian manifolds with differentiable exponential and logarithmic maps.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Motivated by recent advances in geometric representation learning, we propose a novel GNN architecture for learning representations on Riemannian manifolds with differentiable exponential and logarithmic maps."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "In our experiments, we show that hyperbolic GNNs can lead to substantial improvements on various benchmark datasets.",
+            "fact": "In our experiments, we show that hyperbolic GNNs can lead to substantial improvements on various benchmark datasets.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In our experiments, we show that hyperbolic GNNs can lead to substantial improvements on various benchmark datasets."
+              }
+            ]
+          },
+          "interests": [
+            "Advanced Graph Neural Networks",
+            "Topological and Geometric Data Analysis",
+            "Neural Networks and Applications",
+            "hyperbolic graph neural networks",
+            "graph neural networks"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "We develop a scalable algorithm for modeling the structural properties of graphs, comparing Euclidean and hyperbolic geometry.",
+              "fact": "We develop a scalable algorithm for modeling the structural properties of graphs, comparing Euclidean and hyperbolic geometry.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "We develop a scalable algorithm for modeling the structural properties of graphs, comparing Euclidean and hyperbolic geometry."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2112090702",
+                "title": "Collective dynamics of ‘small-world’ networks",
+                "year": 1998,
+                "url": "https://doi.org/10.1038/30918",
+                "cited_by_count": 49767
+              },
+              {
+                "openalex_id": "W2519887557",
+                "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1609.02907",
+                "cited_by_count": 42368
+              },
+              {
+                "openalex_id": "W2008620264",
+                "title": "Emergence of Scaling in Random Networks",
+                "year": 1999,
+                "url": "https://doi.org/10.1126/science.286.5439.509",
+                "cited_by_count": 41767
+              },
+              {
+                "openalex_id": "W2157331557",
+                "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+                "year": 2014,
+                "url": "https://doi.org/10.3115/v1/d14-1179",
+                "cited_by_count": 30665
+              },
+              {
+                "openalex_id": "W2766453196",
+                "title": "Graph Attention Networks",
+                "year": 2017,
+                "url": "https://doi.org/10.17863/cam.48429",
+                "cited_by_count": 27956
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W2970757764",
+                "title": "Hyperbolic Graph Convolutional Neural Networks",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1910.12933",
+                "cited_by_count": 982
+              },
+              {
+                "openalex_id": "W3108202858",
+                "title": "A Survey on Heterogeneous Graph Embedding: Methods, Techniques, Applications and Sources",
+                "year": 2022,
+                "url": "https://doi.org/10.1109/tbdata.2022.3177455",
+                "cited_by_count": 600
+              },
+              {
+                "openalex_id": "W3023009950",
+                "title": "Low-Dimensional Hyperbolic Knowledge Graph Embeddings",
+                "year": 2020,
+                "url": "https://doi.org/10.18653/v1/2020.acl-main.617",
+                "cited_by_count": 525
+              },
+              {
+                "openalex_id": "W3215707055",
+                "title": "Understanding over-squashing and bottlenecks on graphs via curvature",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2111.14522",
+                "cited_by_count": 498
+              },
+              {
+                "openalex_id": "W4205175531",
+                "title": "Hyperbolic Deep Neural Networks: A Survey",
+                "year": 2021,
+                "url": "https://doi.org/10.1109/tpami.2021.3136921",
+                "cited_by_count": 376
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, Neural Networks and Applications; my abstract says: “Learning from graph-structured data is an important task in machine learning and artificial intelligence, for which Graph Neural Networks (GNNs) have shown…”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, Neural Networks and Applications"
+          },
+          {
+            "source": "abstract",
+            "quote": "Learning from graph-structured data is an important task in machine learning and artificial intelligence, for which Graph Neural Networks (GNNs) have shown great promise."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3045164669",
+      "openalex_id": "W3045164669",
+      "doi": "10.1088/2632-2153/abbf9a",
+      "title": "Graph neural networks in particle physics",
+      "authors": [
+        {
+          "name": "Jonathan Shlomi",
+          "orcid": "https://orcid.org/0000-0002-2628-3470"
+        },
+        {
+          "name": "Peter Battaglia",
+          "orcid": "https://orcid.org/0000-0003-3622-7111"
+        },
+        {
+          "name": "Jean-Roch Vlimant",
+          "orcid": "https://orcid.org/0000-0002-9705-101X"
+        }
+      ],
+      "publication_year": 2021,
+      "venue": "Machine Learning Science and Technology",
+      "abstract": "Particle physics is a branch of science aiming at discovering the fundamental laws of matter and forces. Graph neural networks are trainable functions which operate on graphs—sets of elements and their pairwise relations—and are a central method within the broader field of geometric deep learning. They are very expressive and have demonstrated superior performance to other classical deep learning approaches in a variety of domains. The data in particle physics are often represented by sets and graphs and as such, graph neural networks offer key advantages. Here we review various applications of graph neural networks in particle physics, including different graph constructions, model architectures and learning objectives, as well as key open problems in particle physics for which graph neural networks are promising.",
+      "topics": [
+        "Particle physics theoretical and experimental studies",
+        "Advanced Graph Neural Networks",
+        "Particle Detector Development and Performance",
+        "graph neural networks",
+        "particle physics"
+      ],
+      "source_url": "https://doi.org/10.1088/2632-2153/abbf9a",
+      "open_access_url": "https://iopscience.iop.org/article/10.1088/2632-2153/abbf9a/pdf",
+      "is_open_access": true,
+      "cited_by_count": 461,
+      "work_type": "article",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3045164669",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3045164669",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:22.863200Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Particle physics is a branch of science aiming at discovering the fundamental laws of matter and forces.",
+            "fact": "Particle physics is a branch of science aiming at discovering the fundamental laws of matter and forces.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Particle physics is a branch of science aiming at discovering the fundamental laws of matter and forces."
+              }
+            ]
+          },
+          "biggest_flex": null,
+          "interests": [
+            "Particle physics theoretical and experimental studies",
+            "Advanced Graph Neural Networks",
+            "Particle Detector Development and Performance",
+            "graph neural networks",
+            "particle physics"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W2064675550",
+                "title": "Long Short-Term Memory",
+                "year": 1997,
+                "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+                "cited_by_count": 134075
+              },
+              {
+                "openalex_id": "W2519887557",
+                "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1609.02907",
+                "cited_by_count": 42368
+              },
+              {
+                "openalex_id": "W2157331557",
+                "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+                "year": 2014,
+                "url": "https://doi.org/10.3115/v1/d14-1179",
+                "cited_by_count": 30665
+              },
+              {
+                "openalex_id": "W2766453196",
+                "title": "Graph Attention Networks",
+                "year": 2017,
+                "url": "https://doi.org/10.17863/cam.48429",
+                "cited_by_count": 27956
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3157286395",
+                "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2104.13478",
+                "cited_by_count": 2636
+              },
+              {
+                "openalex_id": "W4353007232",
+                "title": "A Survey on Oversmoothing in Graph Neural Networks",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2303.10993",
+                "cited_by_count": 680
+              },
+              {
+                "openalex_id": "W3215707055",
+                "title": "Understanding over-squashing and bottlenecks on graphs via curvature",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2111.14522",
+                "cited_by_count": 498
+              },
+              {
+                "openalex_id": "W3160021293",
+                "title": "Utilizing graph machine learning within drug discovery and development",
+                "year": 2021,
+                "url": "https://doi.org/10.1093/bib/bbab159",
+                "cited_by_count": 466
+              },
+              {
+                "openalex_id": "W4362640737",
+                "title": "Signal propagation in complex networks",
+                "year": 2023,
+                "url": "https://doi.org/10.1016/j.physrep.2023.03.005",
+                "cited_by_count": 416
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, graph neural networks; my abstract says: “Graph neural networks are trainable functions which operate on graphs—sets of elements and their pairwise relations—and are a central method within the…”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, graph neural networks"
+          },
+          {
+            "source": "abstract",
+            "quote": "Graph neural networks are trainable functions which operate on graphs—sets of elements and their pairwise relations—and are a central method within the broader field of geometric deep learning."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3090999459",
+      "openalex_id": "W3090999459",
+      "doi": "10.1609/aaai.v35i12.17332",
+      "title": "Graph Neural Networks with Heterophily",
+      "authors": [
+        {
+          "name": "Jiong Zhu",
+          "orcid": "https://orcid.org/0000-0002-6145-3295"
+        },
+        {
+          "name": "Ryan A. Rossi",
+          "orcid": "https://orcid.org/0000-0001-9758-0635"
+        },
+        {
+          "name": "Anup B. Rao",
+          "orcid": "https://orcid.org/0009-0004-7226-7860"
+        },
+        {
+          "name": "Tung Mai",
+          "orcid": "https://orcid.org/0009-0006-1081-5627"
+        },
+        {
+          "name": "Nedim Lipka",
+          "orcid": "https://orcid.org/0000-0002-3779-7784"
+        },
+        {
+          "name": "Nesreen K. Ahmed",
+          "orcid": "https://orcid.org/0000-0002-7913-4962"
+        },
+        {
+          "name": "Danai Koutra",
+          "orcid": "https://orcid.org/0000-0002-3206-8179"
+        }
+      ],
+      "publication_year": 2021,
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "abstract": "Graph Neural Networks (GNNs) have proven to be useful for many different practical applications. However, many existing GNN models have implicitly assumed homophily among the nodes connected in the graph, and therefore have largely overlooked the important setting of heterophily, where most connected nodes are from different classes. In this work, we propose a novel framework called CPGNN that generalizes GNNs for graphs with either homophily or heterophily. The proposed framework incorporates an interpretable compatibility matrix for modeling the heterophily or homophily level in the graph, which can be learned in an end-to-end fashion, enabling it to go beyond the assumption of strong homophily. Theoretically, we show that replacing the compatibility matrix in our framework with the identity (which represents pure homophily) reduces to GCN. Our extensive experiments demonstrate the effectiveness of our approach in more realistic and challenging experimental settings with significantly less training data compared to previous works: CPGNN variants achieve state-of-the-art results in heterophily settings with or without contextual node features, while maintaining comparable performance in homophily settings.",
+      "topics": [
+        "Advanced Graph Neural Networks",
+        "Graph Theory and Algorithms",
+        "Complex Network Analysis Techniques",
+        "graph neural networks",
+        "heterophily"
+      ],
+      "source_url": "https://doi.org/10.1609/aaai.v35i12.17332",
+      "open_access_url": "https://doi.org/10.1609/aaai.v35i12.17332",
+      "is_open_access": true,
+      "cited_by_count": 447,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3090999459",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3090999459",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:23.369198Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this work, we propose a novel framework called CPGNN that generalizes GNNs for graphs with either homophily or heterophily.",
+            "fact": "In this work, we propose a novel framework called CPGNN that generalizes GNNs for graphs with either homophily or heterophily.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this work, we propose a novel framework called CPGNN that generalizes GNNs for graphs with either homophily or heterophily."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Theoretically, we show that replacing the compatibility matrix in our framework with the identity (which represents pure homophily) reduces to GCN.",
+            "fact": "Theoretically, we show that replacing the compatibility matrix in our framework with the identity (which represents pure homophily) reduces to GCN.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Theoretically, we show that replacing the compatibility matrix in our framework with the identity (which represents pure homophily) reduces to GCN."
+              }
+            ]
+          },
+          "interests": [
+            "Advanced Graph Neural Networks",
+            "Graph Theory and Algorithms",
+            "Complex Network Analysis Techniques",
+            "graph neural networks",
+            "heterophily"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "The proposed framework incorporates an interpretable compatibility matrix for modeling the heterophily or homophily level in the graph, which can be learned in an end-to-end fashion, enabling it to go beyond the assumption of strong homophily.",
+              "fact": "The proposed framework incorporates an interpretable compatibility matrix for modeling the heterophily or homophily level in the graph, which can be learned in an end-to-end fashion, enabling it to go beyond the assumption of strong homophily.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "The proposed framework incorporates an interpretable compatibility matrix for modeling the heterophily or homophily level in the graph, which can be learned in an end-to-end fashion, enabling it to go beyond the assumption of strong homophily."
+                }
+              ],
+              "kind": "architectural"
+            },
+            {
+              "text": "Our extensive experiments demonstrate the effectiveness of our approach in more realistic and challenging experimental settings with significantly less training data compared to previous works: CPGNN variants achieve state-of-the-art results in heterophily settings with or without contextual node features, while maintaining comparable performance in homophily settings.",
+              "fact": "Our extensive experiments demonstrate the effectiveness of our approach in more realistic and challenging experimental settings with significantly less training data compared to previous works: CPGNN variants achieve state-of-the-art results in heterophily settings with or without contextual node features, while maintaining comparable performance in homophily settings.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Our extensive experiments demonstrate the effectiveness of our approach in more realistic and challenging experimental settings with significantly less training data compared to previous works: CPGNN variants achieve state-of-the-art results in heterophily settings with or without contextual node features, while maintaining comparable performance in homophily settings."
+                }
+              ],
+              "kind": "experimental"
+            }
+          ],
+          "red_flags": [
+            {
+              "text": "However, many existing GNN models have implicitly assumed homophily among the nodes connected in the graph, and therefore have largely overlooked the important setting of heterophily, where most connected nodes are from different classes.",
+              "fact": "However, many existing GNN models have implicitly assumed homophily among the nodes connected in the graph, and therefore have largely overlooked the important setting of heterophily, where most connected nodes are from different classes.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, many existing GNN models have implicitly assumed homophily among the nodes connected in the graph, and therefore have largely overlooked the important setting of heterophily, where most connected nodes are from different classes."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2519887557",
+                "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1609.02907",
+                "cited_by_count": 42368
+              },
+              {
+                "openalex_id": "W2008620264",
+                "title": "Emergence of Scaling in Random Networks",
+                "year": 1999,
+                "url": "https://doi.org/10.1126/science.286.5439.509",
+                "cited_by_count": 41767
+              },
+              {
+                "openalex_id": "W2766453196",
+                "title": "Graph Attention Networks",
+                "year": 2017,
+                "url": "https://doi.org/10.17863/cam.48429",
+                "cited_by_count": 27956
+              },
+              {
+                "openalex_id": "W2624431344",
+                "title": "Inductive Representation Learning on Large Graphs",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.02216",
+                "cited_by_count": 24336
+              },
+              {
+                "openalex_id": "W2130354913",
+                "title": "Birds of a Feather: Homophily in Social Networks",
+                "year": 2001,
+                "url": "https://doi.org/10.1146/annurev.soc.27.1.415",
+                "cited_by_count": 22866
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3093814892",
+                "title": "Beyond Homophily in Graph Neural Networks: Current Limitations and Effective Designs",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2006.11468",
+                "cited_by_count": 1437
+              },
+              {
+                "openalex_id": "W4321853830",
+                "title": "A critical look at the evaluation of GNNs under heterophily: Are we really making progress?",
+                "year": 2023,
+                "url": "https://doi.org/10.48550/arxiv.2302.11640",
+                "cited_by_count": 574
+              },
+              {
+                "openalex_id": "W7133227520",
+                "title": "Revisiting Heterophily for Graph Neural Networks",
+                "year": 2022,
+                "url": "https://doi.org/10.52202/068431-0100",
+                "cited_by_count": 523
+              },
+              {
+                "openalex_id": "W3208238874",
+                "title": "Large Scale Learning on Non-Homophilous Graphs: New Benchmarks and Strong Simple Methods",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2110.14446",
+                "cited_by_count": 466
+              },
+              {
+                "openalex_id": "W4403600951",
+                "title": "Exploring Progress in Multivariate Time Series Forecasting: Comprehensive Benchmarking and Heterogeneity Analysis",
+                "year": 2024,
+                "url": "https://doi.org/10.1109/tkde.2024.3484454",
+                "cited_by_count": 402
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, Graph Theory and Algorithms; my abstract says: “Graph Neural Networks (GNNs) have proven to be useful for many different practical applications.”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, Graph Theory and Algorithms"
+          },
+          {
+            "source": "abstract",
+            "quote": "Graph Neural Networks (GNNs) have proven to be useful for many different practical applications."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2965857891",
+      "openalex_id": "W2965857891",
+      "doi": "10.1145/3292500.3330961",
+      "title": "Heterogeneous Graph Neural Network",
+      "authors": [
+        {
+          "name": "Chuxu Zhang",
+          "orcid": "https://orcid.org/0000-0002-8349-7926"
+        },
+        {
+          "name": "Dongjin Song",
+          "orcid": "https://orcid.org/0000-0002-7027-7916"
+        },
+        {
+          "name": "Chao Huang",
+          "orcid": "https://orcid.org/0000-0002-2062-1512"
+        },
+        {
+          "name": "Ananthram Swami",
+          "orcid": "https://orcid.org/0000-0003-1439-332X"
+        },
+        {
+          "name": "Nitesh V. Chawla",
+          "orcid": "https://orcid.org/0000-0003-3932-5956"
+        }
+      ],
+      "publication_year": 2019,
+      "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+      "abstract": "Representation learning in heterogeneous graphs aims to pursue a meaningful vector representation for each node so as to facilitate downstream applications such as link prediction, personalized recommendation, node classification, etc. This task, however, is challenging not only because of the demand to incorporate heterogeneous structural (graph) information consisting of multiple types of nodes and edges, but also due to the need for considering heterogeneous attributes or contents (e.g., text or image) associated with each node. Despite a substantial amount of effort has been made to homogeneous (or heterogeneous) graph embedding, attributed graph embedding as well as graph neural networks, few of them can jointly consider heterogeneous structural (graph) information as well as heterogeneous contents information of each node effectively. In this paper, we propose HetGNN, a heterogeneous graph neural network model, to resolve this issue. Specifically, we first introduce a random walk with restart strategy to sample a fixed size of strongly correlated heterogeneous neighbors for each node and group them based upon node types. Next, we design a neural network architecture with two modules to aggregate feature information of those sampled neighboring nodes. The first module encodes \"deep\" feature interactions of heterogeneous contents and generates content embedding for each node. The second module aggregates content (attribute) embeddings of different neighboring groups (types) and further combines them by considering the impacts of different groups to obtain the ultimate node embedding. Finally, we leverage a graph context loss and a mini-batch gradient descent procedure to train the model in an end-to-end manner. Extensive experiments on several datasets demonstrate that HetGNN can outperform state-of-the-art baselines in various graph mining tasks, i.e., link prediction, recommendation, node classification & clustering and inductive node classification & clustering.",
+      "topics": [
+        "Advanced Graph Neural Networks",
+        "Recommender Systems and Techniques",
+        "Graph Theory and Algorithms",
+        "heterogeneous graph neural networks",
+        "heterogeneous graphs"
+      ],
+      "source_url": "https://doi.org/10.1145/3292500.3330961",
+      "open_access_url": "https://dl.acm.org/doi/pdf/10.1145/3292500.3330961",
+      "is_open_access": true,
+      "cited_by_count": 2066,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2965857891",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2965857891",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:23.925156Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this paper, we propose HetGNN, a heterogeneous graph neural network model, to resolve this issue.",
+            "fact": "In this paper, we propose HetGNN, a heterogeneous graph neural network model, to resolve this issue.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this paper, we propose HetGNN, a heterogeneous graph neural network model, to resolve this issue."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Extensive experiments on several datasets demonstrate that HetGNN can outperform state-of-the-art baselines in various graph mining tasks, i.e., link prediction, recommendation, node classification & clustering and inductive node classification & clustering.",
+            "fact": "Extensive experiments on several datasets demonstrate that HetGNN can outperform state-of-the-art baselines in various graph mining tasks, i.e., link prediction, recommendation, node classification & clustering and inductive node classification & clustering.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Extensive experiments on several datasets demonstrate that HetGNN can outperform state-of-the-art baselines in various graph mining tasks, i.e., link prediction, recommendation, node classification & clustering and inductive node classification & clustering."
+              }
+            ]
+          },
+          "interests": [
+            "Advanced Graph Neural Networks",
+            "Recommender Systems and Techniques",
+            "Graph Theory and Algorithms",
+            "heterogeneous graph neural networks",
+            "heterogeneous graphs"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "Next, we design a neural network architecture with two modules to aggregate feature information of those sampled neighboring nodes.",
+              "fact": "Next, we design a neural network architecture with two modules to aggregate feature information of those sampled neighboring nodes.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Next, we design a neural network architecture with two modules to aggregate feature information of those sampled neighboring nodes."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [
+            {
+              "text": "This task, however, is challenging not only because of the demand to incorporate heterogeneous structural (graph) information consisting of multiple types of nodes and edges, but also due to the need for considering heterogeneous attributes or contents (e.g., text or image) associated with each node.",
+              "fact": "This task, however, is challenging not only because of the demand to incorporate heterogeneous structural (graph) information consisting of multiple types of nodes and edges, but also due to the need for considering heterogeneous attributes or contents (e.g., text or image) associated with each node.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "This task, however, is challenging not only because of the demand to incorporate heterogeneous structural (graph) information consisting of multiple types of nodes and edges, but also due to the need for considering heterogeneous attributes or contents (e.g., text or image) associated with each node."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2964121744",
+                "title": "Adam: A Method for Stochastic Optimization",
+                "year": 2015,
+                "url": "https://doi.org/10.48550/arxiv.1412.6980",
+                "cited_by_count": 140919
+              },
+              {
+                "openalex_id": "W2064675550",
+                "title": "Long Short-Term Memory",
+                "year": 1997,
+                "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+                "cited_by_count": 134075
+              },
+              {
+                "openalex_id": "W1903029394",
+                "title": "Fully convolutional networks for semantic segmentation",
+                "year": 2015,
+                "url": "https://doi.org/10.1109/cvpr.2015.7298965",
+                "cited_by_count": 45492
+              },
+              {
+                "openalex_id": "W2519887557",
+                "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1609.02907",
+                "cited_by_count": 42368
+              },
+              {
+                "openalex_id": "W2153579005",
+                "title": "Distributed Representations of Words and Phrases and their Compositionality",
+                "year": 2013,
+                "url": "https://doi.org/10.48550/arxiv.1310.4546",
+                "cited_by_count": 39109
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3152893301",
+                "title": "Graph neural networks: A review of methods and applications",
+                "year": 2020,
+                "url": "https://doi.org/10.1016/j.aiopen.2021.01.001",
+                "cited_by_count": 9386
+              },
+              {
+                "openalex_id": "W3012871709",
+                "title": "Heterogeneous Graph Transformer",
+                "year": 2020,
+                "url": "https://doi.org/10.1145/3366423.3380027",
+                "cited_by_count": 2482
+              },
+              {
+                "openalex_id": "W3171259348",
+                "title": "A Comprehensive Survey on Graph Anomaly Detection With Deep Learning",
+                "year": 2021,
+                "url": "https://doi.org/10.1109/tkde.2021.3118815",
+                "cited_by_count": 1183
+              },
+              {
+                "openalex_id": "W4315977496",
+                "title": "A Survey of Graph Neural Networks for Recommender Systems: Challenges, Methods, and Directions",
+                "year": 2023,
+                "url": "https://doi.org/10.1145/3568022",
+                "cited_by_count": 1095
+              },
+              {
+                "openalex_id": "W3168547639",
+                "title": "Graph Transformer Networks: Learning meta-path graphs to improve GNNs",
+                "year": 2022,
+                "url": "https://doi.org/10.1016/j.neunet.2022.05.026",
+                "cited_by_count": 913
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, Graph Theory and Algorithms; my abstract says: “Despite a substantial amount of effort has been made to homogeneous (or heterogeneous) graph embedding, attributed graph embedding as well as graph…”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, Graph Theory and Algorithms"
+          },
+          {
+            "source": "abstract",
+            "quote": "Despite a substantial amount of effort has been made to homogeneous (or heterogeneous) graph embedding, attributed graph embedding as well as graph neural networks, few of them can jointly consider heterogeneous structural (graph) information as well as heterogeneous contents information of each node effectively."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3169752883",
+      "openalex_id": "W3169752883",
+      "doi": "10.1109/tpami.2022.3209686",
+      "title": "Graph Neural Networks in Network Neuroscience",
+      "authors": [
+        {
+          "name": "Alaa Bessadok",
+          "orcid": "https://orcid.org/0000-0002-4102-0732"
+        },
+        {
+          "name": "Mohamed Ali Mahjoub",
+          "orcid": "https://orcid.org/0000-0002-8181-4684"
+        },
+        {
+          "name": "Islem Rekik",
+          "orcid": "https://orcid.org/0000-0001-5595-6673"
+        }
+      ],
+      "publication_year": 2022,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "abstract": "Noninvasive medical neuroimaging has yielded many discoveries about the brain connectivity. Several substantial techniques mapping morphological, structural and functional brain connectivities were developed to create a comprehensive road map of neuronal activities in the human brain -namely brain graph. Relying on its non-euclidean data type, graph neural network (GNN) provides a clever way of learning the deep graph structure and it is rapidly becoming the state-of-the-art leading to enhanced performance in various network neuroscience tasks. Here we review current GNN-based methods, highlighting the ways that they have been used in several applications related to brain graphs such as missing brain graph synthesis and disease classification. We conclude by charting a path toward a better application of GNN models in network neuroscience field for neurological disorder diagnosis and population graph integration. The list of papers cited in our work is available at https://github.com/basiralab/GNNs-in-Network-Neuroscience.",
+      "topics": [
+        "Functional Brain Connectivity Studies",
+        "Advanced Graph Neural Networks",
+        "Advanced Neuroimaging Techniques and Applications",
+        "graph neural networks",
+        "brain graphs"
+      ],
+      "source_url": "https://doi.org/10.1109/tpami.2022.3209686",
+      "open_access_url": "https://arxiv.org/pdf/2106.03535",
+      "is_open_access": true,
+      "cited_by_count": 447,
+      "work_type": "review",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3169752883",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3169752883",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:24.426738Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Noninvasive medical neuroimaging has yielded many discoveries about the brain connectivity.",
+            "fact": "Noninvasive medical neuroimaging has yielded many discoveries about the brain connectivity.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Noninvasive medical neuroimaging has yielded many discoveries about the brain connectivity."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Relying on its non-euclidean data type, graph neural network (GNN) provides a clever way of learning the deep graph structure and it is rapidly becoming the state-of-the-art leading to enhanced performance in various network neuroscience tasks.",
+            "fact": "Relying on its non-euclidean data type, graph neural network (GNN) provides a clever way of learning the deep graph structure and it is rapidly becoming the state-of-the-art leading to enhanced performance in various network neuroscience tasks.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Relying on its non-euclidean data type, graph neural network (GNN) provides a clever way of learning the deep graph structure and it is rapidly becoming the state-of-the-art leading to enhanced performance in various network neuroscience tasks."
+              }
+            ]
+          },
+          "interests": [
+            "Functional Brain Connectivity Studies",
+            "Advanced Graph Neural Networks",
+            "Advanced Neuroimaging Techniques and Applications",
+            "graph neural networks",
+            "brain graphs"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2519887557",
+                "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1609.02907",
+                "cited_by_count": 42368
+              },
+              {
+                "openalex_id": "W2766453196",
+                "title": "Graph Attention Networks",
+                "year": 2017,
+                "url": "https://doi.org/10.17863/cam.48429",
+                "cited_by_count": 27956
+              },
+              {
+                "openalex_id": "W2907492528",
+                "title": "A Comprehensive Survey on Graph Neural Networks",
+                "year": 2020,
+                "url": "https://doi.org/10.1109/tnnls.2020.2978386",
+                "cited_by_count": 15964
+              },
+              {
+                "openalex_id": "W2101135654",
+                "title": "An automated labeling system for subdividing the human cerebral cortex on MRI scans into gyral based regions of interest",
+                "year": 2006,
+                "url": "https://doi.org/10.1016/j.neuroimage.2006.01.021",
+                "cited_by_count": 14677
+              },
+              {
+                "openalex_id": "W2116341502",
+                "title": "The Graph Neural Network Model",
+                "year": 2008,
+                "url": "https://doi.org/10.1109/tnn.2008.2005605",
+                "cited_by_count": 12801
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W4293163051",
+                "title": "Transformers in medical image analysis",
+                "year": 2022,
+                "url": "https://doi.org/10.1016/j.imed.2022.07.002",
+                "cited_by_count": 694
+              },
+              {
+                "openalex_id": "W4386807703",
+                "title": "AI-enabled organoids: Construction, analysis, and application",
+                "year": 2023,
+                "url": "https://doi.org/10.1016/j.bioactmat.2023.09.005",
+                "cited_by_count": 331
+              },
+              {
+                "openalex_id": "W4307847583",
+                "title": "BrainGB: A Benchmark for Brain Network Analysis With Graph Neural Networks",
+                "year": 2022,
+                "url": "https://doi.org/10.1109/tmi.2022.3218745",
+                "cited_by_count": 323
+              },
+              {
+                "openalex_id": "W4308806761",
+                "title": "Modern views of machine learning for precision psychiatry",
+                "year": 2022,
+                "url": "https://doi.org/10.1016/j.patter.2022.100602",
+                "cited_by_count": 276
+              },
+              {
+                "openalex_id": "W4390969131",
+                "title": "Graph Neural Network-Based EEG Classification: A Survey",
+                "year": 2024,
+                "url": "https://doi.org/10.1109/tnsre.2024.3355750",
+                "cited_by_count": 186
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, graph neural networks; my abstract says: “Relying on its non-euclidean data type, graph neural network (GNN) provides a clever way of learning the deep graph structure and it…”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, graph neural networks"
+          },
+          {
+            "source": "abstract",
+            "quote": "Relying on its non-euclidean data type, graph neural network (GNN) provides a clever way of learning the deep graph structure and it is rapidly becoming the state-of-the-art leading to enhanced performance in various network neuroscience tasks."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W2946721323",
+      "openalex_id": "W2946721323",
+      "doi": "10.48550/arxiv.1906.04817",
+      "title": "Position-aware Graph Neural Networks",
+      "authors": [
+        {
+          "name": "Jiaxuan You",
+          "orcid": "https://orcid.org/0000-0003-1812-7598"
+        },
+        {
+          "name": "Rex Ying",
+          "orcid": "https://orcid.org/0000-0002-5856-5229"
+        },
+        {
+          "name": "Jure Leskovec",
+          "orcid": "https://orcid.org/0000-0002-5411-923X"
+        }
+      ],
+      "publication_year": 2019,
+      "venue": "arXiv (Cornell University)",
+      "abstract": "Learning node embeddings that capture a node's position within the broader graph structure is crucial for many prediction tasks on graphs. However, existing Graph Neural Network (GNN) architectures have limited power in capturing the position/location of a given node with respect to all other nodes of the graph. Here we propose Position-aware Graph Neural Networks (P-GNNs), a new class of GNNs for computing position-aware node embeddings. P-GNN first samples sets of anchor nodes, computes the distance of a given target node to each anchor-set,and then learns a non-linear distance-weighted aggregation scheme over the anchor-sets. This way P-GNNs can capture positions/locations of nodes with respect to the anchor nodes. P-GNNs have several advantages: they are inductive, scalable,and can incorporate node feature information. We apply P-GNNs to multiple prediction tasks including link prediction and community detection. We show that P-GNNs consistently outperform state of the art GNNs, with up to 66% improvement in terms of the ROC AUC score.",
+      "topics": [
+        "Advanced Graph Neural Networks",
+        "Graph Theory and Algorithms",
+        "Complex Network Analysis Techniques",
+        "graph neural networks",
+        "anchor nodes"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.1906.04817",
+      "open_access_url": "https://arxiv.org/pdf/1906.04817",
+      "is_open_access": true,
+      "cited_by_count": 617,
+      "work_type": "preprint",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W2946721323",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W2946721323",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:25.297667Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "Here we propose Position-aware Graph Neural Networks (P-GNNs), a new class of GNNs for computing position-aware node embeddings.",
+            "fact": "Here we propose Position-aware Graph Neural Networks (P-GNNs), a new class of GNNs for computing position-aware node embeddings.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Here we propose Position-aware Graph Neural Networks (P-GNNs), a new class of GNNs for computing position-aware node embeddings."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "We show that P-GNNs consistently outperform state of the art GNNs, with up to 66% improvement in terms of the ROC AUC score.",
+            "fact": "We show that P-GNNs consistently outperform state of the art GNNs, with up to 66% improvement in terms of the ROC AUC score.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "We show that P-GNNs consistently outperform state of the art GNNs, with up to 66% improvement in terms of the ROC AUC score."
+              }
+            ]
+          },
+          "interests": [
+            "Advanced Graph Neural Networks",
+            "Graph Theory and Algorithms",
+            "Complex Network Analysis Techniques",
+            "graph neural networks",
+            "anchor nodes"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, existing Graph Neural Network (GNN) architectures have limited power in capturing the position/location of a given node with respect to all other nodes of the graph.",
+              "fact": "However, existing Graph Neural Network (GNN) architectures have limited power in capturing the position/location of a given node with respect to all other nodes of the graph.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, existing Graph Neural Network (GNN) architectures have limited power in capturing the position/location of a given node with respect to all other nodes of the graph."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2519887557",
+                "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1609.02907",
+                "cited_by_count": 42368
+              },
+              {
+                "openalex_id": "W2624431344",
+                "title": "Inductive Representation Learning on Large Graphs",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.02216",
+                "cited_by_count": 24336
+              },
+              {
+                "openalex_id": "W2962756421",
+                "title": "node2vec: Scalable Feature Learning for Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.1145/2939672.2939754",
+                "cited_by_count": 14511
+              },
+              {
+                "openalex_id": "W2116341502",
+                "title": "The Graph Neural Network Model",
+                "year": 2008,
+                "url": "https://doi.org/10.1109/tnn.2008.2005605",
+                "cited_by_count": 12801
+              },
+              {
+                "openalex_id": "W2154851992",
+                "title": "DeepWalk: online learning of social representations",
+                "year": 2014,
+                "url": "https://doi.org/10.1145/2623330.2623732",
+                "cited_by_count": 12060
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3021975806",
+                "title": "Open Graph Benchmark: Datasets for Machine Learning on Graphs",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2005.00687",
+                "cited_by_count": 4262
+              },
+              {
+                "openalex_id": "W3157286395",
+                "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+                "year": 2021,
+                "url": "https://doi.org/10.48550/arxiv.2104.13478",
+                "cited_by_count": 2636
+              },
+              {
+                "openalex_id": "W2996604169",
+                "title": "Strategies for Pre-training Graph Neural Networks",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1905.12265",
+                "cited_by_count": 1751
+              },
+              {
+                "openalex_id": "W3004507689",
+                "title": "MAGNN: Metapath Aggregated Graph Neural Network for Heterogeneous Graph Embedding",
+                "year": 2020,
+                "url": "https://doi.org/10.1145/3366423.3380297",
+                "cited_by_count": 1442
+              },
+              {
+                "openalex_id": "W2972317931",
+                "title": "GNNExplainer: Generating Explanations for Graph Neural Networks",
+                "year": 2019,
+                "url": "https://doi.org/10.48550/arxiv.1903.03894",
+                "cited_by_count": 1383
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, Graph Theory and Algorithms; my abstract says: “However, existing Graph Neural Network (GNN) architectures have limited power in capturing the position/location of a given node with respect to all…”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, Graph Theory and Algorithms"
+          },
+          {
+            "source": "abstract",
+            "quote": "However, existing Graph Neural Network (GNN) architectures have limited power in capturing the position/location of a given node with respect to all other nodes of the graph."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3040115141",
+      "openalex_id": "W3040115141",
+      "doi": "10.48550/arxiv.2006.16904",
+      "title": "Graph Clustering with Graph Neural Networks",
+      "authors": [
+        {
+          "name": "Anton Tsitsulin",
+          "orcid": "https://orcid.org/0000-0001-5519-7961"
+        },
+        {
+          "name": "John Palowitch",
+          "orcid": "https://orcid.org/0000-0002-1419-3056"
+        },
+        {
+          "name": "Bryan Perozzi",
+          "orcid": "https://orcid.org/0009-0002-1639-2056"
+        },
+        {
+          "name": "Emmanuel Müller",
+          "orcid": "https://orcid.org/0000-0002-5409-6875"
+        }
+      ],
+      "publication_year": 2020,
+      "venue": "arXiv (Cornell University)",
+      "abstract": "Graph Neural Networks (GNNs) have achieved state-of-the-art results on many graph analysis tasks such as node classification and link prediction. However, important unsupervised problems on graphs, such as graph clustering, have proved more resistant to advances in GNNs. Graph clustering has the same overall goal as node pooling in GNNs - does this mean that GNN pooling methods do a good job at clustering graphs? Surprisingly, the answer is no - current GNN pooling methods often fail to recover the cluster structure in cases where simple baselines, such as k-means applied on learned representations, work well. We investigate further by carefully designing a set of experiments to study different signal-to-noise scenarios both in graph structure and attribute data. To address these methods' poor performance in clustering, we introduce Deep Modularity Networks (DMoN), an unsupervised pooling method inspired by the modularity measure of clustering quality, and show how it tackles recovery of the challenging clustering structure of real-world graphs. Similarly, on real-world data, we show that DMoN produces high quality clusters which correlate strongly with ground truth labels, achieving state-of-the-art results with over 40% improvement over other pooling methods across different metrics.",
+      "topics": [
+        "Advanced Graph Neural Networks",
+        "Complex Network Analysis Techniques",
+        "Graph Theory and Algorithms",
+        "graph clustering",
+        "graph neural networks"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.2006.16904",
+      "open_access_url": "https://arxiv.org/pdf/2006.16904",
+      "is_open_access": true,
+      "cited_by_count": 392,
+      "work_type": "preprint",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3040115141",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3040115141",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:25.793575Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "To address these methods' poor performance in clustering, we introduce Deep Modularity Networks (DMoN), an unsupervised pooling method inspired by the modularity measure of clustering quality, and show how it tackles recovery of the challenging clustering structure of real-world graphs.",
+            "fact": "To address these methods' poor performance in clustering, we introduce Deep Modularity Networks (DMoN), an unsupervised pooling method inspired by the modularity measure of clustering quality, and show how it tackles recovery of the challenging clustering structure of real-world graphs.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "To address these methods' poor performance in clustering, we introduce Deep Modularity Networks (DMoN), an unsupervised pooling method inspired by the modularity measure of clustering quality, and show how it tackles recovery of the challenging clustering structure of real-world graphs."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Similarly, on real-world data, we show that DMoN produces high quality clusters which correlate strongly with ground truth labels, achieving state-of-the-art results with over 40% improvement over other pooling methods across different metrics.",
+            "fact": "Similarly, on real-world data, we show that DMoN produces high quality clusters which correlate strongly with ground truth labels, achieving state-of-the-art results with over 40% improvement over other pooling methods across different metrics.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Similarly, on real-world data, we show that DMoN produces high quality clusters which correlate strongly with ground truth labels, achieving state-of-the-art results with over 40% improvement over other pooling methods across different metrics."
+              }
+            ]
+          },
+          "interests": [
+            "Advanced Graph Neural Networks",
+            "Complex Network Analysis Techniques",
+            "Graph Theory and Algorithms",
+            "graph clustering",
+            "graph neural networks"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [
+            {
+              "text": "However, important unsupervised problems on graphs, such as graph clustering, have proved more resistant to advances in GNNs.",
+              "fact": "However, important unsupervised problems on graphs, such as graph clustering, have proved more resistant to advances in GNNs.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "However, important unsupervised problems on graphs, such as graph clustering, have proved more resistant to advances in GNNs."
+                }
+              ],
+              "origin": "author_reported"
+            },
+            {
+              "text": "Surprisingly, the answer is no - current GNN pooling methods often fail to recover the cluster structure in cases where simple baselines, such as k-means applied on learned representations, work well.",
+              "fact": "Surprisingly, the answer is no - current GNN pooling methods often fail to recover the cluster structure in cases where simple baselines, such as k-means applied on learned representations, work well.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Surprisingly, the answer is no - current GNN pooling methods often fail to recover the cluster structure in cases where simple baselines, such as k-means applied on learned representations, work well."
+                }
+              ],
+              "origin": "author_reported"
+            }
+          ],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2095705004",
+                "title": "Dropout: a simple way to prevent neural networks from overfitting",
+                "year": 2014,
+                "url": "https://openalex.org/W2095705004",
+                "cited_by_count": 51959
+              },
+              {
+                "openalex_id": "W2519887557",
+                "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1609.02907",
+                "cited_by_count": 42368
+              },
+              {
+                "openalex_id": "W2766453196",
+                "title": "Graph Attention Networks",
+                "year": 2017,
+                "url": "https://doi.org/10.17863/cam.48429",
+                "cited_by_count": 27956
+              },
+              {
+                "openalex_id": "W2150593711",
+                "title": "Least squares quantization in PCM",
+                "year": 1982,
+                "url": "https://doi.org/10.1109/tit.1982.1056489",
+                "cited_by_count": 20232
+              },
+              {
+                "openalex_id": "W2121947440",
+                "title": "Normalized cuts and image segmentation",
+                "year": 2000,
+                "url": "https://doi.org/10.1109/34.868688",
+                "cited_by_count": 17707
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3152893301",
+                "title": "Graph neural networks: A review of methods and applications",
+                "year": 2020,
+                "url": "https://doi.org/10.1016/j.aiopen.2021.01.001",
+                "cited_by_count": 9386
+              },
+              {
+                "openalex_id": "W4403465936",
+                "title": "A Comprehensive Survey on Deep Clustering: Taxonomy, Challenges, and Future Directions",
+                "year": 2024,
+                "url": "https://doi.org/10.1145/3689036",
+                "cited_by_count": 345
+              },
+              {
+                "openalex_id": "W3022208364",
+                "title": "Machine Learning on Graphs: A Model and Comprehensive Taxonomy",
+                "year": 2020,
+                "url": "https://doi.org/10.48550/arxiv.2005.03675",
+                "cited_by_count": 344
+              },
+              {
+                "openalex_id": "W3153206160",
+                "title": "Graph Structure Estimation Neural Networks",
+                "year": 2021,
+                "url": "https://doi.org/10.1145/3442381.3449952",
+                "cited_by_count": 188
+              },
+              {
+                "openalex_id": "W7133343357",
+                "title": "A Survey of Deep Graph Clustering: Taxonomy, Challenge, Application, and Open Resource",
+                "year": 2026,
+                "url": "https://doi.org/10.1109/tkde.2026.3669747",
+                "cited_by_count": 141
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, Complex Network Analysis Techniques; my abstract says: “Graph Neural Networks (GNNs) have achieved state-of-the-art results on many graph analysis tasks such as node classification and link prediction.”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, Complex Network Analysis Techniques"
+          },
+          {
+            "source": "abstract",
+            "quote": "Graph Neural Networks (GNNs) have achieved state-of-the-art results on many graph analysis tasks such as node classification and link prediction."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3178835722",
+      "openalex_id": "W3178835722",
+      "doi": "10.1145/3404835.3462968",
+      "title": "Sequential Recommendation with Graph Neural Networks",
+      "authors": [
+        {
+          "name": "Jianxin Chang",
+          "orcid": "https://orcid.org/0000-0002-7886-9238"
+        },
+        {
+          "name": "Chen Gao",
+          "orcid": "https://orcid.org/0000-0002-7561-5646"
+        },
+        {
+          "name": "Yu Zheng",
+          "orcid": "https://orcid.org/0000-0002-1837-6730"
+        },
+        {
+          "name": "Yiqun Hui",
+          "orcid": null
+        },
+        {
+          "name": "Yanan Niu",
+          "orcid": "https://orcid.org/0009-0007-8662-3696"
+        },
+        {
+          "name": "Yang Song",
+          "orcid": "https://orcid.org/0000-0002-1714-5527"
+        },
+        {
+          "name": "Depeng Jin",
+          "orcid": "https://orcid.org/0000-0003-0419-5514"
+        },
+        {
+          "name": "Yong Li",
+          "orcid": "https://orcid.org/0000-0002-0985-8471"
+        }
+      ],
+      "publication_year": 2021,
+      "venue": "International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)",
+      "abstract": "Sequential recommendation aims to leverage users' historical behaviors to predict their next interaction. Existing works have not yet addressed two main challenges in sequential recommendation. First, user behaviors in their rich historical sequences are often implicit and noisy preference signals, they cannot sufficiently reflect users' actual preferences. In addition, users' dynamic preferences often change rapidly over time, and hence it is difficult to capture user patterns in their historical sequences. In this work, we propose a graph neural network model called SURGE (short forSeqUential Recommendation with Graph neural nEtworks) to address these two issues. Specifically, SURGE integrates different types of preferences in long-term user behaviors into clusters in the graph by re-constructing loose item sequences into tight item-item interest graphs based on metric learning. This helps explicitly distinguish users' core interests, by forming dense clusters in the interest graph. Then, we perform cluster-aware and query-aware graph convolutional propagation and graph pooling on the constructed graph. It dynamically fuses and extracts users' current activated core interests from noisy user behavior sequences. We conduct extensive experiments on both public and proprietary industrial datasets. Experimental results demonstrate significant performance gains of our proposed method compared to state-of-the-art methods. Further studies on sequence length confirm that our method can model long behavioral sequences effectively and efficiently.",
+      "topics": [
+        "Recommender Systems and Techniques",
+        "Information Retrieval and Search Behavior",
+        "Advanced Bandit Algorithms Research",
+        "sequential recommendation",
+        "graph neural networks"
+      ],
+      "source_url": "https://doi.org/10.1145/3404835.3462968",
+      "open_access_url": "https://arxiv.org/pdf/2106.14226",
+      "is_open_access": true,
+      "cited_by_count": 590,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3178835722",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3178835722",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:26.351579Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this work, we propose a graph neural network model called SURGE (short forSeqUential Recommendation with Graph neural nEtworks) to address these two issues.",
+            "fact": "In this work, we propose a graph neural network model called SURGE (short forSeqUential Recommendation with Graph neural nEtworks) to address these two issues.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this work, we propose a graph neural network model called SURGE (short forSeqUential Recommendation with Graph neural nEtworks) to address these two issues."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Experimental results demonstrate significant performance gains of our proposed method compared to state-of-the-art methods.",
+            "fact": "Experimental results demonstrate significant performance gains of our proposed method compared to state-of-the-art methods.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Experimental results demonstrate significant performance gains of our proposed method compared to state-of-the-art methods."
+              }
+            ]
+          },
+          "interests": [
+            "Recommender Systems and Techniques",
+            "Information Retrieval and Search Behavior",
+            "Advanced Bandit Algorithms Research",
+            "sequential recommendation",
+            "graph neural networks"
+          ],
+          "looking_for": [],
+          "green_flags": [
+            {
+              "text": "Further studies on sequence length confirm that our method can model long behavioral sequences effectively and efficiently.",
+              "fact": "Further studies on sequence length confirm that our method can model long behavioral sequences effectively and efficiently.",
+              "basis": "verified_quote",
+              "evidence": [
+                {
+                  "source": "abstract",
+                  "quote": "Further studies on sequence length confirm that our method can model long behavioral sequences effectively and efficiently."
+                }
+              ],
+              "kind": "architectural"
+            }
+          ],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2626778328",
+                "title": "Attention Is All You Need",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.03762",
+                "cited_by_count": 152843
+              },
+              {
+                "openalex_id": "W2964121744",
+                "title": "Adam: A Method for Stochastic Optimization",
+                "year": 2015,
+                "url": "https://doi.org/10.48550/arxiv.1412.6980",
+                "cited_by_count": 140919
+              },
+              {
+                "openalex_id": "W2064675550",
+                "title": "Long Short-Term Memory",
+                "year": 1997,
+                "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+                "cited_by_count": 134075
+              },
+              {
+                "openalex_id": "W1522301498",
+                "title": "Adam: A Method for Stochastic Optimization",
+                "year": 2014,
+                "url": "https://doi.org/10.48550/arxiv.1412.6980",
+                "cited_by_count": 123922
+              },
+              {
+                "openalex_id": "W2519887557",
+                "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1609.02907",
+                "cited_by_count": 42368
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3097300053",
+                "title": "Graph Neural Networks in Recommender Systems: A Survey",
+                "year": 2022,
+                "url": "https://doi.org/10.1145/3535101",
+                "cited_by_count": 2204
+              },
+              {
+                "openalex_id": "W4315977496",
+                "title": "A Survey of Graph Neural Networks for Recommender Systems: Challenges, Methods, and Directions",
+                "year": 2023,
+                "url": "https://doi.org/10.1145/3568022",
+                "cited_by_count": 1095
+              },
+              {
+                "openalex_id": "W4290944002",
+                "title": "Towards Universal Sequence Representation Learning for Recommender Systems",
+                "year": 2022,
+                "url": "https://doi.org/10.1145/3534678.3539381",
+                "cited_by_count": 673
+              },
+              {
+                "openalex_id": "W4396758712",
+                "title": "Representation Learning with Large Language Models for Recommendation",
+                "year": 2024,
+                "url": "https://doi.org/10.1145/3589334.3645458",
+                "cited_by_count": 549
+              },
+              {
+                "openalex_id": "W4212835176",
+                "title": "Graph Neural Networks for Recommender System",
+                "year": 2022,
+                "url": "https://doi.org/10.1145/3488560.3501396",
+                "cited_by_count": 408
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into graph neural networks; my abstract says: “In this work, we propose a graph neural network model called SURGE (short forSeqUential Recommendation with Graph neural nEtworks) to address these…”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: graph neural networks"
+          },
+          {
+            "source": "abstract",
+            "quote": "In this work, we propose a graph neural network model called SURGE (short forSeqUential Recommendation with Graph neural nEtworks) to address these two issues."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    },
+    {
+      "id": "W3103717137",
+      "openalex_id": "W3103717137",
+      "doi": "10.48550/arxiv.2011.04573",
+      "title": "Parameterized Explainer for Graph Neural Network",
+      "authors": [
+        {
+          "name": "Dongsheng Luo",
+          "orcid": "https://orcid.org/0000-0003-4192-0826"
+        },
+        {
+          "name": "Wei Xin Cheng",
+          "orcid": "https://orcid.org/0000-0001-7686-775X"
+        },
+        {
+          "name": "Dongkuan Xu",
+          "orcid": "https://orcid.org/0000-0002-1456-9658"
+        },
+        {
+          "name": "Wenchao Yu",
+          "orcid": "https://orcid.org/0000-0002-2480-448X"
+        },
+        {
+          "name": "Bo Zong",
+          "orcid": null
+        },
+        {
+          "name": "Haifeng Chen",
+          "orcid": "https://orcid.org/0000-0002-9363-738X"
+        },
+        {
+          "name": "Xiang Zhang",
+          "orcid": "https://orcid.org/0000-0002-1017-742X"
+        }
+      ],
+      "publication_year": 2020,
+      "venue": "neural information processing systems",
+      "abstract": "Despite recent progress in Graph Neural Networks (GNNs), explaining predictions made by GNNs remains a challenging open problem. The leading method independently addresses the local explanations (i.e., important subgraph structure and node features) to interpret why a GNN model makes the prediction for a single instance, e.g. a node or a graph. As a result, the explanation generated is painstakingly customized for each instance. The unique explanation interpreting each instance independently is not sufficient to provide a global understanding of the learned GNN model, leading to a lack of generalizability and hindering it from being used in the inductive setting. Besides, as it is designed for explaining a single instance, it is challenging to explain a set of instances naturally (e.g., graphs of a given class). In this study, we address these key challenges and propose PGExplainer, a parameterized explainer for GNNs. PGExplainer adopts a deep neural network to parameterize the generation process of explanations, which enables PGExplainer a natural approach to explaining multiple instances collectively. Compared to the existing work, PGExplainer has better generalization ability and can be utilized in an inductive setting easily. Experiments on both synthetic and real-life datasets show highly competitive performance with up to 24.7\\% relative improvement in AUC on explaining graph classification over the leading baseline.",
+      "topics": [
+        "Explainable Artificial Intelligence (XAI)",
+        "Advanced Graph Neural Networks",
+        "Privacy-Preserving Technologies in Data",
+        "graph neural networks",
+        "explainable AI"
+      ],
+      "source_url": "https://doi.org/10.48550/arxiv.2011.04573",
+      "open_access_url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/e37b08dd3015330dcbb5d6663667b8b8-Abstract.html",
+      "is_open_access": true,
+      "cited_by_count": 979,
+      "work_type": "conference-paper",
+      "is_mock": false,
+      "provenance": {
+        "metadata_source": "openalex",
+        "source_record_url": "https://openalex.org/W3103717137",
+        "retrieved_at": "2026-11-23T15:59:19.056324+00:00"
+      },
+      "profile": {
+        "status": "ready",
+        "generator_version": "personality-v2",
+        "source_basis": "abstract_only",
+        "provider": "extractive",
+        "model": "extractive-v2",
+        "generated_at": "2026-11-23T15:59:19.056324+00:00",
+        "personality": {
+          "schema_version": "2",
+          "paper_id": "W3103717137",
+          "generator_version": "personality-v2",
+          "prompt_version": "personality-prompt-v2",
+          "provider": "extractive",
+          "model": "extractive-v2",
+          "generated_at": "2026-11-23T15:59:26.982028Z",
+          "source_coverage": "abstract_only",
+          "verification_status": "verified",
+          "disclaimer": "Based on the abstract only, not the full paper. Every claim links to the abstract text it comes from; read the paper before relying on it.",
+          "about_me": {
+            "text": "In this study, we address these key challenges and propose PGExplainer, a parameterized explainer for GNNs.",
+            "fact": "In this study, we address these key challenges and propose PGExplainer, a parameterized explainer for GNNs.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "In this study, we address these key challenges and propose PGExplainer, a parameterized explainer for GNNs."
+              }
+            ]
+          },
+          "biggest_flex": {
+            "text": "Experiments on both synthetic and real-life datasets show highly competitive performance with up to 24.7\\% relative improvement in AUC on explaining graph classification over the leading baseline.",
+            "fact": "Experiments on both synthetic and real-life datasets show highly competitive performance with up to 24.7\\% relative improvement in AUC on explaining graph classification over the leading baseline.",
+            "basis": "verified_quote",
+            "evidence": [
+              {
+                "source": "abstract",
+                "quote": "Experiments on both synthetic and real-life datasets show highly competitive performance with up to 24.7\\% relative improvement in AUC on explaining graph classification over the leading baseline."
+              }
+            ]
+          },
+          "interests": [
+            "Explainable Artificial Intelligence (XAI)",
+            "Advanced Graph Neural Networks",
+            "Privacy-Preserving Technologies in Data",
+            "graph neural networks",
+            "explainable AI"
+          ],
+          "looking_for": [],
+          "green_flags": [],
+          "red_flags": [],
+          "family_tree": {
+            "status": "available",
+            "source": "openalex",
+            "foundations": [
+              {
+                "openalex_id": "W2618851150",
+                "title": "A Unified Approach to Interpreting Model Predictions",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1705.07874",
+                "cited_by_count": 56145
+              },
+              {
+                "openalex_id": "W2519887557",
+                "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                "year": 2016,
+                "url": "https://doi.org/10.48550/arxiv.1609.02907",
+                "cited_by_count": 42368
+              },
+              {
+                "openalex_id": "W2282821441",
+                "title": "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier",
+                "year": 2016,
+                "url": "https://doi.org/10.1145/2939672.2939778",
+                "cited_by_count": 28851
+              },
+              {
+                "openalex_id": "W2766453196",
+                "title": "Graph Attention Networks",
+                "year": 2017,
+                "url": "https://doi.org/10.17863/cam.48429",
+                "cited_by_count": 27956
+              },
+              {
+                "openalex_id": "W2624431344",
+                "title": "Inductive Representation Learning on Large Graphs",
+                "year": 2017,
+                "url": "https://doi.org/10.48550/arxiv.1706.02216",
+                "cited_by_count": 24336
+              }
+            ],
+            "follow_ups": [
+              {
+                "openalex_id": "W3102100346",
+                "title": "A review of uncertainty quantification in deep learning: Techniques, applications and challenges",
+                "year": 2021,
+                "url": "https://doi.org/10.1016/j.inffus.2021.05.008",
+                "cited_by_count": 3937
+              },
+              {
+                "openalex_id": "W3116637551",
+                "title": "Explainability in Graph Neural Networks: A Taxonomic Survey",
+                "year": 2022,
+                "url": "https://doi.org/10.1109/tpami.2022.3204236",
+                "cited_by_count": 1155
+              },
+              {
+                "openalex_id": "W4321786089",
+                "title": "From Anecdotal Evidence to Quantitative Evaluation Methods: A Systematic Review on Evaluating Explainable AI",
+                "year": 2023,
+                "url": "https://doi.org/10.1145/3583558",
+                "cited_by_count": 1142
+              },
+              {
+                "openalex_id": "W4401567681",
+                "title": "A Survey on Graph Neural Networks for Time Series: Forecasting, Classification, Imputation, and Anomaly Detection",
+                "year": 2024,
+                "url": "https://doi.org/10.1109/tpami.2024.3443141",
+                "cited_by_count": 919
+              },
+              {
+                "openalex_id": "W4295808856",
+                "title": "Interpretable deep learning: interpretation, interpretability, trustworthiness, and beyond",
+                "year": 2022,
+                "url": "https://doi.org/10.1007/s10115-022-01756-8",
+                "cited_by_count": 717
+              }
+            ]
+          }
+        }
+      },
+      "match": {
+        "text": "You're after graph, neural, networks — I'm literally into Advanced Graph Neural Networks, graph neural networks; my abstract says: “Despite recent progress in Graph Neural Networks (GNNs), explaining predictions made by GNNs remains a challenging open problem.”.",
+        "matched_terms": [
+          "graph",
+          "neural",
+          "networks"
+        ],
+        "evidence": [
+          {
+            "source": "metadata",
+            "quote": "topics: Advanced Graph Neural Networks, graph neural networks"
+          },
+          {
+            "source": "abstract",
+            "quote": "Despite recent progress in Graph Neural Networks (GNNs), explaining predictions made by GNNs remains a challenging open problem."
+          }
+        ],
+        "method": "match-keyword-v1",
+        "strength": "strong"
+      }
+    }
+  ]
+}

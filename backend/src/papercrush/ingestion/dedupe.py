@@ -10,6 +10,7 @@ from papercrush.ingestion.domain import NormalizedPaper
 
 MIN_TITLE_KEY_LEN = 25
 MAX_YEAR_GAP = 2
+PREPRINT_DOI_PREFIXES = ("10.48550/arxiv.",)
 
 
 def _keys(paper: NormalizedPaper) -> list[str]:
@@ -24,10 +25,10 @@ def _keys(paper: NormalizedPaper) -> list[str]:
 def quality(paper: NormalizedPaper) -> tuple[int, int, int, int, int]:
     """Higher is better: prefer published records with DOI and abstract."""
     return (
-        int(paper.doi is not None),
+        int(paper.doi is not None and not is_preprint_doi(paper.doi)),
         int(paper.abstract is not None),
         int(paper.work_type != "preprint"),
-        len(paper.authors) > 0,
+        int(len(paper.authors) > 0),
         paper.cited_by_count,
     )
 
@@ -41,14 +42,25 @@ def _years_compatible(a: NormalizedPaper, b: NormalizedPaper) -> bool:
 def is_duplicate(a: NormalizedPaper, b: NormalizedPaper) -> bool:
     if a.openalex_id == b.openalex_id:
         return True
-    if a.doi and b.doi:
-        # Two different DOIs are different works even if the titles match.
-        return a.doi == b.doi
+    if a.doi and b.doi and a.doi == b.doi:
+        return True
+    if dois_conflict(a.doi, b.doi):
+        # Two different publisher DOIs are different works even if the titles match.
+        return False
     return (
         len(a.title_key) >= MIN_TITLE_KEY_LEN
         and a.title_key == b.title_key
         and _years_compatible(a, b)
     )
+
+
+def is_preprint_doi(doi: str | None) -> bool:
+    """arXiv-minted DOIs identify a preprint version of a work, not a separate work."""
+    return doi is not None and doi.startswith(PREPRINT_DOI_PREFIXES)
+
+
+def dois_conflict(a: str | None, b: str | None) -> bool:
+    return bool(a and b and a != b and not is_preprint_doi(a) and not is_preprint_doi(b))
 
 
 def dedupe_papers(papers: list[NormalizedPaper]) -> list[NormalizedPaper]:

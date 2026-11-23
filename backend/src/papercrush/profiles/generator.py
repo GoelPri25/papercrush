@@ -1,32 +1,46 @@
-"""Versioned, grounded profile generation.
+"""Versioned, grounded paper personality generation.
 
-Flow: abstract present? -> LLM structured output -> grounding (drop unsupported claims)
--> PaperProfileCard. Without a usable abstract, no model is called and a metadata-only
-card is produced (status ``insufficient_source``).
+Flow: usable abstract? -> LLM structured output (fact + persona text per claim)
+-> grounding (drop/downgrade unsupported claims) -> PaperPersonality.
+Interests (OpenAlex topic labels) and the family tree (OpenAlex citations) are attached
+from bibliographic metadata, never generated. Without a usable abstract no model is
+called and a metadata-only personality is produced (status ``insufficient_source``).
 """
 
 import hashlib
 import json
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Any
 
+from papercrush.profiles.family_tree import FamilyTreeSource, UnavailableFamilyTree
 from papercrush.profiles.grounding import ground_output, strip_instruction_like_sentences
-from papercrush.profiles.llm import LLMError, ProfileLLMClient, split_sentences
+from papercrush.profiles.llm import (
+    LLMError,
+    ProfileLLMClient,
+    split_sentences,
+    truncate_words,
+)
 from papercrush.profiles.schema import (
+    ABOUT_ME_MAX_WORDS,
     ABSTRACT_ONLY_DISCLAIMER,
     GENERATOR_VERSION,
     METADATA_ONLY_DISCLAIMER,
     PROMPT_VERSION,
+    Claim,
+    ClaimBasis,
     Evidence,
     EvidenceSource,
-    GroundedClaim,
-    PaperProfileCard,
+    FamilyTree,
+    PaperPersonality,
     PaperSnapshot,
     ProfileStatus,
-    SourceBasis,
+    SourceCoverage,
+    VerificationStatus,
 )
 
 MIN_ABSTRACT_WORDS = 30
+MAX_INTERESTS = 5
 
 
 def has_usable_abstract(paper: PaperSnapshot) -> bool:
@@ -34,8 +48,8 @@ def has_usable_abstract(paper: PaperSnapshot) -> bool:
 
 
 def compute_input_hash(paper: PaperSnapshot, provider: str, model: str) -> str:
-    """Cache key for a profile. Any change in source text, metadata used by the card,
-    generator version, or model yields a new key (and therefore a new generation)."""
+    """Cache key for a personality. Any change in source text, metadata used by the card,
+    generator/prompt version, or model yields a new key (and therefore a new generation)."""
     blob = json.dumps(
         {
             "generator_version": GENERATOR_VERSION,
@@ -57,14 +71,22 @@ def compute_input_hash(paper: PaperSnapshot, provider: str, model: str) -> str:
 @dataclass
 class GenerationResult:
     status: ProfileStatus
-    card: PaperProfileCard
-    source_basis: SourceBasis
+    personality: PaperPersonality
     provider: str | None
     model: str | None
     grounding_report: dict[str, Any]
 
+    @property
+    def source_coverage(self) -> SourceCoverage:
+        return self.personality.source_coverage
 
-def build_metadata_only_card(paper: PaperSnapshot) -> PaperProfileCard:
+
+def interests_for(paper: PaperSnapshot) -> list[str]:
+    """Standardised OpenAlex topic/keyword labels (already de-duplicated by normalize)."""
+    return paper.topics[:MAX_INTERESTS]
+
+
+def metadata_about_me(paper: PaperSnapshot) -> Claim:
     kind = (paper.work_type or "paper").replace("-", " ")
     parts = ["Hi! I'm a"]
     evidence: list[Evidence] = []
@@ -78,38 +100,58 @@ def build_metadata_only_card(paper: PaperSnapshot) -> PaperProfileCard:
         parts.append(f"from {paper.venue}")
         evidence.append(Evidence(source=EvidenceSource.METADATA, quote=f"venue: {paper.venue}"))
     if paper.topics:
-        parts.append(f"filed under {', '.join(paper.topics[:3])}")
+        parts.append(f"into {', '.join(paper.topics[:2])}")
         evidence.append(
-            Evidence(source=EvidenceSource.METADATA, quote=f"topics: {', '.join(paper.topics[:3])}")
+            Evidence(source=EvidenceSource.METADATA, quote=f"topics: {', '.join(paper.topics[:2])}")
         )
     if not evidence:
         evidence.append(Evidence(source=EvidenceSource.METADATA, quote=f"title: {paper.title}"))
     text = " ".join(parts) + ". My abstract is shy, so open my source to get to know me."
-    return PaperProfileCard(
-        source_basis=SourceBasis.METADATA_ONLY,
-        disclaimer=METADATA_ONLY_DISCLAIMER,
-        about_me=GroundedClaim(text=text, evidence=evidence[:3]),
+    return Claim(
+        text=truncate_words(text, ABOUT_ME_MAX_WORDS),
+        basis=ClaimBasis.METADATA,
+        evidence=evidence[:3],
     )
 
 
-def _extractive_about_me(abstract: str) -> GroundedClaim:
+def _first_sentence_about_me(abstract: str) -> Claim:
     first = (split_sentences(abstract) or [abstract])[0]
-    return GroundedClaim(
-        text=first[:400], evidence=[Evidence(source=EvidenceSource.ABSTRACT, quote=first[:800])]
+    return Claim(
+        text=truncate_words(first, ABOUT_ME_MAX_WORDS)[:400],
+        fact=first[:400],
+        basis=ClaimBasis.VERIFIED_QUOTE,
+        evidence=[Evidence(source=EvidenceSource.ABSTRACT, quote=first[:800])],
     )
 
 
 class ProfileGenerator:
-    def __init__(self, llm: ProfileLLMClient) -> None:
+    def __init__(self, llm: ProfileLLMClient, family: FamilyTreeSource | None = None) -> None:
         self.llm = llm
+        self.family = family or UnavailableFamilyTree()
+
+    def _family_tree(self, paper: PaperSnapshot) -> FamilyTree:
+        return self.family.family_tree(paper.openalex_id, paper.referenced_work_ids)
 
     def generate(self, paper: PaperSnapshot) -> GenerationResult:
         """Raises LLMError on model failure; callers decide whether to retry."""
+        now = datetime.now(UTC)
         if not has_usable_abstract(paper):
+            personality = PaperPersonality(
+                paper_id=paper.paper_id,
+                prompt_version=None,
+                provider=None,
+                model=None,
+                generated_at=now,
+                source_coverage=SourceCoverage.METADATA_ONLY,
+                verification_status=VerificationStatus.METADATA_ONLY,
+                disclaimer=METADATA_ONLY_DISCLAIMER,
+                about_me=metadata_about_me(paper),
+                interests=interests_for(paper),
+                family_tree=self._family_tree(paper),
+            )
             return GenerationResult(
                 status=ProfileStatus.INSUFFICIENT_SOURCE,
-                card=build_metadata_only_card(paper),
-                source_basis=SourceBasis.METADATA_ONLY,
+                personality=personality,
                 provider=None,
                 model=None,
                 grounding_report={"notes": ["no_usable_abstract: llm_not_called"]},
@@ -125,21 +167,31 @@ class ProfileGenerator:
         about_me = fields.about_me
         if about_me is None:
             report.notes.append("about_me_unsupported: replaced_with_first_abstract_sentence")
-            about_me = _extractive_about_me(abstract)
+            about_me = _first_sentence_about_me(abstract)
 
-        card = PaperProfileCard(
-            source_basis=SourceBasis.ABSTRACT_ONLY,
+        partial = bool(report.dropped) or fields.about_me is None
+        personality = PaperPersonality(
+            paper_id=paper.paper_id,
+            prompt_version=PROMPT_VERSION,
+            provider=self.llm.provider,
+            model=self.llm.model,
+            generated_at=now,
+            source_coverage=SourceCoverage.ABSTRACT_ONLY,
+            verification_status=(
+                VerificationStatus.PARTIALLY_VERIFIED if partial else VerificationStatus.VERIFIED
+            ),
             disclaimer=ABSTRACT_ONLY_DISCLAIMER,
             about_me=about_me,
-            main_contribution=fields.main_contribution,
-            method=fields.method,
             biggest_flex=fields.biggest_flex,
+            interests=interests_for(paper),
+            looking_for=fields.looking_for,
+            green_flags=fields.green_flags,
             red_flags=fields.red_flags,
+            family_tree=self._family_tree(paper),
         )
         return GenerationResult(
             status=ProfileStatus.READY,
-            card=card,
-            source_basis=SourceBasis.ABSTRACT_ONLY,
+            personality=personality,
             provider=self.llm.provider,
             model=self.llm.model,
             grounding_report=report.as_dict(),
@@ -150,7 +202,7 @@ __all__ = [
     "GenerationResult",
     "LLMError",
     "ProfileGenerator",
-    "build_metadata_only_card",
     "compute_input_hash",
     "has_usable_abstract",
+    "metadata_about_me",
 ]

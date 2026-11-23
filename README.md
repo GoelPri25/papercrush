@@ -5,7 +5,9 @@
 Android-first research paper discovery app. Swipe through source-grounded paper profiles, save matches, and eventually chat with papers.
 
 ## Current phase
-Phase 1: Expo mobile UI with 20 mock paper cards and local persistence. No backend or LLM API required yet.
+M0 Android app (Expo) with swipeable paper personality cards, plus the ingestion backend.
+The app ships an **offline snapshot of real OpenAlex papers** (no mock papers) and can switch to the live backend with one env var.
+Personality profiles: `docs/PERSONALITY_PROFILES.md`.
 
 ## Architecture (planned)
 - Mobile: React Native, Expo Router, TypeScript, Reanimated, Gesture Handler
@@ -20,6 +22,24 @@ Phase 1: Expo mobile UI with 20 mock paper cards and local persistence. No backe
 3. Use `prompts/02-mobile-mvp.md` for implementation.
 4. When bootstrapping the mobile app, run `npx create-expo-app@latest mobile` from the repository root, **only if `mobile/` is empty**. If the existing empty placeholder directory prevents creation, remove it first.
 5. Run mobile app following current Expo documentation.
+
+## Mobile app (Android, Expo)
+Code in `mobile/`. Needs Node 20+.
+
+```bash
+cd mobile
+npm install
+npx expo start            # scan the QR code with Expo Go on your Android phone
+```
+
+- Offline by default: decks come from `mobile/src/data/deck-*.json` (real OpenAlex records, labelled as an offline snapshot).
+- Live data: start the backend (below), then `EXPO_PUBLIC_API_URL=http://<your-computer-LAN-IP>:8000 npx expo start`.
+  Use `http://10.0.2.2:8000` from an Android emulator. The app never holds API keys.
+- Checks: `npm test`, `npx tsc --noEmit`, `npx expo lint`, `npx expo export --platform android` (bundle check).
+- Refresh the offline decks (needs network, no API key):
+  `cd backend && .venv/bin/python scripts/export_sample_deck.py --query "graph neural networks" --mode relevance --limit 15 --require-abstract --out ../mobile/src/data/deck-graphs.json`
+
+Manual test on a phone: onboarding → pick interests → swipe right (match) / left (pass) or use the buttons → Undo → tap a card for the full profile (flags, family tree, links) → Matches tab → You tab → Forget / Clear all data.
 
 ## Backend (paper ingestion + grounded profiles)
 Design: `docs/BACKEND_ARCHITECTURE.md`. Diagrams (a simple input → output overview, then system context, deployment, components, sequences, job state machine, grounding pipeline, ER model): `docs/SYSTEM_DESIGN.md`. Code lives in `backend/`. Requires Docker. For running tests locally you also need Python 3.12+.

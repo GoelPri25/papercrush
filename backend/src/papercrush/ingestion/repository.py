@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from papercrush.ingestion.dedupe import MAX_YEAR_GAP, MIN_TITLE_KEY_LEN
+from papercrush.ingestion.dedupe import MAX_YEAR_GAP, MIN_TITLE_KEY_LEN, dois_conflict
 from papercrush.ingestion.domain import NormalizedPaper
 from papercrush.models import Paper
 
@@ -26,7 +26,7 @@ def find_existing(session: Session, paper: NormalizedPaper) -> Paper | None:
     if len(paper.title_key) >= MIN_TITLE_KEY_LEN:
         candidates = session.scalars(select(Paper).where(Paper.title_key == paper.title_key)).all()
         for candidate in candidates:
-            if paper.doi and candidate.doi and paper.doi != candidate.doi:
+            if dois_conflict(paper.doi, candidate.doi):
                 continue
             if (
                 candidate.publication_year is None
@@ -58,6 +58,7 @@ def _apply(row: Paper, paper: NormalizedPaper, *, is_new: bool) -> None:
     row.work_type = paper.work_type or row.work_type
     row.language = paper.language or row.language
     row.is_retracted = paper.is_retracted
+    row.referenced_work_ids = paper.referenced_work_ids or (row.referenced_work_ids or [])
     row.metadata_source = "openalex"
     row.source_updated_at = paper.source_updated_at
     row.retrieved_at = datetime.now(UTC)

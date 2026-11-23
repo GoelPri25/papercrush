@@ -51,6 +51,7 @@ class Paper(Base):
     work_type: Mapped[str | None] = mapped_column(String(64))
     language: Mapped[str | None] = mapped_column(String(16))
     is_retracted: Mapped[bool] = mapped_column(Boolean, default=False)
+    referenced_work_ids: Mapped[list[str]] = mapped_column(JSONB, default=list)
     metadata_source: Mapped[str] = mapped_column(String(32), default="openalex")
     source_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     retrieved_at: Mapped[datetime] = mapped_column(

@@ -11,9 +11,20 @@ from typing import Any, Literal
 
 import httpx
 
+from papercrush.config import Settings
+
 logger = logging.getLogger(__name__)
 
-SearchMode = Literal["relevance", "latest"]
+SearchMode = Literal["relevance", "latest", "most_cited"]
+
+_SORTS: dict[str, str] = {
+    "relevance": "relevance_score:desc",
+    "latest": "publication_date:desc",
+    "most_cited": "cited_by_count:desc",
+}
+# Fields needed to show a related paper in a "family tree".
+RELATED_FIELDS = "id,doi,display_name,publication_year,cited_by_count"
+MAX_IDS_PER_FILTER = 50
 
 WORK_FIELDS = ",".join(
     [
@@ -36,6 +47,7 @@ WORK_FIELDS = ",".join(
         "language",
         "is_retracted",
         "updated_date",
+        "referenced_works",
     ]
 )
 
@@ -118,9 +130,12 @@ class OpenAlexClient:
         from_year: int | None = None,
         to_year: int | None = None,
         open_access_only: bool = False,
+        require_abstract: bool = False,
         per_page: int = 25,
     ) -> OpenAlexPage:
         filters = ["is_retracted:false"]
+        if require_abstract:
+            filters.append("has_abstract:true")
         if from_year is not None:
             filters.append(f"from_publication_date:{from_year}-01-01")
         if to_year is not None:
@@ -133,11 +148,36 @@ class OpenAlexClient:
         params: dict[str, str | int] = {
             "search": query,
             "filter": ",".join(filters),
-            "sort": "relevance_score:desc" if mode == "relevance" else "publication_date:desc",
+            "sort": _SORTS[mode],
             "per-page": max(1, min(per_page, 100)),
             "select": WORK_FIELDS,
         }
-        payload = self._get("/works", params)
+        return self._page(self._get("/works", params))
+
+    def get_works(self, openalex_ids: list[str]) -> list[dict[str, Any]]:
+        """Fetch brief records for known OpenAlex work ids (e.g. a paper's references)."""
+        ids = [i for i in dict.fromkeys(openalex_ids) if i][:MAX_IDS_PER_FILTER]
+        if not ids:
+            return []
+        params: dict[str, str | int] = {
+            "filter": "openalex_id:" + "|".join(ids),
+            "per-page": len(ids),
+            "select": RELATED_FIELDS,
+        }
+        return self._page(self._get("/works", params)).results
+
+    def citing_works(self, openalex_id: str, limit: int = 5) -> list[dict[str, Any]]:
+        """Most-cited works that cite the given work (verified follow-ups)."""
+        params: dict[str, str | int] = {
+            "filter": f"cites:{openalex_id},is_retracted:false",
+            "sort": "cited_by_count:desc",
+            "per-page": max(1, min(limit, 25)),
+            "select": RELATED_FIELDS,
+        }
+        return self._page(self._get("/works", params)).results
+
+    @staticmethod
+    def _page(payload: dict[str, Any]) -> OpenAlexPage:
         results = payload.get("results")
         if not isinstance(results, list):
             raise OpenAlexError("OpenAlex response missing 'results' list")
@@ -217,3 +257,14 @@ def _parse_retry_after(value: str | None) -> float | None:
         return min(max(float(value), 0.0), 30.0)
     except ValueError:
         return None
+
+
+def client_from_settings(settings: Settings) -> OpenAlexClient:
+    return OpenAlexClient(
+        settings.openalex_base_url,
+        mailto=settings.openalex_mailto,
+        api_key=settings.openalex_api_key.get_secret_value() if settings.openalex_api_key else None,
+        timeout_s=settings.openalex_timeout_s,
+        max_retries=settings.openalex_max_retries,
+        requests_per_second=settings.openalex_requests_per_second,
+    )

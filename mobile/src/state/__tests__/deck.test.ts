@@ -1,0 +1,34 @@
+import { currentId, deckReducer, deckSummary, emptyDeck, isFinished } from '../deck';
+
+const loaded = deckReducer(emptyDeck, { type: 'load', ids: ['a', 'b', 'a', 'c'] });
+
+test('load dedupes ids and starts at the top', () => {
+  expect(loaded.ids).toEqual(['a', 'b', 'c']);
+  expect(currentId(loaded)).toBe('a');
+});
+
+test('match and pass advance and are recorded distinctly', () => {
+  let s = deckReducer(loaded, { type: 'decide', decision: 'match' });
+  s = deckReducer(s, { type: 'decide', decision: 'pass' });
+  expect(currentId(s)).toBe('c');
+  expect(s.history).toEqual([
+    { paperId: 'a', decision: 'match' },
+    { paperId: 'b', decision: 'pass' },
+  ]);
+  expect(deckSummary(s)).toEqual({ matched: ['a'], passed: 1, seen: 2 });
+});
+
+test('undo restores the previous card; undo on empty history is a no-op', () => {
+  const s = deckReducer(loaded, { type: 'decide', decision: 'match' });
+  const back = deckReducer(s, { type: 'undo' });
+  expect(currentId(back)).toBe('a');
+  expect(back.history).toEqual([]);
+  expect(deckReducer(back, { type: 'undo' })).toBe(back);
+});
+
+test('deck finishes and ignores extra decisions', () => {
+  let s = loaded;
+  for (let i = 0; i < 3; i++) s = deckReducer(s, { type: 'decide', decision: 'pass' });
+  expect(isFinished(s)).toBe(true);
+  expect(deckReducer(s, { type: 'decide', decision: 'match' })).toBe(s);
+});

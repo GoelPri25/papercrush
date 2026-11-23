@@ -1,0 +1,84 @@
+/**
+ * The user's stored data: saved matches and an interaction log.
+ * Match and pass are modelled distinctly; a pass is a skip, not a negative label.
+ */
+import type { Paper } from '@/models/paper';
+
+import type { Decision } from './deck';
+
+export const LIBRARY_VERSION = 1;
+
+export interface Interaction {
+  paperId: string;
+  title: string;
+  decision: Decision;
+  at: string;
+  /** Which ranking produced the card (for future evaluation). */
+  algorithmVersion: string;
+  surface: 'deck' | 'search' | 'detail';
+}
+
+export interface SavedMatch {
+  paper: Paper;
+  savedAt: string;
+}
+
+export interface Library {
+  version: number;
+  matches: SavedMatch[];
+  interactions: Interaction[];
+}
+
+export const emptyLibrary: Library = { version: LIBRARY_VERSION, matches: [], interactions: [] };
+const MAX_INTERACTIONS = 500;
+
+export function recordDecision(
+  lib: Library,
+  paper: Paper,
+  decision: Decision,
+  meta: { at: string; algorithmVersion: string; surface: Interaction['surface'] },
+): Library {
+  const interactions = [
+    ...lib.interactions,
+    { paperId: paper.id, title: paper.title, decision, ...meta },
+  ].slice(-MAX_INTERACTIONS);
+  const already = lib.matches.some((m) => m.paper.id === paper.id);
+  const matches =
+    decision === 'match' && !already ? [{ paper, savedAt: meta.at }, ...lib.matches] : lib.matches;
+  return { ...lib, matches, interactions };
+}
+
+/** Undo the most recent interaction for this paper (and its save, if no other match remains). */
+export function undoDecision(lib: Library, paperId: string): Library {
+  const idx = lib.interactions.map((i) => i.paperId).lastIndexOf(paperId);
+  if (idx === -1) return lib;
+  const interactions = lib.interactions.filter((_, i) => i !== idx);
+  const stillMatched = interactions.some((i) => i.paperId === paperId && i.decision === 'match');
+  const matches = stillMatched ? lib.matches : lib.matches.filter((m) => m.paper.id !== paperId);
+  return { ...lib, matches, interactions };
+}
+
+export function removeMatch(lib: Library, paperId: string): Library {
+  return {
+    ...lib,
+    matches: lib.matches.filter((m) => m.paper.id !== paperId),
+    interactions: lib.interactions.filter((i) => i.paperId !== paperId),
+  };
+}
+
+export const isMatched = (lib: Library, paperId: string): boolean =>
+  lib.matches.some((m) => m.paper.id === paperId);
+
+/** Defensive parse of persisted JSON: unknown/corrupt data resets instead of crashing. */
+export function parseLibrary(raw: string | null): Library {
+  if (!raw) return emptyLibrary;
+  try {
+    const data = JSON.parse(raw) as Partial<Library>;
+    if (data.version !== LIBRARY_VERSION || !Array.isArray(data.matches) || !Array.isArray(data.interactions)) {
+      return emptyLibrary;
+    }
+    return { version: LIBRARY_VERSION, matches: data.matches, interactions: data.interactions };
+  } catch {
+    return emptyLibrary;
+  }
+}

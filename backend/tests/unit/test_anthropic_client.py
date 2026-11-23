@@ -21,10 +21,14 @@ PAPER = PaperSnapshot(
 )
 
 OUTPUT: dict[str, Any] = {
-    "about_me": {"text": "I'm SparseMatch.", "evidence_quotes": ["We propose SparseMatch"]},
-    "main_contribution": None,
-    "method": None,
+    "about_me": {
+        "fact": "Proposes SparseMatch.",
+        "persona_text": "I'm SparseMatch.",
+        "evidence_quotes": ["We propose SparseMatch"],
+    },
     "biggest_flex": None,
+    "looking_for": [],
+    "green_flags": [],
     "red_flags": [],
 }
 

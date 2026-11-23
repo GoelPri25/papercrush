@@ -36,7 +36,9 @@ def test_clean_text_strips_markup() -> None:
 
 
 def test_full_record() -> None:
-    paper = normalize_work(work(7))
+    paper = normalize_work(
+        work(7, referenced_works=["https://openalex.org/W2", "https://openalex.org/W3", "junk"])
+    )
     assert paper is not None
     assert paper.openalex_id == "W1007"
     assert paper.doi == "10.9999/synth.7"
@@ -46,6 +48,7 @@ def test_full_record() -> None:
     assert paper.venue == "Synthetic Proceedings"
     assert paper.topics == ["Natural Language Processing", "Attention"]
     assert paper.abstract == SAMPLE_ABSTRACT
+    assert paper.referenced_work_ids == ["W2", "W3"]
 
 
 def test_incomplete_record_keeps_missing_fields_missing() -> None:

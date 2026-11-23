@@ -1,11 +1,12 @@
-"""Pluggable profile generators ("LLM clients").
+"""Pluggable personality generators ("LLM clients").
 
 - ``ExtractiveProfileClient``: deterministic, offline, free. Picks abstract sentences by
-  simple cues. Grounded by construction. Default for local dev and CI.
-- ``AnthropicProfileClient``: calls Claude with a structured-output schema. Opt-in via
-  PAPERCRUSH_LLM_PROVIDER=anthropic and ANTHROPIC_API_KEY (paid usage).
+  simple cues and uses them verbatim (no creative rewrite). Grounded by construction.
+  Default for local dev and CI.
+- ``AnthropicProfileClient``: calls the Anthropic API with a structured-output schema.
+  Opt-in via PAPERCRUSH_LLM_PROVIDER=anthropic and ANTHROPIC_API_KEY (paid usage).
 
-Both return ``LLMProfileOutput``, which is always grounded afterwards by the generator.
+Both return ``LLMPersonalityOutput``, which is always grounded afterwards.
 """
 
 import logging
@@ -18,7 +19,14 @@ from pydantic import ValidationError
 
 from papercrush.config import Settings
 from papercrush.profiles.prompt import SYSTEM_PROMPT, build_user_message
-from papercrush.profiles.schema import LLMClaim, LLMProfileOutput, PaperSnapshot
+from papercrush.profiles.schema import (
+    ABOUT_ME_MAX_WORDS,
+    LLMClaim,
+    LLMGreenFlag,
+    LLMPersonalityOutput,
+    LLMRedFlag,
+    PaperSnapshot,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -33,7 +41,7 @@ class ProfileLLMClient(Protocol):
     provider: str
     model: str
 
-    def generate_profile(self, paper: PaperSnapshot) -> LLMProfileOutput: ...
+    def generate_profile(self, paper: PaperSnapshot) -> LLMPersonalityOutput: ...
 
 
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])")
@@ -42,6 +50,8 @@ _CONTRIBUTION = re.compile(
     re.I,
 )
 _METHOD = re.compile(r"\b(method|approach|framework|architecture|algorithm|using|based on)\b", re.I)
+# A strength must describe *this* paper's work, not background ("existing models are...").
+_OWN_WORK = re.compile(r"\b(we|our|ours|the proposed|this (paper|work))\b", re.I)
 _RESULT = re.compile(
     r"\b(outperform\w*|improv\w*|achiev\w*|state-of-the-art|surpass\w*|reduc\w*)\b", re.I
 )
@@ -54,46 +64,67 @@ def split_sentences(text: str) -> list[str]:
     return [s.strip() for s in _SENTENCE_SPLIT.split(text) if len(s.split()) >= 3]
 
 
+def truncate_words(text: str, max_words: int) -> str:
+    words = text.split()
+    return text if len(words) <= max_words else " ".join(words[:max_words]) + "\u2026"
+
+
 class ExtractiveProfileClient:
     provider = "extractive"
-    model = "extractive-v1"
+    model = "extractive-v2"
 
-    def generate_profile(self, paper: PaperSnapshot) -> LLMProfileOutput:
+    def generate_profile(self, paper: PaperSnapshot) -> LLMPersonalityOutput:
         sentences = split_sentences(paper.abstract or "")
         if not sentences:
             raise LLMError("abstract has no usable sentences", retryable=False)
 
         used: set[str] = set()
 
-        def take(pattern: re.Pattern[str], *, needs_digit: bool = False) -> LLMClaim | None:
+        def take(
+            pattern: re.Pattern[str], *, needs_digit: bool = False, own_work: bool = False
+        ) -> str | None:
             # Each sentence is used for at most one field, so cards don't repeat themselves.
             for s in sentences:
                 if s in used or not pattern.search(s):
                     continue
                 if needs_digit and not re.search(r"\d", s):
                     continue
+                if own_work and not _OWN_WORK.search(s):
+                    continue
                 used.add(s)
-                return LLMClaim(text=s, evidence_quotes=[s])
+                return s
             return None
 
-        contribution = take(_CONTRIBUTION)
-        opening = sentences[0]
-        about = LLMClaim(text=opening, evidence_quotes=[opening])
-        used.add(opening)
-        method = take(_METHOD)
-        flex = take(_RESULT, needs_digit=True)
-        flags = [c for _ in range(2) if (c := take(_LIMITATION))]
-        return LLMProfileOutput(
-            about_me=about,
-            main_contribution=contribution,
-            method=method,
-            biggest_flex=flex,
-            red_flags=flags,
+        def claim(sentence: str, max_words: int | None = None) -> LLMClaim:
+            text = truncate_words(sentence, max_words) if max_words else sentence
+            return LLMClaim(fact=sentence, persona_text=text, evidence_quotes=[sentence])
+
+        intro = take(_CONTRIBUTION) or sentences[0]
+        used.add(intro)
+        flex = take(_RESULT, needs_digit=True) or take(_RESULT)
+        method = take(_METHOD, own_work=True)
+        second_result = take(_RESULT, own_work=True)
+        green: list[LLMGreenFlag] = []
+        if method:
+            green.append(LLMGreenFlag(**claim(method).model_dump(), kind="architectural"))
+        if second_result:
+            green.append(LLMGreenFlag(**claim(second_result).model_dump(), kind="experimental"))
+        red = [
+            LLMRedFlag(**claim(s).model_dump(), origin="author_reported")
+            for _ in range(2)
+            if (s := take(_LIMITATION))
+        ]
+        return LLMPersonalityOutput(
+            about_me=claim(intro, ABOUT_ME_MAX_WORDS),
+            biggest_flex=claim(flex) if flex else None,
+            looking_for=[],  # needs judgement; an extractive generator can't infer it honestly
+            green_flags=green,
+            red_flags=red,
         )
 
 
 # JSON schema the API constrains output to (structured outputs); validated again locally.
-_OUTPUT_SCHEMA = anthropic.transform_schema(LLMProfileOutput)
+_OUTPUT_SCHEMA = anthropic.transform_schema(LLMPersonalityOutput)
 
 
 class AnthropicProfileClient:
@@ -115,11 +146,11 @@ class AnthropicProfileClient:
         self.model = model
         self._effort = effort
 
-    def generate_profile(self, paper: PaperSnapshot) -> LLMProfileOutput:
+    def generate_profile(self, paper: PaperSnapshot) -> LLMPersonalityOutput:
         try:
             response = self._client.beta.messages.create(
                 model=self.model,
-                max_tokens=4000,
+                max_tokens=8000,
                 system=SYSTEM_PROMPT,
                 messages=[{"role": "user", "content": build_user_message(paper)}],
                 output_config={
@@ -158,7 +189,7 @@ class AnthropicProfileClient:
             raise LLMError("model output truncated", retryable=True)
         text = next((b.text for b in response.content if b.type == "text"), "")
         try:
-            return LLMProfileOutput.model_validate_json(text)
+            return LLMPersonalityOutput.model_validate_json(text)
         except ValidationError as exc:
             raise LLMError("model output failed schema validation", retryable=True) from exc
 
