@@ -5,6 +5,7 @@ generation. Parts that are only planned are drawn with dashed lines and labelled
 *planned*. Explanations are in [`BACKEND_ARCHITECTURE.md`](BACKEND_ARCHITECTURE.md).
 The diagrams use Mermaid, which GitHub renders inline.
 
+0. [Big picture (built + planned)](#0-big-picture-built--planned)
 1. [System context](#1-system-context)
 2. [Containers and deployment](#2-containers-and-deployment-docker-compose)
 3. [Backend components](#3-backend-components)
@@ -16,6 +17,87 @@ The diagrams use Mermaid, which GitHub renders inline.
 9. [Data model](#9-data-model-er-diagram)
 10. [Failure handling](#10-failure-handling-and-degradation)
 11. [Roadmap view](#11-roadmap-view)
+
+---
+
+## 0. Big picture (built + planned)
+
+Solid blue boxes are built. Grey dashed boxes are planned (M1 to M3). Solid arrows are
+data flows that run today; dotted arrows are planned flows.
+
+```mermaid
+flowchart TB
+    app["📱 Android App<br/>React Native + Expo"]
+
+    subgraph BACKEND["FastAPI backend"]
+        direction TB
+        api["FastAPI API<br/>/v1/papers/*"]
+        auth["Auth + Research Profiles"]
+        swipes["Swipe Feedback<br/>Match / Pass / Undo"]
+        search["Search Service<br/>fetch → normalize → dedupe → save"]
+        disc["Discovery Service<br/>decks of 20"]
+    end
+
+    subgraph SOURCES["Paper sources"]
+        openalex["OpenAlex API"]
+        s2["Semantic Scholar API"]
+    end
+
+    subgraph AI["Profile pipeline (async)"]
+        direction TB
+        queue["Job Queue<br/>paper_profiles table<br/>dedup key: paper + version + input hash"]
+        worker["Profile Worker<br/>SKIP LOCKED · retries"]
+        gen["LLM Profile Generator<br/>structured JSON<br/>extractive default · Anthropic opt-in"]
+        val["Schema + Evidence Validation<br/>verbatim quotes · numbers · injection filter"]
+        meta["Metadata-only card<br/>no abstract → no LLM call"]
+    end
+
+    subgraph REC["Recommendations"]
+        emb["Embedding Model"]
+        rec["Recommendation Engine<br/>relevance + novelty"]
+    end
+
+    pg[("PostgreSQL<br/>papers · profiles · search logs<br/>(users, swipes: planned)")]
+    vec[("pgvector<br/>paper embeddings")]
+
+    app -- "search" --> api
+    api -- "paper cards + profile status" --> app
+    app -. "swipe, save, undo" .-> api
+
+    api --> search
+    search -- "query + filters" --> openalex
+    search -. "later" .-> s2
+    search -- "upsert papers" --> pg
+    search -- "enqueue (never waits)" --> queue
+
+    queue --> worker
+    worker -- "has abstract" --> gen --> val -- "grounded card" --> pg
+    worker -- "no abstract" --> meta --> pg
+
+    api -.-> auth -.-> pg
+    api -.-> swipes -.-> pg
+    api -.-> disc
+    disc -. "get candidates" .-> rec
+    pg -. "user preferences" .-> rec
+    worker -. "embed new papers" .-> emb -.-> vec -.-> rec
+    rec -. "20 ranked papers" .-> disc
+
+    classDef built fill:#0b3a66,stroke:#5aa9ff,color:#e8f2ff;
+    classDef planned fill:#2b2b2b,stroke:#9e9e9e,color:#d0d0d0,stroke-dasharray: 5 4;
+    classDef store fill:#1f2d3d,stroke:#5aa9ff,color:#e8f2ff;
+    classDef plannedStore fill:#2b2b2b,stroke:#9e9e9e,color:#d0d0d0,stroke-dasharray: 5 4;
+    classDef client fill:#3a2f5b,stroke:#b39ddb,color:#f3eaff;
+
+    class api,search,openalex,queue,worker,gen,val,meta built;
+    class auth,swipes,disc,s2,emb,rec planned;
+    class pg store;
+    class vec plannedStore;
+    class app client;
+```
+
+How this differs from a common first sketch: normalization and deduplication happen
+**inside the search request**, not in a queued worker, so papers come back immediately.
+Only profile generation is queued, and the app polls each paper's profile status.
 
 ---
 
