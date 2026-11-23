@@ -1,6 +1,7 @@
 # Backend architecture: paper ingestion + grounded profiles
 
 Status: implemented (M1 ingestion slice + M2 profile service foundation).
+Diagrams: [`SYSTEM_DESIGN.md`](SYSTEM_DESIGN.md).
 Out of scope here: personalised recommendations, embeddings, RAG/chat, Arena, Factory, sessions/swipes API.
 
 ## Components
