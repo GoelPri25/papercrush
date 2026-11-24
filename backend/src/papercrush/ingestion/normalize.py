@@ -13,6 +13,11 @@ from papercrush.ingestion.domain import Author, NormalizedPaper
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
+# Some OpenAlex abstracts contain escape sequences as literal text ("results.\\nThe"), which
+# would show as "\\n" in the app. LaTeX commands that start the same way are kept.
+_LITERAL_ESCAPE_RE = re.compile(
+    r"\\[nrt](?!abla|eq|u\b|ewline|ot\b|otin|heta|imes|au\b|ext|ilde|ho\b|ight|m\b|o\b)"
+)
 _DOI_RE = re.compile(r"^(?:https?://(?:dx\.)?doi\.org/|doi:)", re.IGNORECASE)
 MAX_TOPICS = 5
 MAX_AUTHORS = 100
@@ -23,6 +28,7 @@ def clean_text(value: Any) -> str | None:
     if not isinstance(value, str):
         return None
     text = _TAG_RE.sub(" ", html.unescape(value))
+    text = _LITERAL_ESCAPE_RE.sub(" ", text)
     text = _WS_RE.sub(" ", text).strip()
     return text or None
 

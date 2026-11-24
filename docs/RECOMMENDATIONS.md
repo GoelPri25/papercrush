@@ -101,3 +101,16 @@ ollama pull nomic-embed-text      # once; Ollama must be running on the host
 docker compose up --build         # the db image is now pgvector/pgvector:pg16
 ```
 Set `PAPERCRUSH_EMBEDDING_PROVIDER=none` to run without embeddings.
+
+## Card fact sheets (facts-v1)
+
+Swipe cards show short labelled facts (TL;DR, task, method, data, beats, also, code,
+strength chips) instead of abstract sentences. The worker writes them after the instant
+profile, on a separate thread paced for the free tier (`PAPERCRUSH_PROFILE_FACTS_*`,
+default `openai/gpt-oss-20b` on the search LLM endpoint, ~9 papers/min, newest deck first).
+
+Each fact must come with a verbatim abstract quote; it is dropped if the quote is not in
+the abstract, a dataset/baseline name is not in the abstract, a number is not in its quote,
+or the value is too long. Drops are logged in `grounding_report.facts`. Quota errors retry
+(up to 3 attempts); with no LLM configured, cards fall back to the grounded profile.
+The big number on the card still comes from the deterministic extractor, never the LLM.

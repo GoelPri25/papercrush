@@ -9,8 +9,9 @@
 import uuid
 from collections.abc import Iterable
 from datetime import UTC, datetime, timedelta
+from typing import Any
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import distinct_on, insert
 from sqlalchemy.orm import Session
 
@@ -39,6 +40,9 @@ def snapshot(paper: Paper) -> PaperSnapshot:
 
 
 def enqueue_profiles(session: Session, papers: Iterable[Paper], provider: str, model: str) -> int:
+    """Queue profiles in the given order: the worker claims oldest first, so the first
+    card of a deck is written first (timestamps differ by a microsecond to keep order)."""
+    base = datetime.now(UTC)
     rows = [
         {
             "id": uuid.uuid4(),
@@ -47,8 +51,9 @@ def enqueue_profiles(session: Session, papers: Iterable[Paper], provider: str, m
             "input_hash": compute_input_hash(snapshot(p), provider, model),
             "status": ProfileStatus.PENDING.value,
             "attempts": 0,
+            "created_at": base + timedelta(microseconds=i),
         }
-        for p in papers
+        for i, p in enumerate(papers)
     ]
     if not rows:
         return 0
@@ -137,3 +142,60 @@ def mark_superseded(job: PaperProfile) -> None:
     job.status = ProfileStatus.SUPERSEDED.value
     job.locked_at = None
     job.completed_at = datetime.now(UTC)
+
+
+# ---- fact sheets (second, LLM stage on ready profiles) ----------------------------------
+# The state lives in the profile content (``facts_status``), so no new table is needed:
+# pending -> running -> ready | unavailable (retries go back to pending).
+
+
+def _facts_rows(session: Session, state: str, limit: int) -> list[PaperProfile]:
+    return list(
+        session.scalars(
+            select(PaperProfile)
+            .where(
+                PaperProfile.status == ProfileStatus.READY.value,
+                PaperProfile.generator_version == GENERATOR_VERSION,
+                PaperProfile.content["facts_status"].astext == state,
+            )
+            # Newest deck first (that's what the user is swiping now), card order within it.
+            # A deck's jobs share one enqueue timestamp, a microsecond apart.
+            .order_by(
+                func.date_trunc("second", PaperProfile.created_at).desc(), PaperProfile.created_at
+            )
+            .limit(limit)
+            .with_for_update(skip_locked=True)
+        )
+    )
+
+
+def claim_facts(session: Session, batch_size: int, stale_after_s: int) -> list[PaperProfile]:
+    """Newest deck first, in card order. Also re-queues fact jobs stuck in "running"."""
+    now = datetime.now(UTC)
+    for row in _facts_rows(session, "running", 50):
+        if row.locked_at is None or row.locked_at < now - timedelta(seconds=stale_after_s):
+            row.content = {**(row.content or {}), "facts_status": "pending"}
+    session.flush()
+    rows = _facts_rows(session, "pending", batch_size)
+    for row in rows:
+        row.content = {**(row.content or {}), "facts_status": "running"}
+        row.locked_at = now
+    return rows
+
+
+def finish_facts(
+    row: PaperProfile,
+    status: str,
+    facts: dict[str, Any] | None,
+    report: dict[str, Any],
+    max_attempts: int,
+) -> str:
+    content = dict(row.content or {})
+    attempts = int(content.get("facts_attempts", 0)) + 1
+    if status == "retry":
+        status = "unavailable" if attempts >= max_attempts else "pending"
+    content.update(facts_status=status, facts=facts, facts_attempts=attempts)
+    row.content = content
+    row.grounding_report = {**(row.grounding_report or {}), "facts": report}
+    row.locked_at = None
+    return status

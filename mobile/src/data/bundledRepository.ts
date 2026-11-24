@@ -4,7 +4,7 @@
  */
 import { cleanIntent, hasIntent } from '@/lib/intent';
 import { explainLocalMatch, queryTerms } from '@/lib/match';
-import type { DeckResult, Paper, Topic } from '@/models/paper';
+import type { DeckResult, Paper, ProfileOut, Topic } from '@/models/paper';
 
 import type { DeckRequest, PaperRepository } from './repository';
 
@@ -124,6 +124,10 @@ export class BundledPaperRepository implements PaperRepository {
       sourceLabel: this.label,
       notice: this.notice(),
     };
+  }
+
+  async getProfile(id: string): Promise<ProfileOut | null> {
+    return this.byId.get(id)?.profile ?? null;
   }
 
   async getPaper(id: string): Promise<Paper | null> {

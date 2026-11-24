@@ -50,6 +50,27 @@ export interface FamilyTree {
   follow_ups: FamilyMember[];
 }
 
+/** One short card fact and the verbatim abstract quote behind it. */
+export interface Fact {
+  value: string;
+  quote: string;
+}
+
+/** LLM-compressed fact sheet; every item verified against the abstract on the server. */
+export interface PaperFacts {
+  version: string;
+  tldr?: Fact | null;
+  task?: Fact | null;
+  method?: Fact | null;
+  data: Fact[];
+  beats: Fact[];
+  also?: Fact | null;
+  code?: Fact | null;
+  strengths: Fact[];
+}
+
+export type FactsStatus = 'disabled' | 'pending' | 'running' | 'ready' | 'unavailable';
+
 export interface PaperPersonality {
   schema_version: string;
   paper_id: string;
@@ -68,6 +89,8 @@ export interface PaperPersonality {
   green_flags: GreenFlag[];
   red_flags: RedFlag[];
   family_tree: FamilyTree;
+  facts?: PaperFacts | null;
+  facts_status?: FactsStatus;
 }
 
 export interface ProfileOut {

@@ -1,5 +1,5 @@
 /** Live repository: talks to the PaperCrush FastAPI backend. Holds no API keys. */
-import type { DeckResult, Paper, SearchMode, Topic } from '@/models/paper';
+import type { DeckResult, Paper, ProfileOut, SearchMode, Topic } from '@/models/paper';
 
 import { cleanIntent, hasIntent } from '@/lib/intent';
 
@@ -47,7 +47,10 @@ export class ApiPaperRepository implements PaperRepository {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), json === undefined ? TIMEOUT_MS : DECK_TIMEOUT_MS);
     try {
-      const res = await this.fetchImpl(`${this.baseUrl.replace(/\/$/, '')}${path}`, {
+      // Call fetch unbound: browsers throw "Illegal invocation" when window.fetch is called
+      // as a method of another object (this broke the web build; native didn't care).
+      const doFetch = this.fetchImpl;
+      const res = await doFetch(`${this.baseUrl.replace(/\/$/, '')}${path}`, {
         signal: controller.signal,
         ...(json === undefined
           ? { headers: { Accept: 'application/json' } }
@@ -105,6 +108,15 @@ export class ApiPaperRepository implements PaperRepository {
     const qs = new URLSearchParams({ q: query.trim(), limit: '12' });
     const body = await this.get<{ results: Topic[] }>(`/v1/topics?${qs.toString()}`);
     return body.results;
+  }
+
+  async getProfile(id: string): Promise<ProfileOut | null> {
+    try {
+      return await this.get<ProfileOut>(`/v1/papers/${encodeURIComponent(id)}/profile`);
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 404) return null;
+      throw e;
+    }
   }
 
   async getPaper(id: string): Promise<Paper | null> {

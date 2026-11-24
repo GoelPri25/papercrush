@@ -150,3 +150,13 @@ describe('ApiPaperRepository', () => {
     expect(await repo.getPaper('abc')).toBeNull();
   });
 });
+
+test('fetch is called unbound, as browsers require (web build)', async () => {
+  // Mimics window.fetch: throws "Illegal invocation" when called as another object's method.
+  const strictFetch = function (this: unknown, input: string) {
+    if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation');
+    return Promise.resolve({ ok: true, json: async () => ({ results: [{ id: 'T1', name: 'Graphs', keywords: [] }] }), input });
+  };
+  const repo = new ApiPaperRepository('http://x', strictFetch as unknown as typeof fetch);
+  await expect(repo.searchTopics('graphs')).resolves.toHaveLength(1);
+});

@@ -141,3 +141,119 @@ def test_stale_running_jobs_are_requeued(client: TestClient, database: Database)
         )
         s.commit()
     assert Worker(database, ProfileGenerator(ExtractiveProfileClient()), SETTINGS).run_once() == 1
+
+
+def test_jobs_are_claimed_in_the_order_they_were_queued(database: Database) -> None:
+    from papercrush.models import Paper
+    from papercrush.profiles import jobs
+
+    with database.session() as s:
+        papers = [
+            Paper(
+                openalex_id=f"W{900 + i}",
+                title=f"Ordered paper {i}",
+                title_key=f"ordered paper {i}",
+                abstract="We propose a method. It improves accuracy.",
+                source_url=f"https://openalex.org/W{900 + i}",
+            )
+            for i in range(5)
+        ]
+        s.add_all(papers)
+        s.flush()
+        order = [papers[i].id for i in (3, 0, 4, 1, 2)]  # deck order, not insert order
+        by_id = {p.id: p for p in papers}
+        jobs.enqueue_profiles(s, [by_id[i] for i in order], "extractive", "m")
+        s.commit()
+    with database.session() as s:
+        claimed = [j.paper_id for j in jobs.claim_jobs(s, 5)]
+        s.rollback()
+    assert claimed == order
+
+
+def test_fact_sheets_are_written_after_profiles_and_retried_on_quota(
+    client: TestClient, database: Database
+) -> None:
+    import json as _json
+
+    from papercrush.llm.client import ChatResult, LLMRateLimited
+    from papercrush.profiles.facts import FactsWriter
+
+    class Fake:
+        model = "fake-20b"
+
+        def __init__(self) -> None:
+            self.outcomes: list[Any] = [
+                LLMRateLimited(1.0),
+                ChatResult(
+                    content=_json.dumps(
+                        {
+                            "task": {
+                                "value": "Long-document attention",
+                                "quote": "attention method for long documents",
+                            },
+                            "beats": [
+                                {
+                                    "value": "dense baselines",
+                                    "quote": "4.2 points over dense baselines",
+                                }
+                            ],
+                        }
+                    ),
+                    tool_calls=[],
+                    message={},
+                ),
+            ]
+
+        def chat(self, messages: Any, **kw: Any) -> ChatResult:
+            out = self.outcomes.pop(0)
+            if isinstance(out, Exception):
+                raise out
+            return out  # type: ignore[no-any-return]
+
+    (paper_id,) = seed(client, work(1))
+    facts = FactsWriter(Fake())
+    worker = Worker(
+        database, ProfileGenerator(ExtractiveProfileClient(), facts_enabled=True), SETTINGS, facts
+    )
+    assert worker.run_once() == 1
+    profile = client.get(f"/v1/papers/{paper_id}/profile").json()
+    assert profile["status"] == "ready"
+    assert profile["personality"]["facts_status"] == "pending"  # card usable meanwhile
+
+    assert worker.run_facts_once() == 1  # quota hit -> back to pending
+    assert client.get(f"/v1/papers/{paper_id}/profile").json()["personality"]["facts_status"] == (
+        "pending"
+    )
+    assert worker.run_facts_once() == 1
+    persona = client.get(f"/v1/papers/{paper_id}/profile").json()["personality"]
+    assert persona["facts_status"] == "ready"
+    assert persona["facts"]["task"]["value"] == "Long-document attention"
+    assert [b["value"] for b in persona["facts"]["beats"]] == ["dense baselines"]
+    assert worker.run_facts_once() == 0
+
+
+def test_fact_sheets_serve_the_newest_deck_first_in_card_order(
+    client: TestClient, database: Database
+) -> None:
+    from datetime import timedelta
+
+    from papercrush.profiles import jobs
+
+    ids = seed(client, work(1), work(2), work(3), work(4))
+    Worker(
+        database, ProfileGenerator(ExtractiveProfileClient(), facts_enabled=True), SETTINGS
+    ).run_once()
+    by_paper = {pid: i for i, pid in enumerate(ids)}
+    old = datetime.now(UTC) - timedelta(minutes=5)
+    new = datetime.now(UTC)
+    with database.session() as session:
+        for row in session.scalars(select(PaperProfile)):
+            i = by_paper[str(row.paper_id)]
+            # papers 0,1 = an older deck; papers 2,3 = the deck being swiped now
+            base = old if i < 2 else new
+            row.created_at = base + timedelta(microseconds=i)
+        session.commit()
+        claimed = jobs.claim_facts(session, 3, SETTINGS.worker_stale_after_s)
+        order = [by_paper[str(r.paper_id)] for r in claimed]
+        session.rollback()
+    assert order == [2, 3, 0]

@@ -53,9 +53,27 @@ class Settings(BaseSettings):
     search_llm_judge_reasoning_effort: str | None = None
     search_llm_max_rounds: int = 1
     search_llm_rerank_top: int = 30
+    # Card fact sheets (task / method / data / beats...), written by the search LLM endpoint
+    # in the background and verified against the abstract. Its own model = its own free-tier
+    # token quota; ~700 tokens a paper, so about 9 papers a minute on Groq's free tier.
+    profile_facts_model: str | None = "openai/gpt-oss-20b"
+    profile_facts_reasoning_effort: str | None = "low"
+    profile_facts_per_minute: float = 9.0
+    profile_facts_max_attempts: int = 3
+    # Browser origins allowed to call the API (Expo web dev server). The phone app is not a
+    # browser and needs no CORS. JSON list in the env var, e.g. '["https://app.example"]'.
+    cors_origins: list[str] = [
+        "http://localhost:8081",
+        "http://localhost:8082",
+        "http://localhost:19006",
+        "http://127.0.0.1:8081",
+        "http://127.0.0.1:8082",
+    ]
 
     worker_poll_interval_s: float = 2.0
-    worker_batch_size: int = 5
+    worker_batch_size: int = 8
+    # Jobs run in parallel: each waits mostly on OpenAlex (family tree), not on CPU.
+    worker_concurrency: int = 4
     worker_max_attempts: int = 3
     worker_stale_after_s: int = 600
 

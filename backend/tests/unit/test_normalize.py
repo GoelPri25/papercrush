@@ -89,3 +89,12 @@ def test_records_without_title_or_id_are_dropped() -> None:
 def test_implausible_year_is_dropped() -> None:
     paper = normalize_work(work(1, year=None, publication_year=9999))
     assert paper is not None and paper.publication_year is None
+
+
+def test_literal_escape_sequences_become_spaces_but_latex_survives() -> None:
+    raw = "results here.\\nThe series\\n\\nfollow a walk. lag \\nstructure varies.\\t End"
+    assert clean_text(raw) == "results here. The series follow a walk. lag structure varies. End"
+    assert (
+        clean_text("gradient $\\nabla f$ and $\\theta \\neq 0$")
+        == "gradient $\\nabla f$ and $\\theta \\neq 0$"
+    )

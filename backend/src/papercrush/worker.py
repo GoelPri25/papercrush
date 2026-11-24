@@ -10,26 +10,79 @@ import signal
 import threading
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 
 from papercrush.config import Settings, get_settings
 from papercrush.db import Database
 from papercrush.ingestion.cache import DbResponseCache
 from papercrush.ingestion.openalex import client_from_settings
+from papercrush.llm.client import OpenAICompatClient, search_llm_from_settings
 from papercrush.logging_setup import configure_logging
 from papercrush.models import Paper, PaperProfile
 from papercrush.profiles import jobs
+from papercrush.profiles.facts import FactsWriter, RateGate
 from papercrush.profiles.family_tree import OpenAlexFamilyTree
 from papercrush.profiles.generator import ProfileGenerator, compute_input_hash
 from papercrush.profiles.llm import LLMError, build_llm_client
+from papercrush.profiles.schema import PaperSnapshot
 
 logger = logging.getLogger("papercrush.worker")
 
 
 class Worker:
-    def __init__(self, db: Database, generator: ProfileGenerator, settings: Settings) -> None:
+    def __init__(
+        self,
+        db: Database,
+        generator: ProfileGenerator,
+        settings: Settings,
+        facts: FactsWriter | None = None,
+    ) -> None:
         self.db = db
         self.generator = generator
         self.settings = settings
+        self.facts = facts
+
+    def run_facts_once(self) -> int:
+        """Write fact sheets for ready profiles (oldest first). Returns rows handled."""
+        if self.facts is None:
+            return 0
+        with self.db.session() as session:
+            rows = jobs.claim_facts(
+                session, self.settings.worker_concurrency, self.settings.worker_stale_after_s
+            )
+            work: list[tuple[uuid.UUID, PaperSnapshot]] = []
+            for r in rows:
+                paper = session.get(Paper, r.paper_id)
+                if paper is not None:
+                    work.append((r.id, jobs.snapshot(paper)))
+            session.commit()
+        if not work:
+            return 0
+        facts = self.facts
+
+        def one(item: tuple[uuid.UUID, PaperSnapshot]) -> None:
+            row_id, snap = item
+            result = facts.write(snap)
+            with self.db.session() as session:
+                row = session.get(PaperProfile, row_id)
+                if row is None:
+                    return
+                status = jobs.finish_facts(
+                    row,
+                    result.status,
+                    result.facts.model_dump(mode="json") if result.facts else None,
+                    result.report,
+                    self.settings.profile_facts_max_attempts,
+                )
+                session.commit()
+            logger.info(
+                "facts.written",
+                extra={"profile_id": str(row_id), "status": status, **result.usage.as_dict()},
+            )
+
+        with ThreadPoolExecutor(max_workers=len(work)) as pool:
+            list(pool.map(one, work))
+        return len(work)
 
     def run_once(self) -> int:
         """Process up to one batch. Returns the number of jobs handled."""
@@ -40,8 +93,13 @@ class Worker:
             session.commit()
         if requeued:
             logger.warning("worker.requeued_stale", extra={"count": requeued})
-        for job_id in claimed_ids:
-            self._process(job_id)
+        workers = max(1, min(self.settings.worker_concurrency, len(claimed_ids)))
+        if workers == 1:
+            for job_id in claimed_ids:
+                self._process(job_id)
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                list(pool.map(self._process, claimed_ids))
         return len(claimed_ids)
 
     def _process(self, job_id: uuid.UUID) -> None:
@@ -110,7 +168,21 @@ class Worker:
                 },
             )
 
+    def _facts_loop(self, stop: threading.Event) -> None:
+        # Separate thread: fact sheets are paced for the LLM's free tier (seconds apart),
+        # and must never hold up the fast profile jobs that new decks wait on.
+        while not stop.is_set():
+            try:
+                handled = self.run_facts_once()
+            except Exception:
+                logger.exception("facts.loop_error")
+                handled = 0
+            if handled == 0:
+                stop.wait(self.settings.worker_poll_interval_s)
+
     def run_forever(self, stop: threading.Event) -> None:
+        if self.facts is not None:
+            threading.Thread(target=self._facts_loop, args=(stop,), daemon=True).start()
         logger.info(
             "worker.started",
             extra={"provider": self.generator.llm.provider, "model": self.generator.llm.model},
@@ -135,8 +207,21 @@ def main(argv: list[str] | None = None) -> None:
     configure_logging(settings.log_level, settings.log_json)
     db = Database(settings.database_url)
     openalex = client_from_settings(settings, DbResponseCache(db))
-    generator = ProfileGenerator(build_llm_client(settings), OpenAlexFamilyTree(openalex))
-    worker = Worker(db, generator, settings)
+    llm = search_llm_from_settings(settings) if settings.profile_facts_model else None
+    facts = (
+        FactsWriter(
+            llm,
+            model=settings.profile_facts_model,
+            reasoning_effort=settings.profile_facts_reasoning_effort,
+            gate=RateGate(settings.profile_facts_per_minute),
+        )
+        if llm
+        else None
+    )
+    generator = ProfileGenerator(
+        build_llm_client(settings), OpenAlexFamilyTree(openalex), facts_enabled=facts is not None
+    )
+    worker = Worker(db, generator, settings, facts)
     try:
         if args.once:
             worker.run_once()
@@ -146,6 +231,8 @@ def main(argv: list[str] | None = None) -> None:
         signal.signal(signal.SIGINT, lambda *_: stop.set())
         worker.run_forever(stop)
     finally:
+        if isinstance(llm, OpenAICompatClient):
+            llm.close()
         openalex.close()
         db.dispose()
 

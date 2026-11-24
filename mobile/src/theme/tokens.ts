@@ -1,8 +1,8 @@
 /** Design tokens. Components read colours through useTheme(), never hard-coded. */
 export const palette = {
-  coral: '#FF5A7A',
+  coral: '#D7335A',
   coralDeep: '#E23E61',
-  indigo: '#5B5BD6',
+  indigo: '#4545C2',
   indigoDeep: '#4141B8',
   mint: '#1FA67A',
   amber: '#C77700',
@@ -69,13 +69,23 @@ export const colors = { light, dark };
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 export const radius = { sm: 8, md: 14, lg: 22, pill: 999 } as const;
+/** Space Grotesk for display, Inter for text (loaded in app/_layout; system font until then). */
+export const font = {
+  display: 'SpaceGrotesk_700Bold',
+  displayMedium: 'SpaceGrotesk_500Medium',
+  body: 'Inter_400Regular',
+  medium: 'Inter_500Medium',
+  semibold: 'Inter_600SemiBold',
+  bold: 'Inter_700Bold',
+} as const;
+
 export const type = {
-  hero: { fontSize: 30, fontWeight: '800' as const, lineHeight: 36 },
-  title: { fontSize: 21, fontWeight: '800' as const, lineHeight: 26 },
-  heading: { fontSize: 15, fontWeight: '800' as const, letterSpacing: 0.3 },
-  body: { fontSize: 15, lineHeight: 21 },
-  small: { fontSize: 13, lineHeight: 18 },
-  tiny: { fontSize: 11, fontWeight: '700' as const, letterSpacing: 0.4 },
+  hero: { fontFamily: font.display, fontSize: 30, lineHeight: 36 },
+  title: { fontFamily: font.display, fontSize: 21, lineHeight: 26 },
+  heading: { fontFamily: font.bold, fontSize: 15, letterSpacing: 0.3 },
+  body: { fontFamily: font.body, fontSize: 15, lineHeight: 21 },
+  small: { fontFamily: font.body, fontSize: 13, lineHeight: 18 },
+  tiny: { fontFamily: font.bold, fontSize: 11, letterSpacing: 0.4 },
 };
 /** Minimum touch target (Android guideline: 48dp). */
 export const minTouch = 48;

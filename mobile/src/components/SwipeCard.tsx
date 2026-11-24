@@ -58,6 +58,7 @@ export function SwipeCard({
 
   const pan = usePanGesture({
     activeOffsetX: [-12, 12],
+    failOffsetY: [-12, 12], // vertical drags scroll the card instead
     onUpdate: (e) => {
       'worklet';
       x.set(e.translationX);

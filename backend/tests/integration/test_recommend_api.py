@@ -146,6 +146,13 @@ def test_deck_ranks_by_meaning_explains_and_logs(
     assert first["why"]["kind"] == "looking_for"
     assert set(first["why"]["features"]) >= {"intent", "seed", "source", "passed"}
     assert first["match"]["matched_terms"]  # per-card keyword explanation still present
+    # The first cards arrive with a profile written inline (no "still being written"),
+    # but keep the job's real status so the app still fetches the full one later.
+    for card in body["results"]:
+        assert card["profile"]["status"] == "pending"
+        persona = card["profile"]["personality"]
+        assert persona and persona["about_me"]["text"]
+        assert persona["family_tree"]["status"] == "unavailable"  # added by the background job
 
     assert count(database, PaperEmbedding) == 4  # candidates embedded and cached
     assert count(database, PaperProfile) == 3  # profiles queued only for served cards
@@ -157,6 +164,7 @@ def test_deck_ranks_by_meaning_explains_and_logs(
         assert log.context["pool_by_source"] == {"intent": 4, "keyword": 2}
         assert set(log.context["call_ms"]) == {"intent", "keyword"}  # no topic lookups
         assert log.context["retrieval_ms"] >= 0
+        assert log.context["instant_profiles"] == 3
 
     docs_before = sum(n for k, n in embedder.calls if k == "document")
     client.post("/v1/recommendations/deck", json={"looking_for": "attention for long documents"})

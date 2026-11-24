@@ -28,7 +28,7 @@ export default function Profile() {
 
   return (
     <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={styles.wrap}>
-      <Section title="My interests" emoji="✨">
+      <Section title="My interests">
         <View style={styles.chips}>
           {app.prefs.interests.map((t) => (
             <Chip key={t.id} label={t.name} />
@@ -37,12 +37,12 @@ export default function Profile() {
         <Button label="Edit interests" variant="ghost" onPress={() => router.push('/interests?edit=1')} />
       </Section>
 
-      <Section title="Looking for" emoji="🔭">
+      <Section title="Looking for">
         <Text style={[type.body, { color: c.text }]}>{app.prefs.lookingFor || 'Just browsing'}</Text>
         <Button label="Change" variant="ghost" onPress={() => router.push('/looking-for?edit=1')} />
       </Section>
 
-      <Section title="Paper source" emoji="🗂️">
+      <Section title="Paper source">
         <Banner>
           {app.repository.label}.{' '}
           {app.repository.kind === 'bundled'
@@ -51,7 +51,7 @@ export default function Profile() {
         </Banner>
       </Section>
 
-      <Section title="My activity" emoji="🧾">
+      <Section title="My activity">
         <Text style={[type.small, { color: c.textMuted }]}>
           Stored only on this device: {matches.length} matches, {interactions.length} swipes. Passes are
           skips, not dislikes.

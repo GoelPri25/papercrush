@@ -21,7 +21,7 @@ from pydantic import BaseModel, Field, model_validator
 
 # Bump GENERATOR_VERSION whenever prompt, schema, grounding rules or fallbacks change.
 # It is part of the cache key, so profiles regenerate lazily on next search.
-GENERATOR_VERSION = "personality-v2"
+GENERATOR_VERSION = "personality-v3"
 PROMPT_VERSION = "personality-prompt-v2"
 SCHEMA_VERSION = "2"
 ABOUT_ME_MAX_WORDS = 40
@@ -113,6 +113,32 @@ class FamilyTree(BaseModel):
     follow_ups: list[FamilyMember] = Field(default_factory=list, max_length=5)
 
 
+class Fact(BaseModel):
+    """One short card fact plus the verbatim abstract quote that supports it."""
+
+    value: str = Field(min_length=1, max_length=120)
+    quote: str = Field(min_length=1, max_length=800)
+
+
+class PaperFacts(BaseModel):
+    """Scannable fact sheet (LLM-compressed, every item verified against the abstract)."""
+
+    version: str
+    tldr: Fact | None = None
+    task: Fact | None = None
+    method: Fact | None = None
+    data: list[Fact] = Field(default_factory=list, max_length=3)
+    beats: list[Fact] = Field(default_factory=list, max_length=3)
+    also: Fact | None = None
+    code: Fact | None = None
+    strengths: list[Fact] = Field(default_factory=list, max_length=3)
+
+
+# "disabled": no facts writer configured; "pending": queued for the LLM; then "ready" or
+# "unavailable" (too little source, or nothing survived verification).
+FactsStatus = Literal["disabled", "pending", "running", "ready", "unavailable"]
+
+
 class PaperPersonality(BaseModel):
     schema_version: Literal["2"] = "2"
     paper_id: str
@@ -132,6 +158,8 @@ class PaperPersonality(BaseModel):
     green_flags: list[GreenFlag] = Field(default_factory=list, max_length=MAX_LIST_ITEMS)
     red_flags: list[RedFlag] = Field(default_factory=list, max_length=MAX_LIST_ITEMS)
     family_tree: FamilyTree
+    facts: PaperFacts | None = None
+    facts_status: FactsStatus = "disabled"
 
     @model_validator(mode="after")
     def _about_me_length(self) -> "PaperPersonality":

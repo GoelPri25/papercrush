@@ -33,12 +33,14 @@ from papercrush.ingestion.repository import upsert_papers
 from papercrush.ingestion.topics import Topic, parse_topic
 from papercrush.llm.client import ChatClient
 from papercrush.matching import explain_match
-from papercrush.models import DeckLog, Paper, PaperEmbedding
-from papercrush.profiles.jobs import enqueue_profiles, latest_profiles
+from papercrush.models import DeckLog, Paper, PaperEmbedding, PaperProfile
+from papercrush.profiles.generator import ProfileGenerator
+from papercrush.profiles.jobs import enqueue_profiles, latest_profiles, snapshot
+from papercrush.profiles.llm import ExtractiveProfileClient, LLMError
 from papercrush.recommend.llm_rerank import JUDGE_VERSION, RerankResult, llm_rerank
 from papercrush.recommend.ranker import RANKER_VERSION, Candidate, RankContext, Seed, rank
 from papercrush.recommend.search_agent import AGENT_VERSION, SearchAgent, SearchPlan
-from papercrush.schemas import DeckRequest, DeckResponse, PaperOut, RecommendationWhy
+from papercrush.schemas import DeckRequest, DeckResponse, PaperOut, ProfileOut, RecommendationWhy
 
 logger = logging.getLogger(__name__)
 
@@ -159,6 +161,7 @@ class RecommendationService:
         rerank_top: int = 30,
         judge_model: str | None = None,
         judge_reasoning_effort: str | None = None,
+        instant_profiles: int = 3,
     ) -> None:
         self.openalex = openalex
         self.embeddings = EmbeddingStore(embedder)
@@ -169,6 +172,38 @@ class RecommendationService:
         self.rerank_top = rerank_top
         self.judge_model = judge_model
         self.judge_reasoning_effort = judge_reasoning_effort
+        # The first cards get a profile written inline (milliseconds with the extractive
+        # writer; no family tree), so they never show "still being written". The background
+        # job still runs and replaces it with the full profile. Off for slow/paid writers.
+        self.instant_profiles = (
+            instant_profiles if provider == ExtractiveProfileClient.provider else 0
+        )
+        self._instant = ProfileGenerator(ExtractiveProfileClient())
+
+    def _previews(
+        self, rows: list[Paper], profiles: dict[uuid.UUID, PaperProfile]
+    ) -> dict[uuid.UUID, ProfileOut]:
+        """Inline profiles for cards whose background profile isn't written yet. Served
+        with the job's real status ("pending"), so the app keeps checking for the full one."""
+        out: dict[uuid.UUID, ProfileOut] = {}
+        for row in rows:
+            current = ProfileOut.from_row(profiles.get(row.id))
+            if current.personality is not None:
+                continue
+            try:
+                result = self._instant.generate(snapshot(row))
+            except (LLMError, ValueError):
+                logger.warning("deck.instant_profile_failed", extra={"paper_id": str(row.id)})
+                continue
+            out[row.id] = current.model_copy(
+                update={
+                    "personality": result.personality,
+                    "provider": result.provider,
+                    "model": result.model,
+                    "source_basis": result.source_coverage.value,
+                }
+            )
+        return out
 
     # -- candidates ------------------------------------------------------------------
     def _topic(self, tid: str) -> Topic | None:
@@ -457,6 +492,7 @@ class RecommendationService:
         served_rows = [row_by_key[r.candidate.key] for r in ranked]
         enqueued = enqueue_profiles(session, served_rows, self.provider, self.model)
         profiles = latest_profiles(session, [r.id for r in served_rows])
+        previews = self._previews(served_rows[: self.instant_profiles], profiles)
         mark("profiles")
         query_of = {p.paper.openalex_id: p.match_query for p in pool}
         log = DeckLog(
@@ -477,6 +513,7 @@ class RecommendationService:
                 "agent": plan.as_log() if plan else None,
                 "judge": rerank.as_log() if rerank else None,
                 "year_constraints": list(constraints) if constraints else None,
+                "instant_profiles": len(previews),
             },
             candidate_count=len(candidates),
             served=[
@@ -526,7 +563,10 @@ class RecommendationService:
                 score=r.score,
                 features=r.features,
             )
-            results.append(PaperOut.from_row(row, profiles.get(row.id), match, why))
+            out = PaperOut.from_row(row, profiles.get(row.id), match, why)
+            if row.id in previews:
+                out = out.model_copy(update={"profile": previews[row.id]})
+            results.append(out)
         mark("log_and_respond")
         logger.info("deck.timing", extra={"deck_id": str(log.id), "stage_ms": stage_ms})
         return DeckResponse(

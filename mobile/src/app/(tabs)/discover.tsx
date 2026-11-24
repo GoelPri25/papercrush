@@ -1,25 +1,27 @@
 import { router } from 'expo-router';
 import { useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CardPlaceholder, SwipeCard, type SwipeCardHandle } from '@/components/SwipeCard';
 import { Button, CenteredState, LoadingState } from '@/components/ui';
 import { useDeck } from '@/hooks/useDeck';
 import { useApp } from '@/state/AppStore';
 import { currentId, deckSummary, isFinished } from '@/state/deck';
-import { minTouch, radius, space, type } from '@/theme/tokens';
+import { font, minTouch, radius, space, type } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
-function RoundButton({ glyph, label, onPress, disabled, color, big }: {
+function RoundButton({ glyph, label, onPress, disabled, color, big, filled }: {
   glyph: string;
   label: string;
   onPress: () => void;
   disabled?: boolean;
   color: string;
   big?: boolean;
+  filled?: boolean;
 }) {
   const { c } = useTheme();
-  const size = big ? 68 : 52;
+  const size = big ? 56 : 44;
   return (
     <Pressable
       onPress={onPress}
@@ -29,17 +31,26 @@ function RoundButton({ glyph, label, onPress, disabled, color, big }: {
       accessibilityState={{ disabled: !!disabled }}
       style={({ pressed }) => [
         styles.round,
-        { width: size, height: size, borderColor: color, backgroundColor: c.surface, opacity: disabled ? 0.35 : pressed ? 0.7 : 1 },
+        {
+          width: size,
+          height: size,
+          borderColor: color,
+          backgroundColor: filled ? color : c.surface,
+          opacity: disabled ? 0.35 : pressed ? 0.7 : 1,
+          shadowColor: c.shadow,
+        },
       ]}>
-      <Text style={{ fontSize: big ? 28 : 20, color }}>{glyph}</Text>
+      <Text style={{ fontSize: big ? 24 : 17, color: filled ? c.primaryText : color, fontWeight: '900' }}>{glyph}</Text>
     </Pressable>
   );
 }
 
 export default function Discover() {
   const { c } = useTheme();
+  const insets = useSafeAreaInsets();
   const { load, deck, byId, decide, undo, reload } = useDeck();
-  const { prefs } = useApp();
+  const app = useApp();
+  const { prefs } = app;
   const editIntent = () => router.push('/looking-for?edit=1');
   const intentPill = (
     <Pressable
@@ -47,7 +58,7 @@ export default function Discover() {
       accessibilityRole="button"
       accessibilityLabel={prefs.lookingFor ? `Looking for ${prefs.lookingFor}. Edit` : 'Just browsing. Tell us what you are looking for'}
       style={({ pressed }) => [styles.pill, { backgroundColor: c.chipBg, opacity: pressed ? 0.75 : 1 }]}>
-      <Text style={[type.small, { color: c.chipText, fontWeight: '700', flexShrink: 1 }]} numberOfLines={1}>
+      <Text style={[type.small, { color: c.chipText, fontFamily: font.semibold, flexShrink: 1 }]} numberOfLines={1}>
         {prefs.lookingFor ? `🔭 ${prefs.lookingFor}` : '🔭 Just browsing · tell us what you want'}
       </Text>
       <Text style={[type.small, { color: c.chipText }]} accessible={false}>✎</Text>
@@ -100,11 +111,17 @@ export default function Discover() {
   const open = () => router.push({ pathname: '/paper/[id]', params: { id } });
 
   return (
-    <View style={[styles.screen, { backgroundColor: c.background }]}>
+    <View style={[styles.screen, { backgroundColor: c.background, paddingTop: insets.top + space.sm }]}>
+      <View style={styles.topBar}>
+        <Text style={[styles.wordmark, { color: c.text }]} accessibilityRole="header">
+          Paper<Text style={{ color: c.primary }}>Crush</Text>
+        </Text>
+        <Text style={[styles.counter, { color: c.textMuted }]} accessibilityLiveRegion="polite" numberOfLines={1}>
+          {deck.index + 1} / {deck.ids.length}
+          {app.repository.kind === 'api' ? ' · Live' : ' · Offline sample'}
+        </Text>
+      </View>
       {intentPill}
-      <Text style={[type.tiny, { color: c.textMuted, textAlign: 'center' }]} accessibilityLiveRegion="polite">
-        {deck.index + 1} / {deck.ids.length} · {load.result.sourceLabel.toUpperCase()}
-      </Text>
       {load.result.rankingNotice ? (
         <Text style={[type.tiny, { color: c.hypothesis, textAlign: 'center', marginHorizontal: space.lg }]}>
           {load.result.rankingNotice}
@@ -114,21 +131,51 @@ export default function Discover() {
         {next ? <CardPlaceholder key={`n-${next.id}`} paper={next} /> : null}
         <SwipeCard key={top.id} ref={cardRef} paper={top} onDecision={decide} onOpen={open} />
       </View>
-      <View style={styles.controls}>
+      {/* Compact controls in a slim strip under the card, so the card gets the height. */}
+      <View style={styles.controls} pointerEvents="box-none">
         <RoundButton glyph="✕" label="Pass" color={c.pass} onPress={() => cardRef.current?.swipe('pass')} big />
         <RoundButton glyph="↺" label="Undo last swipe" color={c.secondary} onPress={undo} disabled={deck.history.length === 0} />
         <RoundButton glyph="ⓘ" label="Open full profile" color={c.secondary} onPress={open} />
-        <RoundButton glyph="♥" label="Match and save" color={c.match} onPress={() => cardRef.current?.swipe('match')} big />
+        <RoundButton glyph="♥" label="Match and save" color={c.match} onPress={() => cardRef.current?.swipe('match')} big filled />
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, paddingTop: space.sm },
-  stack: { flex: 1, margin: space.lg, marginTop: space.sm },
-  controls: { flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center', paddingBottom: space.lg },
-  round: { borderRadius: radius.pill, borderWidth: 2, alignItems: 'center', justifyContent: 'center', minWidth: minTouch },
+  screen: { flex: 1 },
+  topBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.md,
+    paddingHorizontal: space.lg,
+    marginBottom: space.sm,
+  },
+  wordmark: { fontFamily: font.display, fontSize: 22 },
+  counter: { fontFamily: font.semibold, fontSize: 12, flexShrink: 1, textAlign: 'right' },
+  stack: { flex: 1, marginHorizontal: space.md, marginTop: space.xs, marginBottom: 66 },
+  controls: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 5,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 22,
+  },
+  round: {
+    borderRadius: radius.pill,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: minTouch,
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 3,
+  },
   summary: { padding: space.xl, gap: space.md },
   pill: {
     marginHorizontal: space.lg,

@@ -125,9 +125,17 @@ def _first_sentence_about_me(abstract: str) -> Claim:
 
 
 class ProfileGenerator:
-    def __init__(self, llm: ProfileLLMClient, family: FamilyTreeSource | None = None) -> None:
+    def __init__(
+        self,
+        llm: ProfileLLMClient,
+        family: FamilyTreeSource | None = None,
+        *,
+        facts_enabled: bool = False,
+    ) -> None:
         self.llm = llm
         self.family = family or UnavailableFamilyTree()
+        # When on, ready profiles are queued for the LLM fact sheet (see profiles/facts.py).
+        self.facts_enabled = facts_enabled
 
     def _family_tree(self, paper: PaperSnapshot) -> FamilyTree:
         return self.family.family_tree(paper.openalex_id, paper.referenced_work_ids)
@@ -188,6 +196,7 @@ class ProfileGenerator:
             green_flags=fields.green_flags,
             red_flags=fields.red_flags,
             family_tree=self._family_tree(paper),
+            facts_status="pending" if self.facts_enabled else "disabled",
         )
         return GenerationResult(
             status=ProfileStatus.READY,

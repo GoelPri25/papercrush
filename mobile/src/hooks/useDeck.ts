@@ -1,9 +1,21 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 
-import type { DeckResult, Paper } from '@/models/paper';
+import type { DeckResult, Paper, ProfileOut } from '@/models/paper';
 import { useApp } from '@/state/AppStore';
 import { currentId, deckReducer, emptyDeck, lastDecision, shouldPrefetch, type Decision } from '@/state/deck';
 import { deckHistory, withPending } from '@/state/library';
+
+/** Cards ahead of the current one whose profiles we keep checking for. */
+const PROFILE_LOOKAHEAD = 3;
+// Profiles land within seconds; fact sheets are paced for the LLM free tier (~9 a minute),
+// so keep checking for a few minutes, slowing down as we go.
+const PROFILE_POLL_TRIES = 40;
+const pollDelay = (tries: number) => Math.min(6000, 1500 * 1.12 ** tries);
+
+export function profileInProgress(p: Pick<Paper, 'profile'>): boolean {
+  const facts = p.profile.personality?.facts_status;
+  return ['not_requested', 'pending', 'running'].includes(p.profile.status) || facts === 'pending' || facts === 'running';
+}
 
 type Load = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; result: DeckResult };
 
@@ -29,6 +41,8 @@ export function useDeck() {
   const load: Load = loaded?.key === requestKey ? loaded.load : { status: 'loading' };
   const setLoad = (l: Load) => setLoaded({ key: requestKey, load: l });
   const prefetch = useRef<Prefetch | null>(null);
+  // Profiles are written by the server after the deck is sent; fresher copies land here.
+  const [profiles, setProfiles] = useState<ReadonlyMap<string, ProfileOut>>(new Map());
 
   useEffect(() => {
     let alive = true;
@@ -62,7 +76,14 @@ export function useDeck() {
   }, [requestKey, app.repository]);
 
   // React Compiler memoizes this; no manual useMemo needed.
-  const byId = new Map<string, Paper>(load.status === 'ready' ? load.result.papers.map((p) => [p.id, p]) : []);
+  const byId = new Map<string, Paper>(
+    load.status === 'ready'
+      ? load.result.papers.map((p) => {
+          const fresh = profiles.get(p.id);
+          return [p.id, fresh ? { ...p, profile: fresh } : p];
+        })
+      : [],
+  );
   const algorithmVersion = load.status === 'ready' ? load.result.algorithmVersion : 'unknown';
   const query = load.status === 'ready' ? load.result.query : undefined;
 
@@ -83,6 +104,46 @@ export function useDeck() {
     prefetch.current = { prefsKey, forNonce: nonce + 1, promise };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per deck, when it becomes due
   }, [prefetchDue, prefsKey, nonce, app.repository]);
+
+  // Keep checking the cards about to be shown until their profiles are ready (a few
+  // seconds after the deck arrives), so the card fills in instead of saying "pending".
+  const waiting = deck.ids
+    .slice(deck.index, deck.index + PROFILE_LOOKAHEAD)
+    .filter((id) => {
+      const p = byId.get(id);
+      return p && profileInProgress(p);
+    });
+  const waitingKey = waiting.join(',');
+  useEffect(() => {
+    if (!waitingKey) return;
+    let alive = true;
+    let tries = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const ids = waitingKey.split(',');
+    const tick = async () => {
+      tries += 1;
+      const got = await Promise.all(ids.map((id) => app.repository.getProfile(id).catch(() => null)));
+      if (!alive) return;
+      const done = got
+        .map((profile, i) => [ids[i], profile] as const)
+        .filter((e): e is readonly [string, ProfileOut] => !!e[1] && !profileInProgress({ profile: e[1] }));
+      if (done.length) {
+        setProfiles((prev) => new Map([...prev, ...done]));
+        const papers = done.flatMap(([id, profile]) => {
+          const p = byId.get(id);
+          return p ? [{ ...p, profile }] : [];
+        });
+        app.rememberPapers(papers);
+      }
+      if (done.length < ids.length && tries < PROFILE_POLL_TRIES) timer = setTimeout(tick, pollDelay(tries));
+    };
+    timer = setTimeout(tick, 600);
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- restart only when the set of waiting cards changes
+  }, [waitingKey, app.repository]);
 
   const decide = (decision: Decision) => {
     const id = currentId(deck);

@@ -2,9 +2,9 @@ import { router } from 'expo-router';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button, CenteredState } from '@/components/ui';
-import { emojiFor } from '@/components/PaperGraphic';
+import { accentFor } from '@/components/PaperGraphic';
 import { useApp } from '@/state/AppStore';
-import { radius, space, type } from '@/theme/tokens';
+import { radius, space, type, font } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 export default function Matches() {
@@ -32,9 +32,9 @@ export default function Matches() {
             onPress={() => router.push({ pathname: '/paper/[id]', params: { id: paper.id } })}
             accessibilityRole="button"
             accessibilityHint="Opens the full profile">
-            <Text style={{ fontSize: 30 }} accessible={false}>{emojiFor(paper)}</Text>
+            <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: accentFor(paper) }} accessible={false} />
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[type.body, { color: c.text, fontWeight: '800' }]} numberOfLines={2}>
+              <Text style={[type.body, { color: c.text, fontFamily: font.bold }]} numberOfLines={2}>
                 {paper.title}
               </Text>
               <Text style={[type.small, { color: c.textMuted }]} numberOfLines={2}>

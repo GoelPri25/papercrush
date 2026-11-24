@@ -1,4 +1,4 @@
-import type { DeckResult, Paper, SearchMode, Topic } from '@/models/paper';
+import type { DeckResult, Paper, ProfileOut, SearchMode, Topic } from '@/models/paper';
 import type { DeckHistory } from '@/state/library';
 
 /** Data access boundary: screens never fetch or read JSON directly. */
@@ -17,6 +17,8 @@ export interface PaperRepository {
   getDeck(req: DeckRequest): Promise<DeckResult>;
   search(query: string, mode?: SearchMode): Promise<DeckResult>;
   getPaper(id: string): Promise<Paper | null>;
+  /** Latest profile for a paper (profiles are written in the background after a deck). */
+  getProfile(id: string): Promise<ProfileOut | null>;
   /** Find interests by name. Empty query = the biggest topics. */
   searchTopics(query: string): Promise<Topic[]>;
 }

@@ -1,13 +1,19 @@
-/** The expanded profile: every personality field with provenance, plus real links. */
+/**
+ * The expanded profile: vital stats, about me, biggest flex (number tiles), green and red
+ * flags, hunches, family tree and real links. Every claim keeps an honest provenance badge,
+ * and its exact abstract quote is one tap away ("Source: abstract").
+ */
+import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { authorLine, paperLink, type FamilyMember, type Paper } from '@/models/paper';
-import { minTouch, radius, space, type } from '@/theme/tokens';
+import { compactCount, paperNumbers, tidyClaim } from '@/lib/stats';
+import { authorLine, paperLink, type Claim, type FamilyMember, type GreenFlag, type Paper, type RedFlag } from '@/models/paper';
+import { font, minTouch, radius, space, type } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
-import { Section } from './CardBody';
-import { ClaimBlock } from './ClaimBlock';
-import { PaperGraphic } from './PaperGraphic';
+import { Bubble, Section, SourceToggle, StatTiles, VitalStats } from './cardParts';
+import { basisLabel, flagLabel } from './ClaimBlock';
+import { accentFor, PaperGraphic } from './PaperGraphic';
 import { Badge, Banner, Chip } from './ui';
 
 const VERIFICATION_COPY = {
@@ -16,18 +22,18 @@ const VERIFICATION_COPY = {
   metadata_only: 'No abstract available, so this profile only uses bibliographic metadata.',
 } as const;
 
-function LinkRow({ label, url, hint }: { label: string; url: string; hint?: string }) {
+function LinkRow({ label, url, trailing, hint }: { label: string; url: string; trailing?: string; hint?: string }) {
   const { c } = useTheme();
   return (
     <Pressable
       onPress={() => Linking.openURL(url)}
       accessibilityRole="link"
       accessibilityHint={hint ?? 'Opens in your browser'}
-      style={({ pressed }) => [styles.link, { borderColor: c.border, opacity: pressed ? 0.7 : 1 }]}>
-      <Text style={[type.body, { color: c.secondary, fontWeight: '700', flex: 1 }]} numberOfLines={2}>
+      style={({ pressed }) => [styles.link, { backgroundColor: c.surface, opacity: pressed ? 0.7 : 1 }]}>
+      <Text style={[type.small, { color: c.text, flex: 1 }]} numberOfLines={2}>
         {label}
       </Text>
-      <Text style={{ color: c.secondary }} accessible={false}>↗</Text>
+      {trailing ? <Text style={[type.small, { color: c.textMuted, fontFamily: font.semibold }]}>{trailing}</Text> : null}
     </Pressable>
   );
 }
@@ -36,37 +42,95 @@ function FamilyList({ title, members }: { title: string; members: FamilyMember[]
   const { c } = useTheme();
   if (!members.length) return null;
   return (
-    <View style={{ gap: space.xs }}>
-      <Text style={[type.small, { color: c.textMuted, fontWeight: '700' }]}>{title}</Text>
+    <View style={{ gap: 6 }}>
+      <Text style={[type.small, { color: c.textMuted, fontFamily: font.semibold }]}>{title}</Text>
       {members.map((m) => (
         <LinkRow
           key={m.openalex_id}
           label={`${m.title}${m.year ? ` (${m.year})` : ''}`}
           url={m.url ?? `https://openalex.org/${m.openalex_id}`}
+          trailing={m.cited_by_count ? compactCount(m.cited_by_count) : undefined}
         />
       ))}
     </View>
   );
 }
 
+function Badges({ claim, flag }: { claim: Claim; flag?: GreenFlag | RedFlag }) {
+  const basis = basisLabel(claim);
+  const flagTone = flag && ('kind' in flag ? 'green' : flag.origin === 'ai_inferred' ? 'hypothesis' : 'red');
+  return (
+    <View style={styles.badges}>
+      {flag && flagTone ? <Badge label={flagLabel(flag)} tone={flagTone} /> : null}
+      <Badge label={basis.label} tone={basis.tone} />
+    </View>
+  );
+}
+
+function FlagCard({ flag, tone }: { flag: GreenFlag | RedFlag; tone: 'green' | 'red' }) {
+  const { c } = useTheme();
+  const green = tone === 'green';
+  return (
+    <View
+      style={[
+        styles.flag,
+        green ? { backgroundColor: c.greenBg } : { backgroundColor: c.surface, borderColor: c.redBg, borderWidth: 1.5 },
+      ]}>
+      <Badges claim={flag} flag={flag} />
+      <Text style={[type.body, { color: c.text }]}>{tidyClaim(flag.text)}</Text>
+      <SourceToggle claim={flag} color={green ? c.green : c.red} />
+    </View>
+  );
+}
+
+function Hunch({ claim }: { claim: Claim }) {
+  const { c } = useTheme();
+  const hypothesis = claim.basis === 'hypothesis';
+  return (
+    <View
+      style={[
+        styles.hunch,
+        hypothesis
+          ? { borderColor: c.hypothesis, backgroundColor: c.hypothesisBg, borderStyle: 'dashed' }
+          : { borderColor: c.border, backgroundColor: c.surface },
+      ]}>
+      <Badges claim={claim} />
+      {hypothesis ? (
+        <Text style={[type.tiny, { color: c.hypothesis }]}>A HUNCH · NOT TESTED IN MY ABSTRACT</Text>
+      ) : null}
+      <Text style={[type.body, { color: c.text }]}>{tidyClaim(claim.text)}</Text>
+      <SourceToggle claim={claim} />
+    </View>
+  );
+}
+
 export function ProfileSections({ paper }: { paper: Paper }) {
   const { c } = useTheme();
+  const [abstractOpen, setAbstractOpen] = useState(false);
   const p = paper.profile.personality;
-  const meta = [paper.publication_year, paper.venue, `${paper.cited_by_count.toLocaleString()} citations`]
-    .filter(Boolean)
-    .join(' · ');
+  const accent = accentFor(paper);
+  const flexStats = paperNumbers([p?.biggest_flex?.text, paper.abstract], 3);
+
   return (
-    <View style={{ gap: space.lg }}>
+    <View style={{ gap: space.xl }}>
       <View style={[styles.hero, { backgroundColor: c.surface }]}>
-        <PaperGraphic paper={paper} height={160} />
-        <View style={{ padding: space.lg, gap: space.xs }}>
-          <Text style={[type.title, { color: c.text }]} accessibilityRole="header">
+        <PaperGraphic paper={paper} height={150} />
+        <View style={{ padding: space.lg, gap: 6 }}>
+          <Text style={[styles.title, { color: c.text }]} accessibilityRole="header">
             {paper.title}
           </Text>
           <Text style={[type.small, { color: c.textMuted }]}>{authorLine(paper, 6)}</Text>
-          <Text style={[type.small, { color: c.textMuted }]}>{meta}</Text>
         </View>
       </View>
+
+      <VitalStats
+        items={[
+          { value: paper.publication_year ? String(paper.publication_year) : '—', label: 'born' },
+          { value: compactCount(paper.cited_by_count), label: 'citations' },
+          { value: paper.is_open_access ? 'Open' : 'Closed', label: 'access' },
+          { value: String(paper.authors.length || '—'), label: 'authors' },
+        ]}
+      />
 
       {paper.is_mock ? <Banner>⚠️ Mock data for testing, not a real paper.</Banner> : null}
 
@@ -75,8 +139,63 @@ export function ProfileSections({ paper }: { paper: Paper }) {
           <Banner>
             {p.disclaimer} {VERIFICATION_COPY[p.verification_status]}
           </Banner>
+
+          <Section title="About me">
+            <Bubble text={tidyClaim(p.about_me.text)} accent={accent} />
+            <View style={{ marginLeft: 38 }}>
+              <SourceToggle claim={p.about_me} />
+            </View>
+          </Section>
+
+          {p.biggest_flex ? (
+            <Section title="My biggest flex">
+              {flexStats.length ? <StatTiles stats={flexStats} /> : null}
+              <Text style={[type.body, { color: c.text }]}>{tidyClaim(p.biggest_flex.text)}</Text>
+              <SourceToggle claim={p.biggest_flex} />
+            </Section>
+          ) : null}
+
+          {paper.match ? (
+            <Section title="We're a match if…" color={c.primary}>
+              <View style={[styles.matchBox, { backgroundColor: c.surface }]}>
+                <Text style={[type.body, { color: c.text }]}>{paper.match.text}</Text>
+                <Badge label={`Keyword overlap · ${paper.match.strength}`} tone="neutral" />
+              </View>
+            </Section>
+          ) : null}
+
+          <Section title="My green flags" color={c.green}>
+            {p.green_flags.length ? (
+              p.green_flags.map((f, i) => <FlagCard key={i} flag={f} tone="green" />)
+            ) : (
+              <Text style={[type.small, { color: c.textMuted }]}>No strengths could be verified from the abstract.</Text>
+            )}
+          </Section>
+
+          <Section title="My red flags" color={c.red}>
+            {p.red_flags.length ? (
+              p.red_flags.map((f, i) => <FlagCard key={i} flag={f} tone="red" />)
+            ) : (
+              <View style={[styles.flag, { backgroundColor: c.surface, borderColor: c.border, borderWidth: 1 }]}>
+                <Text style={[type.small, { color: c.textMuted }]}>
+                  My abstract doesn’t mention limitations. That doesn’t mean I have none, so check the full paper.
+                </Text>
+              </View>
+            )}
+          </Section>
+
+          <Section title="Looking for…">
+            {p.looking_for.length ? (
+              p.looking_for.map((cl, i) => <Hunch key={i} claim={cl} />)
+            ) : (
+              <Text style={[type.small, { color: c.textMuted }]}>
+                I haven’t said what I’m looking for yet, and we won’t guess for you.
+              </Text>
+            )}
+          </Section>
+
           {p.interests.length ? (
-            <Section title="My interests" emoji="✨">
+            <Section title="My interests">
               <View style={styles.chips}>
                 {p.interests.map((t) => (
                   <Chip key={t} label={t} />
@@ -84,57 +203,30 @@ export function ProfileSections({ paper }: { paper: Paper }) {
               </View>
             </Section>
           ) : null}
-          <Section title="About me" emoji="👋">
-            <ClaimBlock claim={p.about_me} showEvidence />
-          </Section>
-          {p.biggest_flex ? (
-            <Section title="My biggest flex" emoji="💪">
-              <ClaimBlock claim={p.biggest_flex} showEvidence />
-            </Section>
-          ) : null}
-          {paper.match ? (
-            <Section title="We're a match if…" emoji="💘">
-              <Text style={[type.body, { color: c.text }]}>{paper.match.text}</Text>
-              <Badge label={`Keyword overlap · ${paper.match.strength}`} tone="neutral" />
-            </Section>
-          ) : null}
-          <Section title="Looking for…" emoji="🔭">
-            {p.looking_for.length ? (
-              p.looking_for.map((cl, i) => <ClaimBlock key={i} claim={cl} showEvidence />)
-            ) : (
-              <Text style={[type.small, { color: c.textMuted }]}>
-                I haven’t said what I’m looking for yet, and we won’t guess for you.
-              </Text>
-            )}
-          </Section>
-          <Section title="My green flags" emoji="🟢">
-            {p.green_flags.length ? (
-              p.green_flags.map((f, i) => <ClaimBlock key={i} claim={f} flag={f} showEvidence />)
-            ) : (
-              <Text style={[type.small, { color: c.textMuted }]}>No strengths could be verified from the abstract.</Text>
-            )}
-          </Section>
-          <Section title="My red flags" emoji="🚩">
-            {p.red_flags.length ? (
-              p.red_flags.map((f, i) => <ClaimBlock key={i} claim={f} flag={f} showEvidence />)
-            ) : (
-              <Text style={[type.small, { color: c.textMuted }]}>
-                My abstract doesn’t mention limitations. That doesn’t mean I have none, so check the full paper.
-              </Text>
-            )}
-          </Section>
-          <Section title="My family tree" emoji="🌳">
+
+          <Section title="My family tree">
             {p.family_tree.status === 'available' ? (
               <>
-                <FamilyList title="Built on (most-cited references)" members={p.family_tree.foundations} />
-                <FamilyList title="Inspired (most-cited follow-ups)" members={p.family_tree.follow_ups} />
+                <FamilyList title="Built on" members={p.family_tree.foundations} />
+                {p.family_tree.foundations.length && p.family_tree.follow_ups.length ? (
+                  <View style={styles.me} accessible={false} importantForAccessibility="no-hide-descendants">
+                    <View style={[styles.stem, { backgroundColor: c.border }]} />
+                    <View style={[styles.mePill, { backgroundColor: accent }]}>
+                      <Text style={styles.meText}>ME</Text>
+                    </View>
+                    <View style={[styles.stem, { backgroundColor: c.border }]} />
+                  </View>
+                ) : null}
+                <FamilyList title="Inspired" members={p.family_tree.follow_ups} />
                 <Text style={[type.tiny, { color: c.textMuted }]}>VERIFIED CITATIONS FROM OPENALEX</Text>
               </>
             ) : (
               <Text style={[type.small, { color: c.textMuted }]}>
                 {p.family_tree.status === 'none_found'
                   ? 'OpenAlex lists no references or citations for me yet.'
-                  : 'Family tree unavailable right now.'}
+                  : paper.profile.status === 'pending' || paper.profile.status === 'running'
+                    ? 'Looking up my family tree on OpenAlex…'
+                    : 'Family tree unavailable right now.'}
               </Text>
             )}
           </Section>
@@ -148,14 +240,26 @@ export function ProfileSections({ paper }: { paper: Paper }) {
       )}
 
       {paper.abstract ? (
-        <Section title="Abstract (source text)" emoji="📄">
-          <Text style={[type.small, { color: c.text }]}>{paper.abstract}</Text>
+        <Section title="Abstract (source text)">
+          <Text style={[type.small, { color: c.text }]} numberOfLines={abstractOpen ? undefined : 4}>
+            {paper.abstract}
+          </Text>
+          <Pressable
+            onPress={() => setAbstractOpen((o) => !o)}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: abstractOpen }}
+            hitSlop={10}
+            style={{ alignSelf: 'flex-start' }}>
+            <Text style={[type.small, { color: c.secondary, fontFamily: font.semibold }]}>
+              {abstractOpen ? 'Show less' : 'Read the whole abstract'}
+            </Text>
+          </Pressable>
         </Section>
       ) : null}
 
-      <Section title="Meet me for real" emoji="🔗">
-        <LinkRow label={paper.open_access_url ? 'Read the paper (open access)' : 'Read the paper'} url={paperLink(paper)} />
-        <LinkRow label="OpenAlex record" url={paper.provenance.source_record_url} />
+      <Section title="Meet me for real">
+        <LinkRow label={paper.open_access_url ? 'Read the paper (open access) ↗' : 'Read the paper ↗'} url={paperLink(paper)} />
+        <LinkRow label="OpenAlex record" url={paper.provenance.source_record_url} trailing="↗" />
       </Section>
 
       {p ? (
@@ -170,10 +274,14 @@ export function ProfileSections({ paper }: { paper: Paper }) {
 
 const styles = StyleSheet.create({
   hero: { borderRadius: radius.lg, overflow: 'hidden' },
+  title: { fontSize: 24, fontFamily: font.display, lineHeight: 29 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
+  badges: { flexDirection: 'row', gap: space.xs, flexWrap: 'wrap' },
+  flag: { borderRadius: 16, padding: 14, gap: 6 },
+  hunch: { borderRadius: 16, padding: 12, gap: 4, borderWidth: 1.5 },
+  matchBox: { borderRadius: 16, padding: 14, gap: 8 },
   link: {
     minHeight: minTouch,
-    borderWidth: 1,
     borderRadius: radius.md,
     paddingHorizontal: space.md,
     paddingVertical: space.sm,
@@ -181,4 +289,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.sm,
   },
+  me: { alignItems: 'center', gap: 4 },
+  stem: { width: 2, height: 12 },
+  mePill: { borderRadius: 999, paddingHorizontal: 14, paddingVertical: 5 },
+  meText: { color: '#FFFFFF', fontFamily: font.bold, fontSize: 12, letterSpacing: 0.6 },
 });

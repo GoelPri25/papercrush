@@ -180,3 +180,11 @@ def test_unknown_paper_404(client: TestClient) -> None:
 def test_health_and_ready(client: TestClient) -> None:
     assert client.get("/healthz").json() == {"status": "ok"}
     assert client.get("/readyz").json() == {"status": "ready"}
+
+
+def test_cors_allows_the_expo_web_dev_server_only(client: TestClient) -> None:
+    headers = {"Access-Control-Request-Method": "GET"}
+    ok = client.options("/healthz", headers={**headers, "Origin": "http://localhost:8082"})
+    assert ok.headers.get("access-control-allow-origin") == "http://localhost:8082"
+    bad = client.options("/healthz", headers={**headers, "Origin": "https://evil.example"})
+    assert "access-control-allow-origin" not in bad.headers

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { paperWithFlags, realPapers } from '@/test/fixtures';
 
@@ -9,11 +9,9 @@ test('swipe card shows title, interests, about me, flex and match', async () => 
   const paper = realPapers.find((p) => p.profile.personality?.biggest_flex && p.match)!;
   await render(<CardBody paper={paper} />);
   expect(screen.getByText(paper.title)).toBeTruthy();
-  expect(screen.getByText(/About me/)).toBeTruthy();
-  expect(screen.getByText(/My biggest flex/)).toBeTruthy();
-  expect(screen.getByText(/We're a match if/)).toBeTruthy();
-  expect(screen.getByText(paper.profile.personality!.about_me.text)).toBeTruthy();
-  expect(screen.getByText('BASED ON ABSTRACT ONLY')).toBeTruthy();
+  expect(screen.getAllByText(/My biggest flex/).length).toBeGreaterThan(0);
+  expect(screen.getByText(/We’re a match if/)).toBeTruthy();
+  expect(screen.getByText(/BASED ON ABSTRACT ONLY/)).toBeTruthy();
 });
 
 test('expanded profile labels provenance of flags and hypotheses', async () => {
@@ -52,5 +50,82 @@ test('card shows why the recommender served it, with an accessible label', async
   };
   await render(<CardBody paper={paper} />);
   expect(screen.getByLabelText(/Why you're seeing this: Similar to/)).toBeTruthy();
-  expect(screen.getByText(/💞 Similar to/)).toBeTruthy();
+  expect(screen.getByText('Like a match · ')).toBeTruthy();
+});
+
+test('card shows the flex number as a sticker, copied from the claim', async () => {
+  const base = realPapers.find((p) => p.profile.personality?.biggest_flex)!;
+  const pers = base.profile.personality!;
+  const flexText = 'We show that P-GNNs outperform GNNs, with up to 66% improvement in terms of the ROC AUC score.';
+  const paper = {
+    ...base,
+    profile: { ...base.profile, personality: { ...pers, biggest_flex: { ...pers.biggest_flex!, text: flexText } } },
+  };
+  await render(<CardBody paper={paper} />);
+  expect(screen.getByText('66%')).toBeTruthy();
+  expect(screen.getByText('ROC AUC')).toBeTruthy(); // said once, not in the circle and the line
+  expect(screen.getByText('improvement')).toBeTruthy();
+  expect(screen.getByText(/higher is better/)).toBeTruthy();
+});
+
+test('profile reveals the exact abstract quote only when asked', async () => {
+  const paper = paperWithFlags();
+  await render(<ProfileSections paper={paper} />);
+  expect(screen.getByText('born')).toBeTruthy();
+  expect(screen.getByText('citations')).toBeTruthy();
+  expect(screen.getByText('A HUNCH · NOT TESTED IN MY ABSTRACT')).toBeTruthy();
+  const quote = paper.profile.personality!.about_me.evidence[0].quote;
+  const before = screen.queryAllByText(`“${quote}”`).length;
+  const toggles = screen.getAllByRole('button', { name: /Source: abstract/ });
+  await fireEvent.press(toggles[toggles.length - 1]);
+  expect(screen.getAllByText(`“${quote}”`).length).toBeGreaterThan(before);
+});
+
+test('the flex line never repeats its own number', async () => {
+  const base = realPapers.find((p) => p.profile.personality?.biggest_flex)!;
+  const pers = base.profile.personality!;
+  const flexText = 'On ImageNet 256x256 benchmark, VAR improves FID from 18.65 to 1.73.';
+  const paper = {
+    ...base,
+    abstract: flexText,
+    profile: { ...base.profile, personality: { ...pers, biggest_flex: { ...pers.biggest_flex!, text: flexText } } },
+  };
+  await render(<CardBody paper={paper} />);
+  expect(screen.getByText('1.73')).toBeTruthy();
+  expect(screen.getByText('FID on ImageNet 256x256')).toBeTruthy();
+  expect(screen.queryAllByText(/1\.73/)).toHaveLength(1);
+});
+
+test('a ready fact sheet replaces sentences with short labelled facts', async () => {
+  const base = realPapers.find((p) => p.profile.personality?.biggest_flex)!;
+  const pers = base.profile.personality!;
+  const q = (value: string) => ({ value, quote: value });
+  const paper = {
+    ...base,
+    profile: {
+      ...base.profile,
+      personality: {
+        ...pers,
+        facts_status: 'ready' as const,
+        facts: {
+          version: 'facts-v1',
+          tldr: q('Generates images coarse-to-fine like GPT'),
+          task: q('Image generation'),
+          method: q('Next-scale prediction'),
+          data: [q('ImageNet 256x256')],
+          beats: [q('Diffusion Transformer (DiT)')],
+          also: null,
+          code: q('Released'),
+          strengths: [q('Scalable'), q('Zero-shot')],
+        },
+      },
+    },
+  };
+  await render(<CardBody paper={paper} />);
+  expect(screen.getByText(/Generates images coarse-to-fine like GPT/)).toBeTruthy();
+  expect(screen.getByLabelText('Method: Next-scale prediction')).toBeTruthy();
+  expect(screen.getByLabelText('Beats: Diffusion Transformer (DiT)')).toBeTruthy();
+  expect(screen.getByLabelText('Code: Released')).toBeTruthy();
+  expect(screen.getByText(/Zero-shot/)).toBeTruthy();
+  expect(screen.queryByText(pers.about_me.text)).toBeNull(); // no long sentences once facts exist
 });

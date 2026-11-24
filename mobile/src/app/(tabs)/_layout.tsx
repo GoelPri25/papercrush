@@ -2,6 +2,7 @@ import { Tabs } from 'expo-router/tabs';
 import { Text } from 'react-native';
 
 import { useApp } from '@/state/AppStore';
+import { font } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 const icon = (glyph: string) =>
@@ -20,9 +21,10 @@ export default function TabsLayout() {
         tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.border },
         headerStyle: { backgroundColor: c.background },
         headerShadowVisible: false,
-        headerTitleStyle: { fontWeight: '800' },
+        headerTitleStyle: { fontFamily: font.display, fontSize: 20 },
+        tabBarLabelStyle: { fontFamily: font.semibold },
       }}>
-      <Tabs.Screen name="discover" options={{ title: 'Discover', tabBarIcon: icon('💘') }} />
+      <Tabs.Screen name="discover" options={{ title: 'Discover', headerShown: false, tabBarIcon: icon('💘') }} />
       <Tabs.Screen name="search" options={{ title: 'Search', tabBarIcon: icon('🔎') }} />
       <Tabs.Screen
         name="matches"

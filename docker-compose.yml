@@ -65,6 +65,10 @@ services:
     build: ./backend
     command: ["python", "-m", "papercrush.worker"]
     environment: *backend-env
+    # Same optional local secrets as the api (OpenAlex key for family trees).
+    env_file:
+      - path: ./backend/.env
+        required: false
     depends_on:
       migrate:
         condition: service_completed_successfully
