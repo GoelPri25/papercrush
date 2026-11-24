@@ -30,6 +30,16 @@
 - Baseline and offline NDCG@K / diversity / latency
 - Optional contextual bandit only after suitable evaluation data
 
+## M3b — Learning recommender (planned)
+M3 shipped a hand-weighted, content-based reranker (`rerank-v1`, now `rerank-v2`); it does not learn yet.
+- Retrieval fixes first: parallel OpenAlex calls, skip unused topic lookups, retrieval recall@K eval
+- Opt-in, anonymous swipe feedback: `deck_id + paper_id + decision + position`, joined to logged features
+- Learned reranker (logistic regression → LightGBM LTR) vs `rerank-v2`, offline replay (AUC, NDCG@K)
+- Session taste vector: decayed mean of matched embeddings minus a little of passed ones
+- Cold start: onboarding topics + intent text + quick calibration swipes; blend rules → learned model by swipe count
+- Exploration slots via Thompson sampling once the learned model is calibrated
+- Simulated users (topic/citation-based) to test the pipeline; real swipes reported separately
+
 ## M4 — Chat with matched papers
 - PDF/full-text ingestion and chunk provenance
 - Source-bounded RAG, citations, abstract-only label when needed

@@ -119,3 +119,13 @@ export function deckHistory(lib: Library): DeckHistory {
     seenIds: seen.slice(0, MAX_HISTORY_SEEN).reverse(),
   };
 }
+
+/**
+ * History for a deck requested while cards are still on screen: the unswiped ones are
+ * excluded too, so the next deck doesn't repeat what the user is about to see.
+ */
+export function withPending(history: DeckHistory, pendingIds: string[]): DeckHistory {
+  const seen = [...history.seenIds];
+  for (const id of pendingIds) if (id && !seen.includes(id)) seen.push(id);
+  return { ...history, seenIds: seen.slice(-MAX_HISTORY_SEEN) };
+}

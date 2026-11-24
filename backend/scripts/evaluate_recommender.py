@@ -1,4 +1,4 @@
-"""Offline comparison: OpenAlex semantic search order (baseline) vs the rerank-v1 deck.
+"""Offline comparison: OpenAlex semantic search order (baseline) vs the rerank deck.
 
 Queries are what users actually typed (recent distinct `deck_logs.query` values) or
 whatever you pass with --query; nothing is hard-coded.
@@ -128,7 +128,7 @@ def main() -> None:
         ).json()["results"]
         deck_s = time.monotonic() - t
         rows.append((q, "baseline", {**metrics(remaining, qvec, linked), "latency_s": base_s}))
-        rows.append((q, "rerank-v1", {**metrics(deck, qvec, linked), "latency_s": deck_s}))
+        rows.append((q, "rerank", {**metrics(deck, qvec, linked), "latency_s": deck_s}))
 
     cols = ["abstract", "intent_sim", "redundancy", "cite_ndcg", "latency_s"]
     print(
@@ -139,7 +139,7 @@ def main() -> None:
     print("|---|---|" + "---|" * len(cols))
     for q, system, m in rows:
         print(f"| {q} | {system} | " + " | ".join(f"{m[c]:.2f}" for c in cols) + " |")
-    for system in ("baseline", "rerank-v1"):
+    for system in ("baseline", "rerank"):
         ms = [m for _, s, m in rows if s == system]
         means = " | ".join(f"**{statistics.fmean(m[c] for m in ms):.2f}**" for c in cols)
         print(f"| **mean** | **{system}** | {means} |")

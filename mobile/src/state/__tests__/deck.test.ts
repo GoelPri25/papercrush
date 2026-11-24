@@ -1,4 +1,4 @@
-import { currentId, deckReducer, deckSummary, emptyDeck, isFinished } from '../deck';
+import { cardsLeft, currentId, deckReducer, deckSummary, emptyDeck, isFinished, PREFETCH_WHEN_LEFT, shouldPrefetch } from '../deck';
 
 const loaded = deckReducer(emptyDeck, { type: 'load', ids: ['a', 'b', 'a', 'c'] });
 
@@ -31,4 +31,16 @@ test('deck finishes and ignores extra decisions', () => {
   for (let i = 0; i < 3; i++) s = deckReducer(s, { type: 'decide', decision: 'pass' });
   expect(isFinished(s)).toBe(true);
   expect(deckReducer(s, { type: 'decide', decision: 'match' })).toBe(s);
+});
+
+test('the next deck is prefetched only when the stack is nearly done', () => {
+  const ids = Array.from({ length: PREFETCH_WHEN_LEFT + 3 }, (_, i) => `p${i}`);
+  let s = deckReducer(emptyDeck, { type: 'load', ids });
+  expect(shouldPrefetch(emptyDeck)).toBe(false); // nothing loaded yet
+  expect(shouldPrefetch(s)).toBe(false);
+  for (let i = 0; i < 3; i++) s = deckReducer(s, { type: 'decide', decision: 'pass' });
+  expect(cardsLeft(s)).toBe(PREFETCH_WHEN_LEFT);
+  expect(shouldPrefetch(s)).toBe(true);
+  const small = deckReducer(emptyDeck, { type: 'load', ids: ['a', 'b'] });
+  expect(shouldPrefetch(small)).toBe(true); // short decks prefetch straight away
 });

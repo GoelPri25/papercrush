@@ -1,6 +1,6 @@
 import { makePaper } from '@/test/fixtures';
 
-import { deckHistory, emptyLibrary, recordDecision, undoDecision } from '../library';
+import { deckHistory, emptyLibrary, recordDecision, undoDecision, withPending } from '../library';
 
 const meta = { at: '2026-01-01T00:00:00Z', algorithmVersion: 'v', surface: 'deck' as const };
 
@@ -28,4 +28,14 @@ test('a pass later matched counts as a match, and undo removes it from history',
 test('older interactions without an OpenAlex id are skipped', () => {
   const lib = { ...emptyLibrary, interactions: [{ paperId: 'x', title: 't', decision: 'pass' as const, ...meta }] };
   expect(deckHistory(lib)).toEqual({ matchedIds: [], passedIds: [], seenIds: [] });
+});
+
+test('a deck fetched mid-stack also skips the cards still on screen', () => {
+  const h = { matchedIds: ['W1'], passedIds: ['W2'], seenIds: ['W1', 'W2'] };
+  expect(withPending(h, ['W3', 'W1', '', 'W4'])).toEqual({
+    matchedIds: ['W1'],
+    passedIds: ['W2'],
+    seenIds: ['W1', 'W2', 'W3', 'W4'],
+  });
+  expect(h.seenIds).toEqual(['W1', 'W2']); // not mutated
 });

@@ -43,6 +43,11 @@ services:
   api:
     build: ./backend
     environment: *backend-env
+    # Optional local secrets (e.g. the search LLM key). Git-ignored; values set under
+    # `environment` take precedence.
+    env_file:
+      - path: ./backend/.env
+        required: false
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:

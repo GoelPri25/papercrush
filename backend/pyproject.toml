@@ -31,6 +31,7 @@ packages = ["src/papercrush"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]  # robust even if macOS hides the editable-install .pth file
 markers = ["db: requires a PostgreSQL database (PAPERCRUSH_TEST_DATABASE_URL)"]
 addopts = "-ra"
 

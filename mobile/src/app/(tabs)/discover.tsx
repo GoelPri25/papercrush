@@ -88,7 +88,7 @@ export default function Discover() {
         ))}
         <Button label="See my matches" onPress={() => router.push('/matches')} />
         <Button label="Undo last swipe" variant="ghost" onPress={undo} />
-        <Button label="Shuffle a new deck" variant="ghost" onPress={reload} />
+        <Button label="Next deck" variant="ghost" onPress={reload} />
         <Button label="Look for something else" variant="ghost" onPress={editIntent} />
       </ScrollView>
     );

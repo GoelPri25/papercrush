@@ -10,7 +10,9 @@ from papercrush.ingestion.domain import NormalizedPaper
 
 MIN_TITLE_KEY_LEN = 25
 MAX_YEAR_GAP = 2
-PREPRINT_DOI_PREFIXES = ("10.48550/arxiv.",)
+# Repository DOIs that identify a *version* of a work, not a separate work: arXiv, and
+# Zenodo (which mints a new DOI for every uploaded version).
+PREPRINT_DOI_PREFIXES = ("10.48550/arxiv.", "10.5281/zenodo.")
 
 
 def _keys(paper: NormalizedPaper) -> list[str]:
@@ -55,7 +57,7 @@ def is_duplicate(a: NormalizedPaper, b: NormalizedPaper) -> bool:
 
 
 def is_preprint_doi(doi: str | None) -> bool:
-    """arXiv-minted DOIs identify a preprint version of a work, not a separate work."""
+    """Repository-minted DOIs (arXiv, Zenodo) identify a version, not a separate work."""
     return doi is not None and doi.startswith(PREPRINT_DOI_PREFIXES)
 
 

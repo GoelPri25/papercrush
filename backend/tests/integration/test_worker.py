@@ -22,7 +22,9 @@ from tests.factories import page, work
 pytestmark = pytest.mark.db
 
 BASE = "https://openalex.test"
-SETTINGS = Settings(database_url="postgresql+psycopg://unused/unused", worker_max_attempts=2)
+SETTINGS = Settings(
+    _env_file=None, database_url="postgresql+psycopg://unused/unused", worker_max_attempts=2
+)
 
 
 class FlakyLLM(ExtractiveProfileClient):

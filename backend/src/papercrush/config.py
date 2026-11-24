@@ -35,6 +35,25 @@ class Settings(BaseSettings):
     embedding_dim: int = 768
     embedding_timeout_s: float = 20.0
 
+    # Search LLM (query planning with tool calls + relevance reranking). Any
+    # OpenAI-compatible endpoint: Groq / Hugging Face router (free tiers, need a key) or a
+    # local Ollama (http://localhost:11434/v1, no key). Unset = off; decks work without it.
+    search_llm_base_url: str | None = None
+    search_llm_api_key: SecretStr | None = None
+    # Plans searches. On Groq, qwen3.8-27b makes several parallel tool calls in one turn;
+    # gpt-oss models tend to make a single call.
+    search_llm_model: str = "qwen/qwen3.8-27b"
+    # Grades candidates. A different model than the planner also doubles the free tier,
+    # since Groq counts tokens per model. Unset = same model as the planner.
+    search_llm_judge_model: str | None = "openai/gpt-oss-120b"
+    search_llm_timeout_s: float = 12.0
+    # Hidden "thinking" per call: fewer tokens = faster. On Groq, qwen accepts "none" and
+    # gpt-oss "low"/"medium"/"high". Unset = the provider's default (sent nothing).
+    search_llm_reasoning_effort: str | None = None
+    search_llm_judge_reasoning_effort: str | None = None
+    search_llm_max_rounds: int = 1
+    search_llm_rerank_top: int = 30
+
     worker_poll_interval_s: float = 2.0
     worker_batch_size: int = 5
     worker_max_attempts: int = 3

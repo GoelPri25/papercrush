@@ -72,3 +72,11 @@ def test_arxiv_preprint_doi_merges_with_published_version() -> None:
     )
     out = dedupe_papers([preprint, published])
     assert [p.openalex_id for p in out] == ["W1002"]  # publisher DOI wins over arXiv DOI
+
+
+def test_zenodo_versions_of_one_upload_merge() -> None:
+    # Zenodo mints a DOI per uploaded version; OpenAlex lists each as its own work.
+    title = "Graph Neural Networks For Recommendation Systems: A Review"
+    v1 = n(work(1, title=title, doi="https://doi.org/10.5281/zenodo.24099883", year=2026))
+    v2 = n(work(2, title=title, doi="https://doi.org/10.5281/zenodo.24099960", year=2026))
+    assert len(dedupe_papers([v1, v2])) == 1

@@ -121,3 +121,46 @@ def test_interest_reason_names_the_openalex_topic() -> None:
     assert rank([c], ctx_, limit=1)[0].reason.text == (
         "A standout in Graph Neural Networks, one of your interests."
     )
+
+
+def test_old_match_neighbours_must_fit_what_the_user_typed_now() -> None:
+    # The user matched RL papers before, now types something unrelated.
+    seed = Seed("W9", "RL for LLMs", [], [0.0, 1.0, 0.0])
+    hits = [cand(f"S{i}", [1.0, 0.1 * i, 0.0], sources={"intent"}) for i in range(3)]
+    off = [
+        cand(f"N{i}", [0.1, 1.0, 0.0], sources={"neighbor"}, neighbor_of="W9", source_rank=1.0)
+        for i in range(3)
+    ]
+    on = cand("N9", [1.0, 0.05, 0.0], sources={"neighbor"}, neighbor_of="W9", source_rank=0.4)
+    out = rank(hits + off + [on], ctx([1.0, 0.0, 0.0], seeds=[seed]), limit=10)
+    keys = [r.candidate.key for r in out]
+    assert not any(k.startswith("N") and k != "N9" for k in keys)  # off-topic neighbours gone
+    assert "N9" in keys  # an on-topic neighbour of an old match is still welcome
+    assert len(out) == 4  # a shorter honest deck beats padding
+
+
+def test_browsing_neighbours_are_judged_on_their_closest_interests_scale() -> None:
+    ctx_ = RankContext(
+        intent_text="graph protein",
+        intent_is_user_text=False,
+        query_embeddings={"graph": [1.0, 0.0, 0.0], "protein": [0.0, 1.0, 0.0]},
+        this_year=2026,
+    )
+    graph = [cand(f"G{i}", [0.9 - 0.1 * i, 0.0, 0.3], query="graph") for i in range(3)]
+    # Loosely related neighbour: alone in its own group it would be scaled to intent=1.0.
+    loose = cand("N1", [0.3, 0.0, 0.95], sources={"neighbor"})
+    out = {r.candidate.key: r for r in rank([*graph, loose], ctx_, limit=4)}
+    assert out["N1"].features["intent"] == 0.0
+    assert out["G0"].features["intent"] == 1.0
+
+
+def test_a_new_query_ignores_unrelated_old_matches_but_keeps_related_ones() -> None:
+    rl = Seed("W8", "RL for LLMs", [], [0.0, 1.0, 0.0])  # matched for an earlier query
+    related = Seed("W9", "Weight editing", [], [1.0, 0.0, 0.1])
+    hits = [cand(f"S{i}", [1.0, 0.1 * i, 0.2], sources={"intent"}) for i in range(4)]
+    rl_like = cand("S9", [0.7, 0.7, 0.0], sources={"intent"})
+    out = rank([*hits, rl_like], ctx([1.0, 0.0, 0.0], seeds=[rl]), limit=5)
+    assert all(r.features["seed"] == 0.0 for r in out)  # the RL match no longer pulls
+    assert all(r.reason.kind != "similar_to_match" for r in out)
+    out = rank([*hits, rl_like], ctx([1.0, 0.0, 0.0], seeds=[rl, related]), limit=5)
+    assert max(r.features["seed"] for r in out) == 1.0  # a related match still helps

@@ -26,6 +26,7 @@ from papercrush.ingestion.openalex import (
 )
 from papercrush.ingestion.search import SearchService
 from papercrush.ingestion.topics import parse_topic
+from papercrush.llm.client import ChatClient, OpenAICompatClient, search_llm_from_settings
 from papercrush.logging_setup import configure_logging, request_id_var
 from papercrush.models import Paper
 from papercrush.profiles.jobs import latest_profiles
@@ -57,6 +58,7 @@ def create_app(
     database: Database | None = None,
     openalex: OpenAlexClient | None = None,
     embedder: Embedder | None = None,
+    search_llm: ChatClient | None = None,
     configure_logs: bool = True,
 ) -> FastAPI:
     settings = settings or get_settings()
@@ -72,8 +74,22 @@ def create_app(
         app.state.search = SearchService(client, provider, model)
         app.state.openalex = client
         embed = embedder or embedder_from_settings(settings)
-        app.state.recommend = RecommendationService(client, embed, provider, model)
+        llm_owned = search_llm is None
+        llm: ChatClient | None = search_llm or search_llm_from_settings(settings)
+        app.state.recommend = RecommendationService(
+            client,
+            embed,
+            provider,
+            model,
+            llm=llm,
+            agent_rounds=settings.search_llm_max_rounds,
+            rerank_top=settings.search_llm_rerank_top,
+            judge_model=settings.search_llm_judge_model,
+            judge_reasoning_effort=settings.search_llm_judge_reasoning_effort,
+        )
         yield
+        if llm_owned and isinstance(llm, OpenAICompatClient):
+            llm.close()
         if embedder is None and isinstance(embed, OllamaEmbedder):
             embed.close()
         if openalex is None:

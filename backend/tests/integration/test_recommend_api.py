@@ -1,6 +1,7 @@
 """Deck endpoint against Postgres+pgvector, with OpenAlex and the embedder mocked."""
 
 import hashlib
+import json
 import re
 from collections.abc import Iterator, Sequence
 
@@ -15,6 +16,7 @@ from papercrush.config import Settings
 from papercrush.db import Database
 from papercrush.embeddings import EmbeddingUnavailable, EmbedKind
 from papercrush.ingestion.openalex import OpenAlexClient
+from papercrush.llm.client import ChatResult, ToolCall
 from papercrush.models import DeckLog, PaperEmbedding, PaperProfile
 from tests.factories import page, work
 
@@ -74,10 +76,13 @@ def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(200, json=GRAPH_TOPIC)
     if path == "/topics":
         return httpx.Response(200, json=page(GRAPH_TOPIC, {"id": "bad", "display_name": ""}))
-    if "search" in params or "search.semantic" in params:
-        assert "search" not in params  # the user's text goes to semantic search, unmodified
-        assert params["search.semantic"] == "attention for long documents"
+    if "search.semantic" in params:
+        assert params["search.semantic"] == "attention for long documents"  # unmodified
         return httpx.Response(200, json=page(*[work(n, title=TITLES[n]) for n in [1, 2, 5, 4]]))
+    if "search" in params:  # keyword search on the same words, unmodified
+        assert params["search"] == "attention for long documents"
+        assert "has_abstract:true" in params["filter"]
+        return httpx.Response(200, json=page(*[work(n, title=TITLES[n]) for n in [5, 2]]))
     flt = params["filter"]
     if flt.startswith("topics.id:T10064"):
         recent = "from_publication_date" in flt
@@ -107,7 +112,7 @@ def embedder() -> BagOfWordsEmbedder:
 def client(database: Database, embedder: BagOfWordsEmbedder) -> Iterator[TestClient]:
     openalex = OpenAlexClient(BASE, sleep=lambda _: None, max_retries=0, requests_per_second=0)
     app = create_app(
-        Settings(database_url="postgresql+psycopg://unused/unused"),
+        Settings(_env_file=None, database_url="postgresql+psycopg://unused/unused"),
         database=database,
         openalex=openalex,
         embedder=embedder,
@@ -132,7 +137,7 @@ def test_deck_ranks_by_meaning_explains_and_logs(
     )
     assert resp.status_code == 200, resp.text
     body = resp.json()
-    assert body["algorithm_version"] == "rerank-v1+semantic"
+    assert body["algorithm_version"] == "rerank-v2+semantic"
     assert body["embedding_mode"] == "semantic"
     assert body["candidate_count"] == 4
     titles = [r["title"] for r in body["results"]]
@@ -149,6 +154,9 @@ def test_deck_ranks_by_meaning_explains_and_logs(
         assert log.query == "attention for long documents"
         assert [x["position"] for x in log.served] == [0, 1, 2]
         assert "matched_ids" not in log.context  # no user history stored
+        assert log.context["pool_by_source"] == {"intent": 4, "keyword": 2}
+        assert set(log.context["call_ms"]) == {"intent", "keyword"}  # no topic lookups
+        assert log.context["retrieval_ms"] >= 0
 
     docs_before = sum(n for k, n in embedder.calls if k == "document")
     client.post("/v1/recommendations/deck", json={"looking_for": "attention for long documents"})
@@ -185,7 +193,7 @@ def test_deck_survives_embedder_and_neighbour_outages(
     client: TestClient, embedder: BagOfWordsEmbedder
 ) -> None:
     def flaky(request: httpx.Request) -> httpx.Response:
-        if "search.semantic" in request.url.params:
+        if "search.semantic" in request.url.params or "search" in request.url.params:
             return handler(request)
         return httpx.Response(503)
 
@@ -198,8 +206,9 @@ def test_deck_survives_embedder_and_neighbour_outages(
     assert resp.status_code == 200, resp.text
     body = resp.json()
     assert body["embedding_mode"] == "lexical"
-    assert body["algorithm_version"] == "rerank-v1+lexical"
-    assert body["results"][0]["title"] == TITLES[1]
+    assert body["algorithm_version"] == "rerank-v2+lexical"
+    on_topic = {TITLES[1], TITLES[2], TITLES[5]}  # keyword ranking still finds the right ones
+    assert body["results"][0]["title"] in on_topic
 
 
 @respx.mock
@@ -241,3 +250,65 @@ def test_topics_come_from_openalex(client: TestClient) -> None:
     assert route.calls[0].request.url.params["search"] == "graph"
     client.get("/v1/topics")
     assert route.calls[1].request.url.params["sort"] == "works_count:desc"
+
+
+class FakeSearchLLM:
+    """Plans one extra keyword search, then grades: the protein paper is off-topic."""
+
+    model = "fake-llm"
+
+    def chat(self, messages: list[dict[str, object]], **kw: object) -> ChatResult:
+        if kw.get("tools"):
+            args = {"query": "long-range transformers"}
+            return ChatResult(
+                content=None,
+                tool_calls=[ToolCall("c1", "keyword_search", args, json.dumps(args))],
+                message={"role": "assistant", "content": ""},
+                prompt_tokens=50,
+            )
+        papers = json.loads(str(messages[1]["content"]))["papers"]
+        ratings = [{"id": p["id"], "score": 0 if "Protein" in p["title"] else 3} for p in papers]
+        return ChatResult(
+            content=json.dumps({"ratings": ratings}),
+            tool_calls=[],
+            message={"role": "assistant", "content": ""},
+            prompt_tokens=80,
+        )
+
+
+@respx.mock
+def test_search_agent_and_llm_judge_shape_the_deck_and_are_logged(
+    database: Database, embedder: BagOfWordsEmbedder
+) -> None:
+    def with_agent(request: httpx.Request) -> httpx.Response:
+        if request.url.params.get("search") == "long-range transformers":
+            return httpx.Response(200, json=page(work(7, title="Long-range transformers")))
+        return handler(request)
+
+    respx.get(url__startswith=BASE).mock(side_effect=with_agent)
+    openalex = OpenAlexClient(BASE, sleep=lambda _: None, max_retries=0, requests_per_second=0)
+    app = create_app(
+        Settings(_env_file=None, database_url="postgresql+psycopg://unused/unused"),
+        database=database,
+        openalex=openalex,
+        embedder=embedder,
+        search_llm=FakeSearchLLM(),
+        configure_logs=False,
+    )
+    with TestClient(app) as c:
+        body = c.post(
+            "/v1/recommendations/deck", json={"looking_for": "attention for long documents"}
+        ).json()
+    assert body["algorithm_version"] == "rerank-v2+semantic+search-agent-v1+llm-judge-v1"
+    titles = [r["title"] for r in body["results"]]
+    assert "Long-range transformers" in titles  # found only by the agent's search
+    assert TITLES[4] not in titles  # graded 0 by the judge
+    assert all(r["why"]["features"]["llm_relevance"] == 3.0 for r in body["results"])
+    with database.session() as s:
+        log = s.scalars(select(DeckLog).order_by(DeckLog.created_at.desc())).first()
+        assert log is not None
+        agent_log, judge_log = log.context["agent"], log.context["judge"]
+        assert agent_log["searches"][0]["query"] == "long-range transformers"
+        assert judge_log["dropped"] == 1 and judge_log["usage"]["prompt_tokens"] == 80
+        assert log.context["pool_by_source"]["agent"] == 1
+        assert all(x["llm_relevance"] == 3 for x in log.served)

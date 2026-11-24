@@ -49,3 +49,11 @@ export function deckSummary(s: DeckState): { matched: string[]; passed: number; 
   const matched = s.history.filter((h) => h.decision === 'match').map((h) => h.paperId);
   return { matched, passed: s.history.length - matched.length, seen: s.history.length };
 }
+
+/** Start loading the next deck when this many unswiped cards are left. */
+export const PREFETCH_WHEN_LEFT = 5;
+
+export const cardsLeft = (s: DeckState): number => Math.max(0, s.ids.length - s.index);
+
+/** Prefetch once the stack is nearly done (or empty after loading, nothing to wait for). */
+export const shouldPrefetch = (s: DeckState): boolean => s.ids.length > 0 && cardsLeft(s) <= PREFETCH_WHEN_LEFT;

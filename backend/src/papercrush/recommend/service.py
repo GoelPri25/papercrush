@@ -2,6 +2,10 @@
 
 Candidate sources (all real OpenAlex records; no hand-written queries anywhere):
   * intent   - OpenAlex semantic search on the user's own words, unmodified
+  * keyword  - OpenAlex keyword search on the same words, unmodified (finds new or niche
+               terms the semantic index misses; the reranker sorts out loose matches)
+  * agent    - optional: an LLM plans extra OpenAlex searches via tool calls (search_agent)
+Optionally an LLM judge then grades the top candidates against the user's words.
   * interest - most-cited works (all-time and recent) in each OpenAlex topic the user picked
   * neighbor - OpenAlex "related works" of the user's most recent matches
 Embeddings come from a local open model; if it is down the deck still ships, ranked
@@ -11,8 +15,11 @@ lexically, and the response says so (embedding_mode="lexical").
 import logging
 import time
 import uuid
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date
+from typing import TypeVar
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -24,15 +31,19 @@ from papercrush.ingestion.normalize import normalize_work
 from papercrush.ingestion.openalex import OpenAlexClient, OpenAlexError, OpenAlexRateLimited
 from papercrush.ingestion.repository import upsert_papers
 from papercrush.ingestion.topics import Topic, parse_topic
+from papercrush.llm.client import ChatClient
 from papercrush.matching import explain_match
 from papercrush.models import DeckLog, Paper, PaperEmbedding
 from papercrush.profiles.jobs import enqueue_profiles, latest_profiles
+from papercrush.recommend.llm_rerank import JUDGE_VERSION, RerankResult, llm_rerank
 from papercrush.recommend.ranker import RANKER_VERSION, Candidate, RankContext, Seed, rank
+from papercrush.recommend.search_agent import AGENT_VERSION, SearchAgent, SearchPlan
 from papercrush.schemas import DeckRequest, DeckResponse, PaperOut, RecommendationWhy
 
 logger = logging.getLogger(__name__)
 
 INTENT_POOL = 50
+KEYWORD_POOL = 25
 TOPIC_POOL_ALL_TIME = 15
 TOPIC_POOL_RECENT = 10
 RECENT_YEARS = 2
@@ -40,6 +51,11 @@ MAX_TOPICS = 3
 MAX_SEEDS = 3
 NEIGHBORS_PER_SEED = 12
 MAX_PASSED_FOR_RANKING = 20
+NEIGHBOR_WEIGHT = 0.5  # neighbours are a bonus; topic/intent hits lead the pool
+MAX_PARALLEL_CALLS = 8
+MIN_AFTER_CONSTRAINTS = 5
+
+T = TypeVar("T")
 
 
 @dataclass
@@ -51,6 +67,49 @@ class _Pooled:
     query: str | None  # text that surfaced it (looking-for text or topic description)
     label: str | None = None  # topic name
     match_query: str | None = None  # words for the per-card "we're a match if" text
+
+
+@dataclass
+class Retrieval:
+    pooled: list[_Pooled]  # before exclusion/dedupe, in a deterministic order
+    topics: list[Topic]
+    duration_ms: int
+    call_ms: dict[str, int]  # per OpenAlex call (they overlap, so they don't sum)
+    plan: SearchPlan | None = None
+
+
+def _from_page(
+    results: list[dict[str, object]],
+    source: str,
+    query: str | None,
+    *,
+    label: str | None = None,
+    match_query: str | None = None,
+    weight: float = 1.0,
+) -> list[_Pooled]:
+    """Turn one ranked OpenAlex page into candidates; position becomes source_rank."""
+    n = max(1, len(results))
+    out = []
+    for i, raw in enumerate(results):
+        paper = normalize_work(raw)
+        if paper is None or paper.is_retracted:
+            continue
+        rank = weight * (1.0 - i / n)
+        out.append(_Pooled(paper, {source}, rank, None, query, label, match_query))
+    return out
+
+
+def _within(year: int | None, lo: int | None, hi: int | None) -> bool:
+    return year is not None and (lo is None or year >= lo) and (hi is None or year <= hi)
+
+
+def source_counts(pool: list[_Pooled]) -> dict[str, int]:
+    """How many merged candidates each source contributed (a paper can count for several)."""
+    counts: dict[str, int] = {}
+    for p in pool:
+        for src in p.sources:
+            counts[src] = counts.get(src, 0) + 1
+    return dict(sorted(counts.items()))
 
 
 class EmbeddingStore:
@@ -89,97 +148,179 @@ class EmbeddingStore:
 
 class RecommendationService:
     def __init__(
-        self, openalex: OpenAlexClient, embedder: Embedder, provider: str, model: str
+        self,
+        openalex: OpenAlexClient,
+        embedder: Embedder,
+        provider: str,
+        model: str,
+        *,
+        llm: ChatClient | None = None,
+        agent_rounds: int = 1,
+        rerank_top: int = 30,
+        judge_model: str | None = None,
+        judge_reasoning_effort: str | None = None,
     ) -> None:
         self.openalex = openalex
         self.embeddings = EmbeddingStore(embedder)
         self.provider = provider
         self.model = model
+        self.llm = llm
+        self.agent = SearchAgent(llm, openalex, max_rounds=agent_rounds) if llm else None
+        self.rerank_top = rerank_top
+        self.judge_model = judge_model
+        self.judge_reasoning_effort = judge_reasoning_effort
 
     # -- candidates ------------------------------------------------------------------
-    def topics(self, req: DeckRequest) -> list[Topic]:
+    def _topic(self, tid: str) -> Topic | None:
+        try:
+            return parse_topic(self.openalex.get_topic(tid))
+        except OpenAlexRateLimited:
+            raise
+        except OpenAlexError:
+            logger.warning("deck.topic_unavailable", extra={"topic_id": tid})
+            return None
+
+    def _neighbors(self, seeds: list[str], query: str | None) -> list[_Pooled]:
+        """OpenAlex "related works" of the most recent matches. A bonus: never fails a deck."""
+        try:
+            related = self.openalex.related_work_ids(seeds)
+            neighbor_ids: list[str] = []
+            owner: dict[str, str] = {}
+            for seed in reversed(seeds):  # most recent match first
+                for wid in related.get(seed, [])[:NEIGHBORS_PER_SEED]:
+                    owner.setdefault(wid, seed)
+                    neighbor_ids.append(wid)
+            if not neighbor_ids:
+                return []
+            works = self.openalex.get_works(neighbor_ids, full=True)
+        except OpenAlexError:
+            logger.warning("deck.neighbors_unavailable", extra={"seeds": len(seeds)})
+            return []
+        by_id = {str(w.get("id", "")).rsplit("/", 1)[-1]: w for w in works}
+        ordered = [by_id[w] for w in dict.fromkeys(neighbor_ids) if w in by_id]
         out = []
-        for tid in req.topic_ids[:MAX_TOPICS]:
-            try:
-                topic = parse_topic(self.openalex.get_topic(tid))
-            except OpenAlexRateLimited:
-                raise
-            except OpenAlexError:
-                logger.warning("deck.topic_unavailable", extra={"topic_id": tid})
-                continue
-            if topic:
-                out.append(topic)
+        for i, raw in enumerate(ordered):
+            paper = normalize_work(raw)
+            if paper and not paper.is_retracted:
+                rank = NEIGHBOR_WEIGHT * (1 - i / len(ordered))
+                # Judged against what the user is looking for now, like every other card.
+                of = owner.get(paper.openalex_id)
+                out.append(_Pooled(paper, {"neighbor"}, rank, of, query, None, query))
         return out
 
-    def _pool(self, req: DeckRequest, topics: list[Topic]) -> list[_Pooled]:
-        pooled: list[_Pooled] = []
+    def retrieve(self, req: DeckRequest) -> Retrieval:
+        """Candidate generation. Independent OpenAlex calls run concurrently (the client's
+        rate limiter still spaces them); results are added in a fixed order so the pool is
+        deterministic. Topic lookups only happen when browsing, the only time they're used.
+        """
+        started = time.monotonic()
+        timings: dict[str, int] = {}
 
-        def add(
-            results: list[dict[str, object]],
-            source: str,
-            query: str | None,
-            *,
-            of: str | None = None,
-            label: str | None = None,
-            match_query: str | None = None,
-            weight: float = 1.0,
-        ) -> None:
-            n = max(1, len(results))
-            for i, raw in enumerate(results):
-                paper = normalize_work(raw)
-                if paper is None or paper.is_retracted:
-                    continue
-                rank = weight * (1.0 - i / n)
-                pooled.append(_Pooled(paper, {source}, rank, of, query, label, match_query))
-
-        if req.looking_for:
-            page = self.openalex.semantic_search_works(req.looking_for, per_page=INTENT_POOL)
-            add(page.results, "intent", req.looking_for, match_query=req.looking_for)
-        else:
-            recent_from = date.today().year - RECENT_YEARS
-            for t in topics:
-                text = t.embedding_text()
-                for page, weight in (
-                    (self.openalex.works_in_topic(t.id, per_page=TOPIC_POOL_ALL_TIME), 1.0),
-                    (
-                        self.openalex.works_in_topic(
-                            t.id, from_year=recent_from, per_page=TOPIC_POOL_RECENT
-                        ),
-                        0.9,
-                    ),
-                ):
-                    add(
-                        page.results,
-                        "interest",
-                        text,
-                        label=t.name,
-                        match_query=t.name,
-                        weight=weight,
-                    )
+        def timed(name: str, fn: Callable[[], T]) -> T:
+            t0 = time.monotonic()
+            try:
+                return fn()
+            finally:
+                timings[name] = round((time.monotonic() - t0) * 1000)
 
         seeds = req.matched_ids[-MAX_SEEDS:]
-        if seeds:
-            try:
-                related = self.openalex.related_work_ids(seeds)
-                neighbor_ids: list[str] = []
-                owner: dict[str, str] = {}
-                for seed in reversed(seeds):  # most recent match first
-                    for wid in related.get(seed, [])[:NEIGHBORS_PER_SEED]:
-                        owner.setdefault(wid, seed)
-                        neighbor_ids.append(wid)
-                works = self.openalex.get_works(neighbor_ids, full=True)
-                by_id = {str(w.get("id", "")).rsplit("/", 1)[-1]: w for w in works}
-                ordered = [by_id[w] for w in dict.fromkeys(neighbor_ids) if w in by_id]
-                for i, raw in enumerate(ordered):
-                    paper = normalize_work(raw)
-                    if paper and not paper.is_retracted:
-                        of = owner.get(paper.openalex_id)
-                        rank = 0.5 * (1 - i / len(ordered))
-                        pooled.append(_Pooled(paper, {"neighbor"}, rank, of, None))
-            except OpenAlexError:
-                # Personalised neighbours are a bonus; never fail the deck over them.
-                logger.warning("deck.neighbors_unavailable", extra={"seeds": len(seeds)})
-        return pooled
+        browse_ids = [] if req.looking_for else req.topic_ids[:MAX_TOPICS]
+        recent_from = date.today().year - RECENT_YEARS
+        with ThreadPoolExecutor(max_workers=MAX_PARALLEL_CALLS) as ex:
+            neighbors_f = (
+                ex.submit(timed, "neighbor", lambda: self._neighbors(seeds, req.looking_for))
+                if seeds
+                else None
+            )
+            intent_f = (
+                ex.submit(
+                    timed,
+                    "intent",
+                    lambda: self.openalex.semantic_search_works(
+                        req.looking_for or "", per_page=INTENT_POOL
+                    ),
+                )
+                if req.looking_for
+                else None
+            )
+            keyword_f = (
+                ex.submit(
+                    timed,
+                    "keyword",
+                    lambda: self.openalex.search_works(
+                        req.looking_for or "", require_abstract=True, per_page=KEYWORD_POOL
+                    ),
+                )
+                if req.looking_for
+                else None
+            )
+            agent = self.agent
+            plan_f = (
+                ex.submit(timed, "agent", lambda: agent.plan(req.looking_for or ""))
+                if agent is not None and req.looking_for
+                else None
+            )
+            topic_fs = [
+                (
+                    ex.submit(timed, f"topic:{tid}", lambda tid=tid: self._topic(tid)),
+                    ex.submit(
+                        timed,
+                        f"interest:{tid}",
+                        lambda tid=tid: self.openalex.works_in_topic(
+                            tid, per_page=TOPIC_POOL_ALL_TIME
+                        ),
+                    ),
+                    ex.submit(
+                        timed,
+                        f"interest_recent:{tid}",
+                        lambda tid=tid: self.openalex.works_in_topic(
+                            tid, from_year=recent_from, per_page=TOPIC_POOL_RECENT
+                        ),
+                    ),
+                )
+                for tid in browse_ids
+            ]
+
+            pooled: list[_Pooled] = []
+            if intent_f is not None:
+                q = req.looking_for
+                pooled += _from_page(intent_f.result().results, "intent", q, match_query=q)
+            if keyword_f is not None:
+                q = req.looking_for
+                pooled += _from_page(
+                    keyword_f.result().results, "keyword", q, match_query=q, weight=0.9
+                )
+            topics: list[Topic] = []
+            for topic_f, all_time_f, recent_f in topic_fs:
+                topic = topic_f.result()
+                all_time, recent = all_time_f.result(), recent_f.result()
+                if topic is None:
+                    continue
+                topics.append(topic)
+                text = topic.embedding_text()
+                for results, weight in ((all_time.results, 1.0), (recent.results, 0.9)):
+                    pooled += _from_page(
+                        results,
+                        "interest",
+                        text,
+                        label=topic.name,
+                        match_query=topic.name,
+                        weight=weight,
+                    )
+            plan = plan_f.result() if plan_f is not None else None
+            for run in plan.runs if plan else []:
+                q = req.looking_for  # judged against the user's words, not the rewrite
+                pooled += _from_page(run.results, "agent", q, match_query=q, weight=0.85)
+            if neighbors_f is not None:
+                pooled += neighbors_f.result()
+        ms = round((time.monotonic() - started) * 1000)
+        return Retrieval(pooled, topics, ms, timings, plan)
+
+    @staticmethod
+    def _year_constraints(plan: SearchPlan | None) -> tuple[int | None, int | None] | None:
+        if plan is None or (plan.from_year is None and plan.to_year is None):
+            return None
+        return plan.from_year, plan.to_year
 
     @staticmethod
     def _merge(pooled: list[_Pooled], exclude: set[str]) -> list[_Pooled]:
@@ -204,9 +345,29 @@ class RecommendationService:
     def deck(self, session: Session, req: DeckRequest) -> DeckResponse:
         started = time.monotonic()
         exclude = set(req.exclude_ids) | set(req.matched_ids) | set(req.passed_ids)
-        topics = self.topics(req)
-        pool = self._merge(self._pool(req, topics), exclude)
+        stage_ms: dict[str, int] = {}
+        last = [time.monotonic()]
+
+        def mark(stage: str) -> None:
+            now = time.monotonic()
+            stage_ms[stage] = round((now - last[0]) * 1000)
+            last[0] = now
+
+        retrieval = self.retrieve(req)
+        mark("retrieve")
+        topics = retrieval.topics
+        pool = self._merge(retrieval.pooled, exclude)
+        constraints = self._year_constraints(retrieval.plan)
+        if constraints:
+            lo, hi = constraints
+            within = [p for p in pool if _within(p.paper.publication_year, lo, hi)]
+            # Honour the user's time range unless it would leave almost nothing.
+            if len(within) >= MIN_AFTER_CONSTRAINTS:
+                pool = within
+            else:
+                constraints = None
         rows = upsert_papers(session, [p.paper for p in pool])
+        mark("persist")
         row_by_key = {r.openalex_id: r for r in rows}
 
         known = {
@@ -269,12 +430,34 @@ class RecommendationService:
             for p in pool
             if p.paper.openalex_id in row_by_key
         ]
-        ranked = rank(candidates, ctx, req.limit)
+        mark("embed")
+        judge = self.llm is not None and req.looking_for is not None
+        ranked = rank(candidates, ctx, max(req.limit, self.rerank_top) if judge else req.limit)
+        mark("rank")
         algorithm = f"{RANKER_VERSION}+{mode}"
+        plan = retrieval.plan
+        if plan is not None and plan.runs:
+            algorithm += f"+{AGENT_VERSION}"
+        rerank: RerankResult | None = None
+        if judge and self.llm is not None and req.looking_for:
+            rerank = llm_rerank(
+                self.llm,
+                req.looking_for,
+                ranked,
+                req.limit,
+                model=self.judge_model,
+                reasoning_effort=self.judge_reasoning_effort,
+            )
+            ranked = rerank.ranked
+            if rerank.error is None:
+                algorithm += f"+{JUDGE_VERSION}"
+            mark("judge")
+        judgements = rerank.judgements if rerank else {}
 
         served_rows = [row_by_key[r.candidate.key] for r in ranked]
         enqueued = enqueue_profiles(session, served_rows, self.provider, self.model)
         profiles = latest_profiles(session, [r.id for r in served_rows])
+        mark("profiles")
         query_of = {p.paper.openalex_id: p.match_query for p in pool}
         log = DeckLog(
             algorithm_version=algorithm,
@@ -285,6 +468,15 @@ class RecommendationService:
                 "passed_count": len(req.passed_ids),
                 "excluded_count": len(exclude),
                 "embedding_mode": mode,
+                "retrieval_ms": retrieval.duration_ms,
+                "call_ms": retrieval.call_ms,
+                "pool_by_source": source_counts(pool),
+                "stage_ms": stage_ms,
+                "llm_model": self.llm.model if self.llm else None,
+                "judge_model": (self.judge_model or self.llm.model) if self.llm else None,
+                "agent": plan.as_log() if plan else None,
+                "judge": rerank.as_log() if rerank else None,
+                "year_constraints": list(constraints) if constraints else None,
             },
             candidate_count=len(candidates),
             served=[
@@ -296,6 +488,8 @@ class RecommendationService:
                     "features": r.features,
                     "sources": sorted(r.candidate.sources),
                     "reason": r.reason.kind,
+                    "llm_relevance": j.score if (j := judgements.get(r.candidate.key)) else None,
+                    "llm_why": j.why if j else None,
                 }
                 for i, r in enumerate(ranked)
             ],
@@ -333,6 +527,8 @@ class RecommendationService:
                 features=r.features,
             )
             results.append(PaperOut.from_row(row, profiles.get(row.id), match, why))
+        mark("log_and_respond")
+        logger.info("deck.timing", extra={"deck_id": str(log.id), "stage_ms": stage_ms})
         return DeckResponse(
             deck_id=log.id,
             algorithm_version=algorithm,

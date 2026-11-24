@@ -22,7 +22,7 @@ BASE = "https://openalex.test"
 def client(database: Database) -> Iterator[TestClient]:
     openalex = OpenAlexClient(BASE, sleep=lambda _: None, max_retries=1, requests_per_second=0)
     app = create_app(
-        Settings(database_url="postgresql+psycopg://unused/unused"),
+        Settings(_env_file=None, database_url="postgresql+psycopg://unused/unused"),
         database=database,
         openalex=openalex,
         configure_logs=False,

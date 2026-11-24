@@ -68,7 +68,8 @@ python3.12 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/alembic upgrade head                # migrate the dev DB (uses PAPERCRUSH_DATABASE_URL)
 .venv/bin/uvicorn papercrush.api:app_factory --factory --reload
 .venv/bin/python -m papercrush.worker         # or --once
-.venv/bin/python scripts/evaluate_recommender.py   # baseline vs rerank-v1 (needs stack + Ollama + OpenAlex)
+.venv/bin/python scripts/evaluate_recommender.py   # baseline vs rerank-v2 (needs stack + Ollama + OpenAlex)
+.venv/bin/python scripts/evaluate_retrieval.py --query "..."   # candidate pool, per source; --export-labels/--labels for recall
 ```
 Configuration uses `PAPERCRUSH_*` environment variables (see `backend/.env.example`). The compose Postgres password is a local-only development credential.
 

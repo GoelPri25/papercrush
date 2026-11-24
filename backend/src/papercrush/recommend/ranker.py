@@ -7,14 +7,15 @@ so decks can be explained to users and evaluated offline. No I/O happens here.
 
 import math
 import re
+import statistics
 from collections.abc import Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 
 from papercrush.embeddings import cosine
 from papercrush.matching import query_terms, term_coverage
 
-RANKER_VERSION = "rerank-v1"
+RANKER_VERSION = "rerank-v2"  # v2: keyword source, neighbours judged against the query
 
 # Hand-set starting weights. They are versioned with RANKER_VERSION and are meant to be
 # re-fit from logged swipes once there is enough data (see docs/RECOMMENDATIONS.md).
@@ -176,16 +177,58 @@ def _reason(c: Candidate, f: dict[str, float], ctx: RankContext, best_seed: Seed
     return Reason("search_rank", "Ranked highly by OpenAlex for your search.")
 
 
+def _group_key(c: Candidate, ctx: RankContext) -> str | None:
+    if c.query is not None or c.embedding is None or not ctx.query_embeddings:
+        return c.query
+    emb = c.embedding
+    return max(ctx.query_embeddings, key=lambda q: cosine(ctx.query_embeddings[q], emb))
+
+
+def _relevance_floor(candidates: Sequence[Candidate], ctx: RankContext) -> float | None:
+    """With typed text, "relevant to what I asked" = at least as close to the text as the
+    median direct search hit. Old matches and their neighbours must clear it to count, so a
+    new query starts clean unless the user's history is actually related to it."""
+    if not ctx.intent_is_user_text:
+        return None
+    direct = [_intent(c, ctx) for c in candidates if c.sources != {"neighbor"}]
+    return statistics.median(direct) if direct else None
+
+
+def _seed_intent(s: Seed, ctx: RankContext) -> float:
+    vectors = list(ctx.query_embeddings.values()) or (
+        [ctx.intent_embedding] if ctx.intent_embedding is not None else []
+    )
+    if s.embedding is None or not vectors:
+        return math.inf  # can't judge without embeddings: keep it
+    emb = s.embedding
+    return max(cosine(v, emb) for v in vectors)
+
+
 def rank(candidates: Sequence[Candidate], ctx: RankContext, limit: int) -> list[Ranked]:
     """Score every candidate, then pick ``limit`` of them with MMR for diversity."""
     if not candidates or limit <= 0:
         return []
+    floor = _relevance_floor(candidates, ctx)
+    if floor is not None:
+        ctx = replace(
+            ctx,
+            seeds=[x for x in ctx.seeds if _seed_intent(x, ctx) >= floor],
+            passed=[x for x in ctx.passed if _seed_intent(x, ctx) >= floor],
+        )
+        # A shorter honest deck beats padding it with an old topic's neighbours.
+        candidates = [
+            c for c in candidates if c.sources != {"neighbor"} or _intent(c, ctx) >= floor
+        ]
+        if not candidates:
+            return []
     raw = [_raw_features(c, ctx) for c in candidates]
     # Similarities are only meaningful relative to comparable candidates: intent is
     # normalised within each query's group so one interest can't crowd out another.
+    # A card with no query of its own (a neighbour while browsing) joins the group of
+    # the interest it is closest to, so it's judged on the same scale.
     groups: dict[str | None, list[int]] = {}
     for i, c in enumerate(candidates):
-        groups.setdefault(c.query, []).append(i)
+        groups.setdefault(_group_key(c, ctx), []).append(i)
     for idx in groups.values():
         col = _minmax([raw[i]["intent"] for i in idx])
         for i, v in zip(idx, col, strict=True):
@@ -197,17 +240,24 @@ def rank(candidates: Sequence[Candidate], ctx: RankContext, limit: int) -> list[
     scores = [sum(WEIGHTS[k] * r[k] for k in WEIGHTS) for r in raw]
     norm = _minmax(scores)
 
+    # Greedy MMR. Redundancy (max similarity to anything already chosen) is updated
+    # incrementally, so each step costs one similarity per remaining candidate.
     chosen: list[int] = []
     remaining = list(range(len(candidates)))
+    redundancy = [0.0] * len(candidates)
     while remaining and len(chosen) < limit:
-
-        def mmr(i: int) -> float:
-            redundancy = max((_sim(candidates[i], candidates[j]) for j in chosen), default=0.0)
-            return MMR_LAMBDA * norm[i] - (1 - MMR_LAMBDA) * redundancy
-
-        best = max(remaining, key=lambda i: (mmr(i), norm[i], candidates[i].key))
+        best = max(
+            remaining,
+            key=lambda i: (
+                MMR_LAMBDA * norm[i] - (1 - MMR_LAMBDA) * redundancy[i],
+                norm[i],
+                candidates[i].key,
+            ),
+        )
         chosen.append(best)
         remaining.remove(best)
+        for i in remaining:
+            redundancy[i] = max(redundancy[i], _sim(candidates[i], candidates[best]))
 
     out: list[Ranked] = []
     for i in chosen:

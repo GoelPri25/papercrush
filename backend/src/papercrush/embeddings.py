@@ -108,7 +108,7 @@ def text_hash(model: str, text: str) -> str:
 
 
 def cosine(a: Sequence[float], b: Sequence[float]) -> float:
-    dot = sum(x * y for x, y in zip(a, b, strict=True))
-    na = math.sqrt(sum(x * x for x in a))
-    nb = math.sqrt(sum(y * y for y in b))
+    dot = math.sumprod(a, b)  # C-speed dot product (Python 3.12+); raises on length mismatch
+    na = math.sqrt(math.sumprod(a, a))
+    nb = math.sqrt(math.sumprod(b, b))
     return dot / (na * nb) if na and nb else 0.0
