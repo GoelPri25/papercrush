@@ -91,7 +91,13 @@ export interface PaperPersonality {
   family_tree: FamilyTree;
   facts?: PaperFacts | null;
   facts_status?: FactsStatus;
+  /** Where the abstract came from; set when OpenAlex had none and it was recovered. */
+  abstract_source?: AbstractSource;
+  recovered_abstract?: string | null;
+  abstract_url?: string | null;
 }
+
+export type AbstractSource = 'openalex' | 'semantic_scholar' | 'pdf';
 
 export interface ProfileOut {
   status: ProfileStatus;
@@ -183,9 +189,36 @@ export interface DeckResult {
   deckId?: string;
 }
 
-export function paperLink(p: Paper): string {
-  return p.open_access_url ?? (p.doi ? `https://doi.org/${p.doi}` : p.source_url);
+/** Direct PDF links download on Android instead of opening, so they get their own row. */
+export function isPdfUrl(url: string | null | undefined): boolean {
+  return !!url && /(\.pdf($|[?#])|\/pdf(\/|$))/i.test(url);
 }
+
+/** A page that opens in the browser: the open-access landing page, else the DOI. */
+export function paperLink(p: Paper): string {
+  const oa = isPdfUrl(p.open_access_url) ? null : p.open_access_url;
+  return oa ?? (p.doi ? `https://doi.org/${p.doi}` : p.source_url);
+}
+
+export function pdfLink(p: Paper): string | null {
+  return isPdfUrl(p.open_access_url) ? p.open_access_url : null;
+}
+
+/** OpenAlex's abstract, else one recovered from Semantic Scholar or the open-access PDF. */
+export function abstractOf(p: Paper): { text: string; source: AbstractSource; url: string | null } | null {
+  if (p.abstract) return { text: p.abstract, source: 'openalex', url: null };
+  const per = p.profile.personality;
+  if (per?.recovered_abstract && per.abstract_source && per.abstract_source !== 'openalex') {
+    return { text: per.recovered_abstract, source: per.abstract_source, url: per.abstract_url ?? null };
+  }
+  return null;
+}
+
+export const ABSTRACT_SOURCE_LABEL: Record<AbstractSource, string> = {
+  openalex: 'OpenAlex',
+  semantic_scholar: 'Semantic Scholar',
+  pdf: 'the open-access PDF',
+};
 
 export function authorLine(p: Paper, max = 3): string {
   if (p.authors.length === 0) return 'Authors not listed';

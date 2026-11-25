@@ -10,7 +10,7 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { compactCount, paperNumbers, pickHeadline, stickerLine, tidyClaim } from '@/lib/stats';
-import { authorLine, type Paper, type PaperFacts, type RecommendationKind } from '@/models/paper';
+import { abstractOf, authorLine, type Paper, type PaperFacts, type RecommendationKind } from '@/models/paper';
 import { font, radius, space, type } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -50,7 +50,8 @@ export function CardBody({ paper }: { paper: Paper }) {
   const flex = p?.biggest_flex ?? null;
   const experiments = (p?.green_flags ?? []).filter((g) => g.kind === 'experimental').map((g) => g.text);
   // Numbers from the flex first, then reported results, then the whole abstract.
-  const numbers = paperNumbers([flex?.text, ...experiments, paper.abstract], 5);
+  const abstract = abstractOf(paper);
+  const numbers = paperNumbers([flex?.text, ...experiments, abstract?.text], 5);
   const headline = pickHeadline(numbers);
   const facts = p?.facts_status === 'ready' ? p.facts : null;
   const factsComing = p?.facts_status === 'pending' || p?.facts_status === 'running';
@@ -142,7 +143,14 @@ export function CardBody({ paper }: { paper: Paper }) {
             ) : null}
             {p?.source_coverage !== 'full_text' ? (
               <Text style={[type.tiny, { color: c.textMuted }]}>
-                {p?.source_coverage === 'metadata_only' ? 'NO ABSTRACT · METADATA ONLY' : 'BASED ON ABSTRACT ONLY'} · TAP FOR FULL PROFILE
+                {p?.source_coverage === 'metadata_only'
+                  ? 'NO ABSTRACT · METADATA ONLY'
+                  : abstract?.source === 'pdf'
+                    ? 'ABSTRACT READ FROM THE PDF'
+                    : abstract?.source === 'semantic_scholar'
+                      ? 'ABSTRACT VIA SEMANTIC SCHOLAR'
+                      : 'BASED ON ABSTRACT ONLY'}{' '}
+                · TAP FOR FULL PROFILE
               </Text>
             ) : null}
           </View>

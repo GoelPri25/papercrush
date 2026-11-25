@@ -60,6 +60,13 @@ class Settings(BaseSettings):
     profile_facts_reasoning_effort: str | None = "low"
     profile_facts_per_minute: float = 9.0
     profile_facts_max_attempts: int = 3
+    # Missing abstracts: look them up on Semantic Scholar (free, no account; a free key
+    # raises the shared rate limit) or read them from the open-access PDF.
+    abstract_rescue_enabled: bool = True
+    semantic_scholar_api_key: SecretStr | None = None
+    semantic_scholar_requests_per_second: float = 1.0
+    abstract_rescue_timeout_s: float = 10.0
+    abstract_rescue_max_attempts: int = 3
     # Browser origins allowed to call the API (Expo web dev server). The phone app is not a
     # browser and needs no CORS. JSON list in the env var, e.g. '["https://app.example"]'.
     cors_origins: list[str] = [

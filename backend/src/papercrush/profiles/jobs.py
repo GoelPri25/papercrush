@@ -15,7 +15,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import distinct_on, insert
 from sqlalchemy.orm import Session
 
-from papercrush.models import Paper, PaperProfile
+from papercrush.models import AbstractRescue, Paper, PaperProfile
 from papercrush.profiles.generator import GenerationResult, compute_input_hash
 from papercrush.profiles.schema import (
     GENERATOR_VERSION,
@@ -25,8 +25,10 @@ from papercrush.profiles.schema import (
 )
 
 
-def snapshot(paper: Paper) -> PaperSnapshot:
-    return PaperSnapshot(
+def snapshot(paper: Paper, rescue: AbstractRescue | None = None) -> PaperSnapshot:
+    """What a generator sees. With a found ``rescue`` (and no OpenAlex abstract), the
+    recovered abstract stands in, marked with where it came from."""
+    snap = PaperSnapshot(
         paper_id=str(paper.id),
         title=paper.title,
         abstract=paper.abstract,
@@ -37,6 +39,54 @@ def snapshot(paper: Paper) -> PaperSnapshot:
         openalex_id=paper.openalex_id,
         referenced_work_ids=list(paper.referenced_work_ids or []),
     )
+    if rescue is not None and rescue.status == "found" and rescue.abstract and not paper.abstract:
+        snap = snap.model_copy(
+            update={
+                "abstract": rescue.abstract,
+                "abstract_source": rescue.source,
+                "abstract_url": rescue.source_url,
+            }
+        )
+    return snap
+
+
+def save_rescue(session: Session, paper_id: uuid.UUID, result: Any) -> AbstractRescue:
+    """Store a ``fulltext.Rescued`` outcome (one row per paper, attempts counted)."""
+    row = session.get(AbstractRescue, paper_id)
+    if row is None:
+        row = AbstractRescue(paper_id=paper_id, attempts=0)
+        session.add(row)
+    row.status = result.status
+    row.abstract = result.abstract
+    row.source = result.source
+    row.source_url = result.url
+    row.page = result.page
+    row.report = result.as_dict()
+    row.attempts = (row.attempts or 0) + 1
+    return row
+
+
+def needs_rescue(row: AbstractRescue | None, max_attempts: int) -> bool:
+    return row is None or (row.status == "retry" and row.attempts < max_attempts)
+
+
+def requeue_metadata_only(session: Session, max_attempts: int) -> int:
+    """Send metadata-only profiles back to the queue when their abstract has not been
+    looked for yet, so cards made before the rescue existed get a second chance."""
+    tried = select(AbstractRescue.paper_id).where(
+        (AbstractRescue.status != "retry") | (AbstractRescue.attempts >= max_attempts)
+    )
+    result = session.execute(
+        update(PaperProfile)
+        .where(
+            PaperProfile.status == ProfileStatus.INSUFFICIENT_SOURCE.value,
+            PaperProfile.generator_version == GENERATOR_VERSION,
+            PaperProfile.paper_id.not_in(tried),
+        )
+        .values(status=ProfileStatus.PENDING.value, attempts=0, next_attempt_at=func.now())
+        .returning(PaperProfile.id)
+    )
+    return len(result.all())
 
 
 def enqueue_profiles(session: Session, papers: Iterable[Paper], provider: str, model: str) -> int:

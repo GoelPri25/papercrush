@@ -114,3 +114,27 @@ the abstract, a dataset/baseline name is not in the abstract, a number is not in
 or the value is too long. Drops are logged in `grounding_report.facts`. Quota errors retry
 (up to 3 attempts); with no LLM configured, cards fall back to the grounded profile.
 The big number on the card still comes from the deterministic extractor, never the LLM.
+
+## Missing abstracts (rescue-v1)
+
+About 5% of OpenAlex records have no abstract (measured 2026-11-25: 123 of 2,635 stored
+papers), so their cards were metadata only. Before writing such a profile, the worker
+tries two free sources (`ingestion/fulltext.py`), once per paper:
+
+1. **Semantic Scholar** Graph API by DOI (no account; `PAPERCRUSH_SEMANTIC_SCHOLAR_API_KEY`
+   is optional and only raises the shared rate limit). Its abstract is used if it has one.
+2. **The open-access PDF**: the OpenAlex link, Semantic Scholar's PDF link, or arXiv.
+   Downloaded with a 10 s timeout and 15 MB cap, rejected unless it starts with `%PDF`,
+   and only the first 3 pages are read (PyMuPDF). The text under the "Abstract" heading
+   is taken verbatim, by code, not by an LLM.
+
+The result is stored in `abstract_rescues` (status, source, URL, page, notes), never in
+`papers.abstract`, so OpenAlex fields stay as OpenAlex sent them. The profile and fact
+sheet are then written from it as usual, with the same quote checks, and the card says
+where the abstract came from ("ABSTRACT READ FROM THE PDF"). A busy Semantic Scholar is
+retried up to 3 times; "not found" is not asked again. On start, the worker re-queues
+metadata-only profiles that were never looked up.
+
+Measured on the 123 papers: 20 abstracts from Semantic Scholar, 5 from PDFs, 100 not
+found (no free copy, publisher blocked the download, or the link was a web page). About
+2.5 s per paper; all 123, fact sheets included, done in about 5 minutes.

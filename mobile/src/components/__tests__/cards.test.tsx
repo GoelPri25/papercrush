@@ -129,3 +129,32 @@ test('a ready fact sheet replaces sentences with short labelled facts', async ()
   expect(screen.getByText(/Zero-shot/)).toBeTruthy();
   expect(screen.queryByText(pers.about_me.text)).toBeNull(); // no long sentences once facts exist
 });
+
+test('an abstract recovered from the PDF is shown and labelled with its source', async () => {
+  const base = realPapers[0];
+  const recovered = 'We study sparse attention. Our model reaches 2.18 FID on ImageNet, beating prior work.';
+  const paper = {
+    ...base,
+    abstract: null,
+    profile: {
+      ...base.profile,
+      personality: {
+        ...base.profile.personality!,
+        biggest_flex: null,
+        green_flags: [],
+        facts: null,
+        facts_status: 'disabled' as const,
+        abstract_source: 'pdf' as const,
+        recovered_abstract: recovered,
+        abstract_url: 'https://arxiv.org/pdf/1',
+      },
+    },
+  };
+  await render(<CardBody paper={paper} />);
+  expect(screen.getByText('2.18')).toBeTruthy(); // the number comes from the recovered text
+  expect(screen.getByText(/ABSTRACT READ FROM THE PDF/)).toBeTruthy();
+  screen.unmount();
+  await render(<ProfileSections paper={paper} />);
+  expect(screen.getByText(recovered)).toBeTruthy();
+  expect(screen.getByText(/read from the open-access PDF/)).toBeTruthy();
+});

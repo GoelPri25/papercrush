@@ -6,18 +6,20 @@ import httpx
 import pytest
 import respx
 from fastapi.testclient import TestClient
-from sqlalchemy import select, update
+from sqlalchemy import delete, select, update
 
 from papercrush.api import create_app
 from papercrush.config import Settings
 from papercrush.db import Database
+from papercrush.ingestion.fulltext import Rescued
 from papercrush.ingestion.openalex import OpenAlexClient
-from papercrush.models import PaperProfile
+from papercrush.models import AbstractRescue, PaperProfile
+from papercrush.profiles import jobs
 from papercrush.profiles.generator import ProfileGenerator
 from papercrush.profiles.llm import ExtractiveProfileClient, LLMError
 from papercrush.profiles.schema import LLMPersonalityOutput, PaperSnapshot
 from papercrush.worker import Worker
-from tests.factories import page, work
+from tests.factories import SAMPLE_ABSTRACT, page, work
 
 pytestmark = pytest.mark.db
 
@@ -257,3 +259,78 @@ def test_fact_sheets_serve_the_newest_deck_first_in_card_order(
         order = [by_paper[str(r.paper_id)] for r in claimed]
         session.rollback()
     assert order == [2, 3, 0]
+
+
+def test_asking_for_a_missing_profile_queues_one(client: TestClient, database: Database) -> None:
+    (paper_id,) = seed(client, work(1))
+    with database.session() as session:  # e.g. only an old-version profile existed
+        session.execute(delete(PaperProfile))
+        session.commit()
+    assert client.get(f"/v1/papers/{paper_id}/profile").json()["status"] == "pending"
+    assert client.get(f"/v1/papers/{paper_id}/profile").json()["status"] == "pending"  # no dupes
+    worker = Worker(database, ProfileGenerator(ExtractiveProfileClient()), SETTINGS)
+    assert worker.run_once() == 1
+    assert client.get(f"/v1/papers/{paper_id}")
+    assert client.get(f"/v1/papers/{paper_id}/profile").json()["status"] == "ready"
+
+
+class FakeRescuer:
+    def __init__(self, result: Rescued) -> None:
+        self.result = result
+        self.calls = 0
+
+    def rescue(self, *, doi: str | None, open_access_url: str | None) -> Rescued:
+        self.calls += 1
+        return self.result
+
+
+def test_a_missing_abstract_is_recovered_once_and_used_for_the_card(
+    client: TestClient, database: Database
+) -> None:
+    [pid] = seed(client, work(2, abstract=None))
+    found = Rescued("found", SAMPLE_ABSTRACT, "pdf", "https://arxiv.org/pdf/1", page=1)
+    rescuer = FakeRescuer(found)
+    gen = ProfileGenerator(ExtractiveProfileClient(), facts_enabled=True)
+    worker = Worker(database, gen, SETTINGS, rescuer=rescuer)  # type: ignore[arg-type]
+    assert worker.run_once() == 1
+
+    profile = client.get(f"/v1/papers/{pid}/profile").json()
+    assert profile["status"] == "ready"
+    p = profile["personality"]
+    assert p["source_coverage"] == "abstract_only"
+    assert p["abstract_source"] == "pdf" and p["abstract_url"] == "https://arxiv.org/pdf/1"
+    assert p["recovered_abstract"] == SAMPLE_ABSTRACT
+    assert p["facts_status"] == "pending"  # the fact sheet is written from it next
+    # OpenAlex's own field is untouched; the recovered text lives in its own table.
+    assert client.get(f"/v1/papers/{pid}").json()["abstract"] is None
+
+    # Old metadata-only cards are re-queued once; a paper already looked up is not.
+    with database.session() as s:
+        assert jobs.requeue_metadata_only(s, 3) == 0
+        s.commit()
+    assert rescuer.calls == 1
+
+
+def test_metadata_only_cards_from_before_get_one_rescue_attempt(
+    client: TestClient, database: Database
+) -> None:
+    [pid] = seed(client, work(2, abstract=None))
+    Worker(database, ProfileGenerator(ExtractiveProfileClient()), SETTINGS).run_once()
+    assert client.get(f"/v1/papers/{pid}/profile").json()["status"] == "insufficient_source"
+
+    nothing = FakeRescuer(Rescued("not_found", notes=["s2: not_found"]))
+    worker = Worker(
+        database,
+        ProfileGenerator(ExtractiveProfileClient()),
+        SETTINGS,
+        rescuer=nothing,  # type: ignore[arg-type]
+    )
+    with database.session() as s:
+        assert jobs.requeue_metadata_only(s, 3) == 1
+        s.commit()
+    assert worker.run_once() == 1
+    assert client.get(f"/v1/papers/{pid}/profile").json()["status"] == "insufficient_source"
+    with database.session() as s:
+        assert jobs.requeue_metadata_only(s, 3) == 0  # not found: don't ask again
+        row = s.scalars(select(AbstractRescue)).one()
+        assert row.status == "not_found" and row.report["notes"] == ["s2: not_found"]

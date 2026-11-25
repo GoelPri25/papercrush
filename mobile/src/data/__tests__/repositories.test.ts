@@ -160,3 +160,15 @@ test('fetch is called unbound, as browsers require (web build)', async () => {
   const repo = new ApiPaperRepository('http://x', strictFetch as unknown as typeof fetch);
   await expect(repo.searchTopics('graphs')).resolves.toHaveLength(1);
 });
+
+test('PDF links get their own row; "Read the paper" opens a page', () => {
+  const { isPdfUrl, paperLink, pdfLink } = jest.requireActual('@/models/paper');
+  const base = { doi: '10.1/x', source_url: 'https://openalex.org/W1' };
+  const pdf = { ...base, open_access_url: 'https://link.springer.com/content/pdf/10.1007/s10894.pdf' };
+  expect(isPdfUrl(pdf.open_access_url)).toBe(true);
+  expect(paperLink(pdf)).toBe('https://doi.org/10.1/x');
+  expect(pdfLink(pdf)).toBe(pdf.open_access_url);
+  const page = { ...base, open_access_url: 'https://hal.science/jpa-00210670' };
+  expect(paperLink(page)).toBe(page.open_access_url);
+  expect(pdfLink(page)).toBeNull();
+});

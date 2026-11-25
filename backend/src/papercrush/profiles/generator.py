@@ -197,6 +197,9 @@ class ProfileGenerator:
             red_flags=fields.red_flags,
             family_tree=self._family_tree(paper),
             facts_status="pending" if self.facts_enabled else "disabled",
+            abstract_source=paper.abstract_source,
+            recovered_abstract=abstract if paper.abstract_source != "openalex" else None,
+            abstract_url=paper.abstract_url,
         )
         return GenerationResult(
             status=ProfileStatus.READY,

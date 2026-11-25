@@ -137,6 +137,8 @@ class PaperFacts(BaseModel):
 # "disabled": no facts writer configured; "pending": queued for the LLM; then "ready" or
 # "unavailable" (too little source, or nothing survived verification).
 FactsStatus = Literal["disabled", "pending", "running", "ready", "unavailable"]
+# Where the abstract came from. OpenAlex is the default; the others fill a missing one.
+AbstractSource = Literal["openalex", "semantic_scholar", "pdf"]
 
 
 class PaperPersonality(BaseModel):
@@ -160,6 +162,10 @@ class PaperPersonality(BaseModel):
     family_tree: FamilyTree
     facts: PaperFacts | None = None
     facts_status: FactsStatus = "disabled"
+    abstract_source: AbstractSource = "openalex"
+    # Only set when the abstract was recovered (OpenAlex had none), so the app can show it.
+    recovered_abstract: str | None = None
+    abstract_url: str | None = None
 
     @model_validator(mode="after")
     def _about_me_length(self) -> "PaperPersonality":
@@ -229,3 +235,5 @@ class PaperSnapshot(BaseModel):
     work_type: str | None
     topics: list[str]
     referenced_work_ids: list[str] = Field(default_factory=list)
+    abstract_source: AbstractSource = "openalex"
+    abstract_url: str | None = None

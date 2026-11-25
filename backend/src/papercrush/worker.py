@@ -15,14 +15,19 @@ from concurrent.futures import ThreadPoolExecutor
 from papercrush.config import Settings, get_settings
 from papercrush.db import Database
 from papercrush.ingestion.cache import DbResponseCache
+from papercrush.ingestion.fulltext import Rescuer, rescuer_from_settings
 from papercrush.ingestion.openalex import client_from_settings
 from papercrush.llm.client import OpenAICompatClient, search_llm_from_settings
 from papercrush.logging_setup import configure_logging
-from papercrush.models import Paper, PaperProfile
+from papercrush.models import AbstractRescue, Paper, PaperProfile
 from papercrush.profiles import jobs
 from papercrush.profiles.facts import FactsWriter, RateGate
 from papercrush.profiles.family_tree import OpenAlexFamilyTree
-from papercrush.profiles.generator import ProfileGenerator, compute_input_hash
+from papercrush.profiles.generator import (
+    ProfileGenerator,
+    compute_input_hash,
+    has_usable_abstract,
+)
 from papercrush.profiles.llm import LLMError, build_llm_client
 from papercrush.profiles.schema import PaperSnapshot
 
@@ -36,11 +41,39 @@ class Worker:
         generator: ProfileGenerator,
         settings: Settings,
         facts: FactsWriter | None = None,
+        rescuer: Rescuer | None = None,
     ) -> None:
         self.db = db
         self.generator = generator
         self.settings = settings
         self.facts = facts
+        self.rescuer = rescuer
+
+    def _rescue(self, paper_id: uuid.UUID, snap: PaperSnapshot) -> PaperSnapshot:
+        """No usable OpenAlex abstract: look it up (Semantic Scholar, then the PDF) once,
+        and use it if found. Never raises; a failed lookup leaves a metadata-only card."""
+        if self.rescuer is None or has_usable_abstract(snap):
+            return snap
+        with self.db.session() as session:
+            paper = session.get(Paper, paper_id)
+            row = session.get(AbstractRescue, paper_id)
+            if paper is None:
+                return snap
+            if jobs.needs_rescue(row, self.settings.abstract_rescue_max_attempts):
+                try:
+                    result = self.rescuer.rescue(
+                        doi=paper.doi, open_access_url=paper.open_access_url
+                    )
+                except Exception as exc:  # a bad file or network error must not fail the job
+                    logger.warning("rescue.error", extra={"error": type(exc).__name__})
+                    return snap
+                row = jobs.save_rescue(session, paper_id, result)
+                session.commit()
+                logger.info(
+                    "rescue.done",
+                    extra={"paper_id": str(paper_id), **result.as_dict(), "notes": result.notes},
+                )
+            return jobs.snapshot(paper, row)
 
     def run_facts_once(self) -> int:
         """Write fact sheets for ready profiles (oldest first). Returns rows handled."""
@@ -54,7 +87,8 @@ class Worker:
             for r in rows:
                 paper = session.get(Paper, r.paper_id)
                 if paper is not None:
-                    work.append((r.id, jobs.snapshot(paper)))
+                    rescue = session.get(AbstractRescue, paper.id)
+                    work.append((r.id, jobs.snapshot(paper, rescue)))
             session.commit()
         if not work:
             return 0
@@ -119,7 +153,9 @@ class Worker:
                 session.commit()
                 logger.info("profile.superseded", extra={"job_id": str(job_id)})
                 return
+            paper_id = paper.id
 
+        snap = self._rescue(paper_id, snap)
         try:
             result = self.generator.generate(snap)
         except LLMError as exc:
@@ -181,6 +217,12 @@ class Worker:
                 stop.wait(self.settings.worker_poll_interval_s)
 
     def run_forever(self, stop: threading.Event) -> None:
+        if self.rescuer is not None:
+            with self.db.session() as session:
+                n = jobs.requeue_metadata_only(session, self.settings.abstract_rescue_max_attempts)
+                session.commit()
+            if n:
+                logger.info("rescue.requeued_metadata_only", extra={"count": n})
         if self.facts is not None:
             threading.Thread(target=self._facts_loop, args=(stop,), daemon=True).start()
         logger.info(
@@ -221,7 +263,8 @@ def main(argv: list[str] | None = None) -> None:
     generator = ProfileGenerator(
         build_llm_client(settings), OpenAlexFamilyTree(openalex), facts_enabled=facts is not None
     )
-    worker = Worker(db, generator, settings, facts)
+    rescuer = rescuer_from_settings(settings)
+    worker = Worker(db, generator, settings, facts, rescuer)
     try:
         if args.once:
             worker.run_once()
@@ -234,6 +277,8 @@ def main(argv: list[str] | None = None) -> None:
         if isinstance(llm, OpenAICompatClient):
             llm.close()
         openalex.close()
+        if rescuer is not None:
+            rescuer.http.close()
         db.dispose()
 
 

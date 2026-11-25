@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { compactCount, paperNumbers, tidyClaim } from '@/lib/stats';
-import { authorLine, paperLink, type Claim, type FamilyMember, type GreenFlag, type Paper, type RedFlag } from '@/models/paper';
+import { ABSTRACT_SOURCE_LABEL, abstractOf, authorLine, paperLink, pdfLink, type Claim, type FamilyMember, type GreenFlag, type Paper, type RedFlag } from '@/models/paper';
 import { font, minTouch, radius, space, type } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -109,7 +109,8 @@ export function ProfileSections({ paper }: { paper: Paper }) {
   const [abstractOpen, setAbstractOpen] = useState(false);
   const p = paper.profile.personality;
   const accent = accentFor(paper);
-  const flexStats = paperNumbers([p?.biggest_flex?.text, paper.abstract], 3);
+  const abstract = abstractOf(paper);
+  const flexStats = paperNumbers([p?.biggest_flex?.text, abstract?.text], 3);
 
   return (
     <View style={{ gap: space.xl }}>
@@ -239,10 +240,15 @@ export function ProfileSections({ paper }: { paper: Paper }) {
         </Banner>
       )}
 
-      {paper.abstract ? (
+      {abstract ? (
         <Section title="Abstract (source text)">
+          {abstract.source !== 'openalex' ? (
+            <Text style={[type.tiny, { color: c.textMuted }]}>
+              OpenAlex has no abstract for me, so this one was read from {ABSTRACT_SOURCE_LABEL[abstract.source]}.
+            </Text>
+          ) : null}
           <Text style={[type.small, { color: c.text }]} numberOfLines={abstractOpen ? undefined : 4}>
-            {paper.abstract}
+            {abstract.text}
           </Text>
           <Pressable
             onPress={() => setAbstractOpen((o) => !o)}
@@ -259,6 +265,9 @@ export function ProfileSections({ paper }: { paper: Paper }) {
 
       <Section title="Meet me for real">
         <LinkRow label={paper.open_access_url ? 'Read the paper (open access) ↗' : 'Read the paper ↗'} url={paperLink(paper)} />
+        {pdfLink(paper) ? (
+          <LinkRow label="Download the PDF ↓" url={pdfLink(paper)!} hint="Saves the PDF to your downloads" />
+        ) : null}
         <LinkRow label="OpenAlex record" url={paper.provenance.source_record_url} trailing="↗" />
       </Section>
 

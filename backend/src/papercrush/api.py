@@ -29,8 +29,8 @@ from papercrush.ingestion.search import SearchService
 from papercrush.ingestion.topics import parse_topic
 from papercrush.llm.client import ChatClient, OpenAICompatClient, search_llm_from_settings
 from papercrush.logging_setup import configure_logging, request_id_var
-from papercrush.models import Paper
-from papercrush.profiles.jobs import latest_profiles
+from papercrush.models import Paper, PaperProfile
+from papercrush.profiles.jobs import enqueue_profiles, latest_profiles
 from papercrush.profiles.llm import provider_identity
 from papercrush.recommend.service import RecommendationService
 from papercrush.schemas import (
@@ -72,6 +72,7 @@ def create_app(
         client = openalex or client_from_settings(settings, DbResponseCache(db))
         provider, model = provider_identity(settings)
         app.state.db = db
+        app.state.profile_identity = (provider, model)
         app.state.search = SearchService(client, provider, model)
         app.state.openalex = client
         embed = embedder or embedder_from_settings(settings)
@@ -209,15 +210,26 @@ def create_app(
             query=q.strip(), results=[TopicOut(**dataclasses.asdict(t)) for t in topics]
         )
 
+    def _profile_or_queue(request: Request, session: Session, paper: Paper) -> PaperProfile | None:
+        # A card can outlive its profile: a deck saved on the phone, or a profile written
+        # by an older generator version. Asking for it queues a fresh one (idempotent).
+        found = latest_profiles(session, [paper.id]).get(paper.id)
+        if found is None:
+            provider, model = request.app.state.profile_identity
+            if enqueue_profiles(session, [paper], provider, model):
+                session.commit()
+            found = latest_profiles(session, [paper.id]).get(paper.id)
+        return found
+
     @app.get("/v1/papers/{paper_id}", response_model=PaperOut)
-    def get_paper(paper_id: uuid.UUID, session: SessionDep) -> PaperOut:
+    def get_paper(request: Request, paper_id: uuid.UUID, session: SessionDep) -> PaperOut:
         paper = _load(session, paper_id)
-        return PaperOut.from_row(paper, latest_profiles(session, [paper.id]).get(paper.id))
+        return PaperOut.from_row(paper, _profile_or_queue(request, session, paper))
 
     @app.get("/v1/papers/{paper_id}/profile", response_model=ProfileOut)
-    def get_profile(paper_id: uuid.UUID, session: SessionDep) -> ProfileOut:
+    def get_profile(request: Request, paper_id: uuid.UUID, session: SessionDep) -> ProfileOut:
         paper = _load(session, paper_id)
-        return ProfileOut.from_row(latest_profiles(session, [paper.id]).get(paper.id))
+        return ProfileOut.from_row(_profile_or_queue(request, session, paper))
 
     return app
 
