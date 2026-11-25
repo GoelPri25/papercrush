@@ -166,7 +166,7 @@ class DeckRequest(BaseModel):
         default_factory=list, max_length=50, description="OpenAlex ids, most recent last"
     )
     passed_ids: list[str] = Field(default_factory=list, max_length=100)
-    exclude_ids: list[str] = Field(default_factory=list, max_length=300)
+    exclude_ids: list[str] = Field(default_factory=list, max_length=1000)
     limit: int = Field(default=20, ge=1, le=30)
 
     @model_validator(mode="after")

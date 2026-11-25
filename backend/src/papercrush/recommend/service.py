@@ -25,7 +25,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from papercrush.embeddings import Embedder, EmbeddingUnavailable, document_text, text_hash
-from papercrush.ingestion.dedupe import dedupe_papers
+from papercrush.ingestion.dedupe import MIN_TITLE_KEY_LEN, dedupe_papers
 from papercrush.ingestion.domain import NormalizedPaper
 from papercrush.ingestion.normalize import normalize_work
 from papercrush.ingestion.openalex import OpenAlexClient, OpenAlexError, OpenAlexRateLimited
@@ -358,8 +358,32 @@ class RecommendationService:
         return plan.from_year, plan.to_year
 
     @staticmethod
-    def _merge(pooled: list[_Pooled], exclude: set[str]) -> list[_Pooled]:
-        keep = [p for p in pooled if p.paper.openalex_id not in exclude]
+    def _seen_versions(session: Session, exclude: set[str]) -> tuple[set[str], set[str]]:
+        """DOIs and long title keys of papers already seen, so another OpenAlex record
+        of the same work (preprint vs published, a second DOI) is not served again."""
+        if not exclude:
+            return set(), set()
+        rows = session.execute(
+            select(Paper.doi, Paper.title_key).where(Paper.openalex_id.in_(exclude))
+        ).all()
+        dois = {d for d, _ in rows if d}
+        titles = {t for _, t in rows if t and len(t) >= MIN_TITLE_KEY_LEN}
+        return dois, titles
+
+    @staticmethod
+    def _merge(
+        pooled: list[_Pooled],
+        exclude: set[str],
+        seen: tuple[set[str], set[str]] = (set(), set()),
+    ) -> list[_Pooled]:
+        dois, titles = seen
+        keep = [
+            p
+            for p in pooled
+            if p.paper.openalex_id not in exclude
+            and not (p.paper.doi and p.paper.doi in dois)
+            and p.paper.title_key not in titles
+        ]
         unique = dedupe_papers([p.paper for p in keep])
         merged: dict[str, _Pooled] = {}
         for p in keep:
@@ -391,7 +415,7 @@ class RecommendationService:
         retrieval = self.retrieve(req)
         mark("retrieve")
         topics = retrieval.topics
-        pool = self._merge(retrieval.pooled, exclude)
+        pool = self._merge(retrieval.pooled, exclude, self._seen_versions(session, exclude))
         constraints = self._year_constraints(retrieval.plan)
         if constraints:
             lo, hi = constraints

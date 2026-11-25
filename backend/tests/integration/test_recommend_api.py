@@ -320,3 +320,32 @@ def test_search_agent_and_llm_judge_shape_the_deck_and_are_logged(
         assert judge_log["dropped"] == 1 and judge_log["usage"]["prompt_tokens"] == 80
         assert log.context["pool_by_source"]["agent"] == 1
         assert all(x["llm_relevance"] == 3 for x in log.served)
+
+
+def test_another_version_of_a_seen_paper_is_not_served_again(database: Database) -> None:
+    from papercrush.ingestion.normalize import normalize_work
+    from papercrush.ingestion.repository import upsert_papers
+    from papercrush.recommend.service import RecommendationService, _Pooled
+
+    seen = normalize_work(work(1))
+    assert seen is not None
+    with database.session() as s:
+        upsert_papers(s, [seen])
+        s.commit()
+    # The same work under another OpenAlex id: once as a preprint (same title, other DOI)
+    # and once with the same DOI; plus an unrelated paper that must survive.
+    preprint = normalize_work(
+        work(7, title=seen.title, doi="https://doi.org/10.48550/arXiv.2401.00001")
+    )
+    same_doi = normalize_work(
+        work(8, title="Synthetic: A Renamed Record", doi=f"https://doi.org/{seen.doi}")
+    )
+    other = normalize_work(work(9, title="Synthetic Paper 9: Graph Models for Proteins"))
+    pooled = [
+        _Pooled(p, {"search"}, 1.0, None, "q")  # type: ignore[arg-type]
+        for p in (preprint, same_doi, other)
+    ]
+    with database.session() as s:
+        versions = RecommendationService._seen_versions(s, {seen.openalex_id})
+    kept = RecommendationService._merge(pooled, {seen.openalex_id}, versions)
+    assert [p.paper.openalex_id for p in kept] == ["W1009"]

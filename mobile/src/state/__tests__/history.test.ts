@@ -39,3 +39,14 @@ test('a deck fetched mid-stack also skips the cards still on screen', () => {
   });
   expect(h.seenIds).toEqual(['W1', 'W2']); // not mutated
 });
+
+test('a match is never dropped from the exclusion list, however many cards came after', () => {
+  let lib = emptyLibrary;
+  lib = recordDecision(lib, makePaper({ id: 'm', openalex_id: 'W0' }), 'match', meta);
+  for (let i = 1; i <= 1100; i++) lib = recordDecision(lib, makePaper({ id: `p${i}`, openalex_id: `W${i}` }), 'pass', meta);
+  const h = deckHistory(lib);
+  expect(h.seenIds).toHaveLength(1000);
+  expect(h.seenIds).toContain('W0');
+  expect(h.seenIds).toContain('W1100');
+  expect(h.seenIds).not.toContain('W1');
+});

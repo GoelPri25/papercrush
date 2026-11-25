@@ -34,7 +34,7 @@ export interface Library {
 }
 
 export const emptyLibrary: Library = { version: LIBRARY_VERSION, matches: [], interactions: [] };
-const MAX_INTERACTIONS = 500;
+const MAX_INTERACTIONS = 1000; // enough to never re-serve the last 1,000 cards
 
 export function recordDecision(
   lib: Library,
@@ -99,7 +99,7 @@ export interface DeckHistory {
 
 const MAX_HISTORY_MATCHES = 50;
 const MAX_HISTORY_PASSES = 100;
-const MAX_HISTORY_SEEN = 300;
+const MAX_HISTORY_SEEN = 1000; // matches the server's exclude_ids limit
 
 export function deckHistory(lib: Library): DeckHistory {
   const matched = lib.matches.map((m) => m.paper.openalex_id).filter(Boolean).reverse();
@@ -113,10 +113,17 @@ export function deckHistory(lib: Library): DeckHistory {
       passed.push(i.openalexId);
     }
   }
+  // Every match is always excluded, however long ago; the rest of the room goes to the
+  // most recent swipes. Oldest first, like the other lists.
+  const keep = new Set([...matched, ...seen.slice(0, Math.max(0, MAX_HISTORY_SEEN - matched.length))]);
+  const seenIds = [
+    ...matched.filter((id) => !seen.includes(id)),
+    ...seen.filter((id) => keep.has(id)).reverse(),
+  ].slice(-MAX_HISTORY_SEEN);
   return {
     matchedIds: matched.slice(-MAX_HISTORY_MATCHES),
     passedIds: passed.slice(0, MAX_HISTORY_PASSES).reverse(),
-    seenIds: seen.slice(0, MAX_HISTORY_SEEN).reverse(),
+    seenIds,
   };
 }
 
