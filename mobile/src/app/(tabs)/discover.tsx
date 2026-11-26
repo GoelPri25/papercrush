@@ -4,7 +4,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CardPlaceholder, SwipeCard, type SwipeCardHandle } from '@/components/SwipeCard';
-import { Button, CenteredState, LoadingState } from '@/components/ui';
+import { DeckLoading } from '@/components/DeckLoading';
+import { Button, CenteredState } from '@/components/ui';
 import { useDeck } from '@/hooks/useDeck';
 import { useApp } from '@/state/AppStore';
 import { currentId, deckSummary, isFinished } from '@/state/deck';
@@ -66,7 +67,7 @@ export default function Discover() {
   );
   const cardRef = useRef<SwipeCardHandle>(null);
 
-  if (load.status === 'loading') return <LoadingState label="Finding papers you might like…" />;
+  if (load.status === 'loading') return <DeckLoading query={prefs.lookingFor} />;
   if (load.status === 'error')
     return (
       <CenteredState emoji="📡" title="Couldn't load papers" body={load.message} action={<Button label="Try again" onPress={reload} />} />

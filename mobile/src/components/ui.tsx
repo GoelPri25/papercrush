@@ -46,18 +46,20 @@ export function Badge({ label, tone }: { label: string; tone: 'green' | 'red' | 
   );
 }
 
-export function Button({ label, onPress, variant = 'primary', disabled, loading, style, accessibilityHint }: {
+export function Button({ label, onPress, variant = 'primary', disabled, loading, style, labelColor, accessibilityHint }: {
   label: string;
   onPress: () => void;
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
   disabled?: boolean;
   loading?: boolean;
   style?: ViewStyle;
+  /** Overrides the label colour when `style` changes the background. */
+  labelColor?: string;
   accessibilityHint?: string;
 }) {
   const { c } = useTheme();
   const bg = { primary: c.primary, secondary: c.secondary, ghost: 'transparent', danger: c.redBg }[variant];
-  const fg = { primary: c.primaryText, secondary: c.secondaryText, ghost: c.secondary, danger: c.red }[variant];
+  const fg = labelColor ?? { primary: c.primaryText, secondary: c.secondaryText, ghost: c.secondary, danger: c.red }[variant];
   return (
     <Pressable
       onPress={onPress}

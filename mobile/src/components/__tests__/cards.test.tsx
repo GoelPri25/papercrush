@@ -11,7 +11,8 @@ test('swipe card shows title, interests, about me, flex and match', async () => 
   expect(screen.getByText(paper.title)).toBeTruthy();
   expect(screen.getAllByText(/My biggest flex/).length).toBeGreaterThan(0);
   expect(screen.getByText(/We’re a match if/)).toBeTruthy();
-  expect(screen.getByText(/BASED ON ABSTRACT ONLY/)).toBeTruthy();
+  expect(screen.getByText('TAP FOR FULL PROFILE')).toBeTruthy();
+  expect(screen.queryByText(/ABSTRACT ONLY/)).toBeNull();
 });
 
 test('expanded profile labels provenance of flags and hypotheses', async () => {
@@ -130,6 +131,84 @@ test('a ready fact sheet replaces sentences with short labelled facts', async ()
   expect(screen.queryByText(pers.about_me.text)).toBeNull(); // no long sentences once facts exist
 });
 
+test('a card without a fact sheet still shows, with no empty or placeholder rows', async () => {
+  const base = realPapers.find((p) => p.profile.personality)!;
+  const pers = base.profile.personality!;
+  const paper = {
+    ...base,
+    abstract: 'We study a problem without reporting any results here at all in this text.',
+    profile: { ...base.profile, personality: { ...pers, biggest_flex: null, green_flags: [], facts: null, facts_status: 'unavailable' as const } },
+  };
+  await render(<CardBody paper={paper} />);
+  expect(screen.getByText(paper.title)).toBeTruthy();
+  expect(screen.queryByLabelText(/^(Task|Method|Data|Beats|Code):/)).toBeNull();
+  expect(screen.queryByText(/Writing…|Not in abstract|No headline result/)).toBeNull();
+});
+
+test('the fact sheet headline result wins over a keyword-picked sentence', async () => {
+  const base = realPapers.find((p) => p.profile.personality?.biggest_flex)!;
+  const pers = base.profile.personality!;
+  const q = (value: string) => ({ value, quote: value });
+  const paper = {
+    ...base,
+    abstract: 'To achieve that, the image is split into regions of uniform sizes and tracked.',
+    profile: {
+      ...base.profile,
+      personality: {
+        ...pers,
+        biggest_flex: { ...pers.biggest_flex!, text: 'To achieve that, the image is split into regions of uniform sizes.' },
+        green_flags: [],
+        facts_status: 'ready' as const,
+        facts: {
+          version: 'facts-v2',
+          tldr: q('Bone segmentation from motion'),
+          task: q('bone segmentation'),
+          method: q('optical flow'),
+          data: [],
+          beats: [],
+          also: null,
+          code: null,
+          strengths: [],
+          headline: {
+            number: '0.06285',
+            metric: 'Bhattacharyya distance',
+            context: 'vs manual segmentation',
+            better: 'lower' as const,
+            quote: 'Bhattacharyya distance: 0.06285 ± 0.002051',
+          },
+        },
+      },
+    },
+  };
+  await render(<CardBody paper={paper} />);
+  expect(screen.getByText('0.06285')).toBeTruthy();
+  expect(screen.getByText('Bhattacharyya distance vs manual segmentation')).toBeTruthy();
+  expect(screen.getByText(/lower is better/)).toBeTruthy();
+  expect(screen.queryByText(/To achieve that/)).toBeNull();
+});
+
+test('opened profile: AI flags with quotes, no red-flag section when none, then the full abstract', async () => {
+  const base = paperWithFlags();
+  const pers = base.profile.personality!;
+  const q = (value: string, quote = value) => ({ value, quote });
+  const facts = { version: 'facts-v3', data: [q('CAMUS')], beats: [], strengths: [], green_flags: [q('Code released', 'We release code.')], red_flags: [] };
+  const paper = { ...base, abstract: 'We study X. We release code.', profile: { ...base.profile, personality: { ...pers, red_flags: [], facts_status: 'ready' as const, facts } } };
+  await render(<ProfileSections paper={paper} />);
+  expect(screen.getByText('Code released')).toBeTruthy();
+  expect(screen.queryByText(/My red flags/i)).toBeNull();
+  expect(screen.queryByText(/WATCH-OUTS|doesn’t mention limitations/)).toBeNull();
+  expect(screen.getByText('We study X. We release code.')).toBeTruthy(); // abstract shown in full
+  expect(screen.queryByText(/checked against the abstract/)).toBeNull();
+});
+
+test('a paper whose profile is still being written still shows its abstract', async () => {
+  const base = realPapers[0];
+  const paper = { ...base, abstract: 'Dogs can be trained to find a magnet.', profile: { ...base.profile, personality: null, status: 'pending' as const } };
+  await render(<ProfileSections paper={paper} />);
+  expect(screen.getByText(/still being written/)).toBeTruthy();
+  expect(screen.getByText('Dogs can be trained to find a magnet.')).toBeTruthy();
+});
+
 test('an abstract recovered from the PDF is shown and labelled with its source', async () => {
   const base = realPapers[0];
   const recovered = 'We study sparse attention. Our model reaches 2.18 FID on ImageNet, beating prior work.';
@@ -152,7 +231,6 @@ test('an abstract recovered from the PDF is shown and labelled with its source',
   };
   await render(<CardBody paper={paper} />);
   expect(screen.getByText('2.18')).toBeTruthy(); // the number comes from the recovered text
-  expect(screen.getByText(/ABSTRACT READ FROM THE PDF/)).toBeTruthy();
   screen.unmount();
   await render(<ProfileSections paper={paper} />);
   expect(screen.getByText(recovered)).toBeTruthy();

@@ -208,15 +208,36 @@ def _facts_rows(session: Session, state: str, limit: int) -> list[PaperProfile]:
                 PaperProfile.generator_version == GENERATOR_VERSION,
                 PaperProfile.content["facts_status"].astext == state,
             )
-            # Newest deck first (that's what the user is swiping now), card order within it.
-            # A deck's jobs share one enqueue timestamp, a microsecond apart.
+            # Cards the app is showing right now first (most recently asked for), then the
+            # newest deck, card order within it. A deck's jobs share one enqueue timestamp,
+            # a microsecond apart.
             .order_by(
-                func.date_trunc("second", PaperProfile.created_at).desc(), PaperProfile.created_at
+                PaperProfile.content["facts_requested_at"].astext.desc().nulls_last(),
+                func.date_trunc("second", PaperProfile.created_at).desc(),
+                PaperProfile.created_at,
             )
             .limit(limit)
             .with_for_update(skip_locked=True)
         )
     )
+
+
+def request_facts(row: PaperProfile) -> bool:
+    """The app is showing this card: make sure its fact sheet gets written, ahead of the
+    rest of the queue. Every card then has one (or says why not). Returns True if changed."""
+    content = row.content or {}
+    if (
+        row.status != ProfileStatus.READY.value
+        or row.generator_version != GENERATOR_VERSION
+        or content.get("facts_status") not in ("disabled", "pending")
+    ):
+        return False
+    row.content = {
+        **content,
+        "facts_status": "pending",
+        "facts_requested_at": datetime.now(UTC).isoformat(),
+    }
+    return True
 
 
 def claim_facts(session: Session, batch_size: int, stale_after_s: int) -> list[PaperProfile]:
@@ -241,7 +262,11 @@ def finish_facts(
     max_attempts: int,
 ) -> str:
     content = dict(row.content or {})
-    attempts = int(content.get("facts_attempts", 0)) + 1
+    attempts = int(content.get("facts_attempts", 0))
+    # Being told "over quota, try later" says nothing about the paper: it never uses up
+    # an attempt, so a card isn't given up on just because the free daily limit ran out.
+    if "rate_limited" not in report.get("notes", []):
+        attempts += 1
     if status == "retry":
         status = "unavailable" if attempts >= max_attempts else "pending"
     content.update(facts_status=status, facts=facts, facts_attempts=attempts)

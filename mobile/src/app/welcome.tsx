@@ -14,8 +14,7 @@ export default function Welcome() {
           <Text style={styles.logo} accessible={false}>📄💘</Text>
           <Text style={[type.hero, styles.white]} accessibilityRole="header">PaperCrush</Text>
           <Text style={[type.body, styles.white, styles.tagline]}>
-            Swipe through real research papers. Each one introduces itself, and every claim is checked
-            against its abstract.
+            Swipe through real research papers. Each one introduces itself.
           </Text>
         </View>
         <View style={styles.steps}>
@@ -32,9 +31,10 @@ export default function Welcome() {
         <Button
           label="Let's find my type"
           variant="secondary"
-          onPress={() => router.push('/interests')}
-          accessibilityHint="Choose research interests"
+          onPress={() => router.push('/looking-for')}
+          accessibilityHint="Tell us what papers you're looking for"
           style={{ backgroundColor: '#fff', borderColor: '#fff' }}
+          labelColor={palette.indigo}
         />
       </SafeAreaView>
     </LinearGradient>

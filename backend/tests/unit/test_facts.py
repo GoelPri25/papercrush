@@ -131,3 +131,119 @@ def test_a_reply_cut_off_at_the_token_cap_is_retried_not_stored() -> None:
         completion_tokens=MAX_TOKENS,
     )
     assert FactsWriter(OneShot(cut)).write(SNAP).status == "retry"
+
+
+class PerModel:
+    """Model "a" is over its daily quota; the others answer."""
+
+    model = "a"
+
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, object]] = []
+
+    def chat(self, messages: list[dict[str, object]], **kw: Any) -> ChatResult:
+        self.calls.append((str(kw["model"]), kw.get("reasoning_effort")))
+        if kw["model"] == "a":
+            raise LLMRateLimited(3600.0)
+        return reply(json.dumps(GOOD))
+
+
+def test_a_model_over_its_quota_hands_over_to_the_next_one() -> None:
+    llm = PerModel()
+    now = [0.0]
+    writer = FactsWriter(
+        llm,
+        model="a",
+        fallback_models=["openai/gpt-oss-120b", "qwen"],
+        reasoning_effort="low",
+        clock=lambda: now[0],
+    )
+    first = writer.write(SNAP)
+    assert first.status == "ready" and first.report["model"] == "openai/gpt-oss-120b"
+    writer.write(SNAP)  # "a" is skipped while it is over quota
+    big = ("openai/gpt-oss-120b", "low")
+    assert llm.calls == [("a", None), big, big]
+    now[0] = 3601.0  # an hour later "a" is tried first again
+    writer.write(SNAP)
+    assert llm.calls[-2][0] == "a"
+
+
+def test_a_bad_json_reply_is_retried_on_the_next_model() -> None:
+    class BadThenGood:
+        model = "a"
+
+        def chat(self, messages: list[dict[str, object]], **kw: Any) -> ChatResult:
+            return reply("not json" if kw["model"] == "a" else json.dumps(GOOD))
+
+    out = FactsWriter(BadThenGood(), fallback_models=["b"]).write(SNAP)
+    assert out.status == "ready" and out.report["model"] == "b"
+    assert FactsWriter(BadThenGood()).write(SNAP).status == "unavailable"
+
+
+BONE = (
+    "To achieve that, the image is subdivided into regions of uniform sizes. The quantitative "
+    "results from Bhattacharyya distances indicated an excellent overlap between algorithmic and "
+    "manual works (average ± STDEV Bhattacharyya distance: 0.06285 ± 0.002051)."
+)
+
+
+def test_the_headline_result_is_a_verified_number_not_a_method_sentence() -> None:
+    quote = "average ± STDEV Bhattacharyya distance: 0.06285 ± 0.002051"
+    raw = {
+        "headline": {
+            "number": "0.06285",
+            "metric": "Bhattacharyya distance",
+            "context": "vs manual segmentation",
+            "better": "lower",
+            "quote": quote,
+        }
+    }
+    facts, _ = ground_facts(_LLMFacts.model_validate(raw), BONE)
+    h = facts.headline
+    assert h and (h.number, h.metric, h.better) == ("0.06285", "Bhattacharyya distance", "lower")
+
+    for bad, why in [
+        ({**raw["headline"], "number": "0.07"}, "number_not_in_quote"),
+        ({**raw["headline"], "metric": "Dice score"}, "metric_not_in_abstract"),
+        ({**raw["headline"], "quote": "an invented sentence"}, "quote_not_in_abstract"),
+        ({**raw["headline"], "was": "0.1"}, "old_value_not_in_quote"),
+    ]:
+        facts, report = ground_facts(_LLMFacts.model_validate({"headline": bad}), BONE)
+        assert facts.headline is None and f"headline: {why}" in report.dropped
+    numeric = {**raw["headline"], "number": 0.06285}  # a JSON number is read as written
+    assert ground_facts(_LLMFacts.model_validate({"headline": numeric}), BONE)[0].headline
+
+
+def test_a_per_minute_limit_waits_instead_of_borrowing_another_model() -> None:
+    class Busy:
+        model = "a"
+        calls: list[str] = []
+
+        def chat(self, messages: list[dict[str, object]], **kw: Any) -> ChatResult:
+            self.calls.append(str(kw["model"]))
+            raise LLMRateLimited(15.0)
+
+    llm = Busy()
+    out = FactsWriter(llm, fallback_models=["judge-model"]).write(SNAP)
+    assert out.status == "retry" and llm.calls == ["a"]  # the judge's model is left alone
+
+
+def test_flags_are_quoted_and_red_flags_must_be_about_this_paper() -> None:
+    abstract = (
+        "Ultrasound segmentation remains challenging due to speckle noise. "
+        "We release code and models. "
+        "Our method is evaluated only on a single hospital's data and requires 8 GPUs."
+    )
+    raw = {
+        "green_flags": [f("Code and models released", "We release code and models.")],
+        "red_flags": [
+            f("Speckle noise makes segmentation hard", "remains challenging due to speckle noise"),
+            f("Tested on one hospital's data only", "evaluated only on a single hospital's data"),
+            f("Made-up weakness", "a sentence that is not in the abstract"),
+        ],
+    }
+    facts, report = ground_facts(_LLMFacts.model_validate(raw), abstract)
+    assert [g.value for g in facts.green_flags] == ["Code and models released"]
+    assert [r.value for r in facts.red_flags] == ["Tested on one hospital's data only"]
+    assert "red[0]: not_about_this_paper" in report.dropped
+    assert "red[2]: quote_not_in_abstract" in report.dropped

@@ -101,7 +101,7 @@ export function StatSticker({ stat, text, numberOfLines = 3 }: { stat: Stat | nu
   );
 }
 
-export type FactRow = { icon: string; label: string; value: string };
+export type FactRow = { icon: string; label: string; value: string; muted?: boolean };
 
 /** Scannable label/value rows (Task, Method, Data, Beats...), a few words each. */
 export function FactSheet({ rows }: { rows: FactRow[] }) {
@@ -119,7 +119,7 @@ export function FactSheet({ rows }: { rows: FactRow[] }) {
             {r.icon}
           </Text>
           <Text style={[styles.factLabel, { color: c.textMuted }]}>{r.label}</Text>
-          <Text style={[styles.factValue, { color: c.text }]}>
+          <Text style={[styles.factValue, { color: r.muted ? c.textMuted : c.text }]}>
             {r.value}
           </Text>
         </View>

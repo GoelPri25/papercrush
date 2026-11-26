@@ -67,6 +67,18 @@ export interface PaperFacts {
   also?: Fact | null;
   code?: Fact | null;
   strengths: Fact[];
+  /** facts-v3+: the paper's own strengths / limitations, each with a verbatim abstract quote. */
+  green_flags?: Fact[];
+  red_flags?: Fact[];
+  /** The main measured result (facts-v2+): number and metric verified in a verbatim quote. */
+  headline?: {
+    number: string;
+    metric: string;
+    context?: string | null;
+    better?: 'higher' | 'lower' | null;
+    was?: string | null;
+    quote: string;
+  } | null;
 }
 
 export type FactsStatus = 'disabled' | 'pending' | 'running' | 'ready' | 'unavailable';

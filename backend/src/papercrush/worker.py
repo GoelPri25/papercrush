@@ -256,6 +256,7 @@ def main(argv: list[str] | None = None) -> None:
             model=settings.profile_facts_model,
             reasoning_effort=settings.profile_facts_reasoning_effort,
             gate=RateGate(settings.profile_facts_per_minute),
+            fallback_models=settings.profile_facts_fallback_models,
         )
         if llm
         else None

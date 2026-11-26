@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button, Chip } from '@/components/ui';
+import { Button } from '@/components/ui';
 import { hasIntent, MAX_INTENT_CHARS } from '@/lib/intent';
 import { useApp } from '@/state/AppStore';
 import { minTouch, radius, space, type } from '@/theme/tokens';
@@ -13,10 +13,10 @@ export default function LookingFor() {
   const { c } = useTheme();
   const { edit } = useLocalSearchParams<{ edit?: string }>();
   const { prefs, setLookingFor, finishOnboarding } = useApp();
-  const [text, setText] = useState(prefs.lookingFor);
+  // From the welcome page it starts empty (the placeholder shows an example); coming back
+  // from the deck or Profile to change it, it shows what you typed before.
+  const [text, setText] = useState(edit ? prefs.lookingFor : '');
 
-  // Ideas come from the picked topics' own OpenAlex keywords, not a hand-written list.
-  const suggestions = [...new Set(prefs.interests.flatMap((t) => t.keywords))].slice(0, 8);
   const usable = hasIntent(text);
 
   const save = (value: string) => {
@@ -55,26 +55,9 @@ export default function LookingFor() {
               Tell us a little more so we know what to look for.
             </Text>
           ) : null}
-          {suggestions.length ? (
-            <>
-              <Text style={[type.heading, { color: c.secondary, marginTop: space.md }]}>Need ideas?</Text>
-              <Text style={[type.small, { color: c.textMuted }]}>Keywords from the topics you picked</Text>
-              <View style={styles.chips}>
-                {suggestions.map((s) => (
-                  <Chip key={s} label={s} selected={text === s} onPress={() => setText(s)} accessibilityHint="Fills in this keyword" />
-                ))}
-              </View>
-            </>
-          ) : null}
         </ScrollView>
         <View style={styles.footer}>
           <Button label={edit ? 'Update my deck' : 'Find my matches'} onPress={() => save(text)} disabled={!usable} />
-          <Button
-            label="Just browsing"
-            variant="ghost"
-            onPress={() => save('')}
-            accessibilityHint="Builds your deck from your interests only"
-          />
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -91,6 +74,5 @@ const styles = StyleSheet.create({
     fontSize: 17,
     textAlignVertical: 'top',
   },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   footer: { padding: space.xl, gap: space.sm },
 });

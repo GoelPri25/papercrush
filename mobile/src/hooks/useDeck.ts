@@ -14,7 +14,14 @@ const pollDelay = (tries: number) => Math.min(6000, 1500 * 1.12 ** tries);
 
 export function profileInProgress(p: Pick<Paper, 'profile'>): boolean {
   const facts = p.profile.personality?.facts_status;
-  return ['not_requested', 'pending', 'running'].includes(p.profile.status) || facts === 'pending' || facts === 'running';
+  // "disabled" = not asked for yet: asking for the profile queues the fact sheet (the
+  // server leaves it "disabled" only when it can't write one, and polling stops after a while).
+  return (
+    ['not_requested', 'pending', 'running'].includes(p.profile.status) ||
+    facts === 'pending' ||
+    facts === 'running' ||
+    (facts === 'disabled' && !!p.profile.personality && p.profile.personality.source_coverage !== 'metadata_only')
+  );
 }
 
 type Load = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; result: DeckResult };
@@ -89,7 +96,8 @@ export function useDeck() {
 
   // Near the end of the stack, quietly fetch the next deck so "next deck" is instant.
   // It uses every swipe so far and skips the cards still on screen.
-  const prefetchDue = load.status === 'ready' && shouldPrefetch(deck);
+  // Only once the user is actually swiping (never while the first cards are being prepared).
+  const prefetchDue = load.status === 'ready' && deck.history.length > 0 && shouldPrefetch(deck);
   useEffect(() => {
     if (!prefetchDue) return;
     const current = prefetch.current;
@@ -105,14 +113,12 @@ export function useDeck() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per deck, when it becomes due
   }, [prefetchDue, prefsKey, nonce, app.repository]);
 
-  // Keep checking the cards about to be shown until their profiles are ready (a few
-  // seconds after the deck arrives), so the card fills in instead of saying "pending".
-  const waiting = deck.ids
-    .slice(deck.index, deck.index + PROFILE_LOOKAHEAD)
-    .filter((id) => {
-      const p = byId.get(id);
-      return p && profileInProgress(p);
-    });
+  // Keep checking the next cards until their profiles and fact sheets are ready, so they
+  // fill in while you swipe. Cards are never held back or reordered: ranked order wins.
+  const waiting = deck.ids.slice(deck.index, deck.index + PROFILE_LOOKAHEAD).filter((id) => {
+    const p = byId.get(id);
+    return p && profileInProgress(p);
+  });
   const waitingKey = waiting.join(',');
   useEffect(() => {
     if (!waitingKey) return;

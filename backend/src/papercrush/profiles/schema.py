@@ -120,6 +120,17 @@ class Fact(BaseModel):
     quote: str = Field(min_length=1, max_length=800)
 
 
+class Headline(BaseModel):
+    """The paper's main measured result, for the card's "biggest flex" sticker."""
+
+    number: str = Field(min_length=1, max_length=24)  # exactly as written, e.g. "29.61", "66%"
+    metric: str = Field(min_length=1, max_length=60)  # e.g. "Mean Chamfer Distance"
+    context: str | None = Field(default=None, max_length=80)  # e.g. "on image-to-CAD"
+    better: Literal["higher", "lower"] | None = None
+    was: str | None = Field(default=None, max_length=24)  # the previous/baseline value, if given
+    quote: str = Field(min_length=1, max_length=800)
+
+
 class PaperFacts(BaseModel):
     """Scannable fact sheet (LLM-compressed, every item verified against the abstract)."""
 
@@ -132,6 +143,10 @@ class PaperFacts(BaseModel):
     also: Fact | None = None
     code: Fact | None = None
     strengths: list[Fact] = Field(default_factory=list, max_length=3)
+    headline: Headline | None = None
+    # facts-v3: the paper's own strengths and limitations, each with a verbatim quote.
+    green_flags: list[Fact] = Field(default_factory=list, max_length=3)
+    red_flags: list[Fact] = Field(default_factory=list, max_length=2)
 
 
 # "disabled": no facts writer configured; "pending": queued for the LLM; then "ready" or

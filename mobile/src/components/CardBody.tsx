@@ -1,21 +1,23 @@
 /**
  * Static content of a swipe card (kept free of gesture/animation code so it is easy to test).
- * Scannable, not sentences: cover -> title (citations on the side) -> TL;DR -> biggest flex
- * (number + what/where it measures, never the number twice) -> fact sheet (task, method,
- * data, beats, code: a few words each) -> strength chips -> "we're a match if".
+ * Every card has the same sections in the same order, whatever the paper gave us:
+ * cover -> title -> biggest flex (number sticker, else the claim, else "none reported") ->
+ * TL;DR -> fact sheet (always Task, Method, Data, Beats, Code; "Writing…" while the AI is
+ * on it, "Not in abstract" when it isn't stated) -> chips -> "we're a match if".
  * Numbers are copied from the abstract; fact-sheet items were verified on the server
  * against verbatim abstract quotes. Until the fact sheet arrives, the card falls back to
  * the grounded profile sentences.
  */
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { compactCount, paperNumbers, pickHeadline, stickerLine, tidyClaim } from '@/lib/stats';
-import { abstractOf, authorLine, type Paper, type PaperFacts, type RecommendationKind } from '@/models/paper';
+import { cardFlex } from '@/lib/flex';
+import { compactCount, tidyClaim } from '@/lib/stats';
+import { authorLine, type Paper, type PaperFacts, type RecommendationKind } from '@/models/paper';
 import { font, radius, space, type } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
-import { Bubble, type FactRow, FactSheet, FlexQuote, NumberRow, Pill, Section, StatSticker } from './cardParts';
-import { accentFor, PaperGraphic } from './PaperGraphic';
+import { type FactRow, FactSheet, Pill, Section, StatSticker } from './cardParts';
+import { PaperGraphic } from './PaperGraphic';
 
 export { Section };
 
@@ -28,44 +30,38 @@ const WHY_PREFIX: Record<RecommendationKind, string> = {
   search_rank: 'Top result',
 };
 
-function factRows(f: PaperFacts | null | undefined): FactRow[] {
+const FACT_LABELS = [
+  ['🎯', 'Task'],
+  ['🛠', 'Method'],
+  ['📊', 'Data'],
+  ['🏆', 'Beats'],
+  ['🔓', 'Code'],
+] as const;
+
+/** Only what the fact sheet actually says; no fact sheet (yet), no rows. */
+export function factRows(f: PaperFacts | null | undefined): FactRow[] {
   if (!f) return [];
   const list = (xs: { value: string }[]) => xs.map((x) => x.value).join(', ');
-  const rows: (FactRow | null)[] = [
-    f.task ? { icon: '🎯', label: 'Task', value: f.task.value } : null,
-    f.method ? { icon: '🛠', label: 'Method', value: f.method.value } : null,
-    f.data.length ? { icon: '📊', label: 'Data', value: list(f.data) } : null,
-    f.beats.length ? { icon: '🏆', label: 'Beats', value: list(f.beats) } : null,
-    f.also ? { icon: '⚡', label: 'Also', value: f.also.value } : null,
-    f.code ? { icon: '🔓', label: 'Code', value: 'Released' } : null,
-  ];
-  return rows.filter((r): r is FactRow => !!r);
+  const values: Record<(typeof FACT_LABELS)[number][1], string | null> = {
+    Task: f.task?.value ?? null,
+    Method: f.method?.value ?? null,
+    Data: f.data.length ? list(f.data) : null,
+    Beats: f.beats.length ? list(f.beats) : null,
+    Code: f.code ? 'Released' : null,
+  };
+  return FACT_LABELS.flatMap(([icon, label]): FactRow[] => (values[label] ? [{ icon, label, value: values[label] }] : []));
 }
 
 export function CardBody({ paper }: { paper: Paper }) {
   const { c } = useTheme();
   const p = paper.profile.personality;
-  const accent = accentFor(paper);
   const interests = p?.interests.length ? p.interests : paper.topics.slice(0, 5);
-  const flex = p?.biggest_flex ?? null;
-  const experiments = (p?.green_flags ?? []).filter((g) => g.kind === 'experimental').map((g) => g.text);
-  // Numbers from the flex first, then reported results, then the whole abstract.
-  const abstract = abstractOf(paper);
-  const numbers = paperNumbers([flex?.text, ...experiments, abstract?.text], 5);
-  const headline = pickHeadline(numbers);
+  const { stat: headline, text: flexText } = cardFlex(paper);
   const facts = p?.facts_status === 'ready' ? p.facts : null;
-  const factsComing = p?.facts_status === 'pending' || p?.facts_status === 'running';
-  // "Also" often restates the flex number; skip it then.
-  const rows = factRows(facts).filter(
-    (r) => !(r.label === 'Also' && headline && facts?.also?.quote.includes(headline.value)),
-  );
-  const others = numbers.filter((n) => n !== headline).slice(0, 3);
-  const greens = p?.green_flags.length ?? 0;
-  const reds = p?.red_flags.length ?? 0;
+  // Fact sheets fill in when ready; a card without one simply shows what it has.
+  const rows = factRows(facts);
   const strengths = facts?.strengths.map((s) => s.value) ?? [];
-  // The flex line says what the number measures and where; never the number again.
-  const stickerText = headline ? stickerLine(headline, facts?.data[0]?.value) : null;
-  const flexText = !headline && !facts && flex ? tidyClaim(flex.text) : null;
+  const tldr = facts?.tldr?.value ?? (p ? tidyClaim(p.about_me.text) : null);
 
   return (
     <View style={[styles.card, { backgroundColor: c.surface }]}>
@@ -87,41 +83,22 @@ export function CardBody({ paper }: { paper: Paper }) {
             </View>
           </View>
 
-          {headline && stickerText ? (
-            <StatSticker stat={headline} text={stickerText} />
-          ) : flexText ? (
-            <FlexQuote text={flexText} numberOfLines={0} />
-          ) : null}
+          {flexText ? <StatSticker stat={headline} text={flexText} numberOfLines={headline ? 3 : 0} /> : null}
 
-          {facts?.tldr ? (
+          {tldr ? (
             <Text style={[styles.tldr, { color: c.text }]}>
               <Text style={{ color: c.secondary, fontFamily: font.bold }}>TL;DR </Text>
-              {facts.tldr.value}
+              {tldr}
             </Text>
           ) : null}
 
           <FactSheet rows={rows} />
-          {facts ? null : <NumberRow numbers={others} />}
 
-          {facts ? null : factsComing ? (
-            <Text style={[type.small, { color: c.textMuted }]}>✍️ Writing my fact sheet… it appears here in a few seconds.</Text>
-          ) : p && !headline && !flexText ? (
-            <Bubble text={tidyClaim(p.about_me.text)} accent={accent} muted />
-          ) : !p ? (
-            <Text style={[type.small, { color: c.textMuted }]}>
-              {paper.profile.status === 'pending' || paper.profile.status === 'running'
-                ? 'My profile is still being written. Tap to read my abstract.'
-                : 'No profile yet. Tap to read my details.'}
-            </Text>
-          ) : null}
-
-          {strengths.length || greens || reds || interests.length ? (
+          {strengths.length || interests.length ? (
             <View style={styles.chips} accessibilityLabel={`Strengths: ${strengths.join(', ')}. Interests: ${interests.join(', ')}`}>
               {strengths.map((s) => (
                 <Pill key={s} tone="green" tick label={s} />
               ))}
-              {!strengths.length && greens ? <Pill tone="green" tick label={`${greens} green flag${greens > 1 ? 's' : ''}`} /> : null}
-              {reds ? <Pill tone="red" label={`${reds} red flag${reds > 1 ? 's' : ''}`} /> : null}
               {interests.slice(0, strengths.length ? 1 : 2).map((t) => (
                 <Pill key={t} label={t} />
               ))}
@@ -141,18 +118,7 @@ export function CardBody({ paper }: { paper: Paper }) {
                 {paper.match.text}
               </Text>
             ) : null}
-            {p?.source_coverage !== 'full_text' ? (
-              <Text style={[type.tiny, { color: c.textMuted }]}>
-                {p?.source_coverage === 'metadata_only'
-                  ? 'NO ABSTRACT · METADATA ONLY'
-                  : abstract?.source === 'pdf'
-                    ? 'ABSTRACT READ FROM THE PDF'
-                    : abstract?.source === 'semantic_scholar'
-                      ? 'ABSTRACT VIA SEMANTIC SCHOLAR'
-                      : 'BASED ON ABSTRACT ONLY'}{' '}
-                · TAP FOR FULL PROFILE
-              </Text>
-            ) : null}
+            <Text style={[type.tiny, { color: c.textMuted }]}>TAP FOR FULL PROFILE</Text>
           </View>
         </View>
       </ScrollView>

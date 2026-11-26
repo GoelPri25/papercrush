@@ -15,7 +15,9 @@ export interface DeckState {
 export type DeckAction =
   | { type: 'load'; ids: string[] }
   | { type: 'decide'; decision: Decision }
-  | { type: 'undo' };
+  | { type: 'undo' }
+  /** Live deck: drop upcoming cards that can't be completed (order is kept). */
+  | { type: 'drop'; ids: string[] };
 
 export const emptyDeck: DeckState = { ids: [], index: 0, history: [] };
 
@@ -33,6 +35,11 @@ export function deckReducer(state: DeckState, action: DeckAction): DeckState {
         index: state.index + 1,
         history: [...state.history, { paperId, decision: action.decision }],
       };
+    }
+    case 'drop': {
+      const drop = new Set(action.ids);
+      const ids = [...state.ids.slice(0, state.index), ...state.ids.slice(state.index).filter((id) => !drop.has(id))];
+      return ids.length === state.ids.length ? state : { ...state, ids };
     }
     case 'undo': {
       if (state.history.length === 0) return state;

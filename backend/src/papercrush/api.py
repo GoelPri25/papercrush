@@ -30,7 +30,7 @@ from papercrush.ingestion.topics import parse_topic
 from papercrush.llm.client import ChatClient, OpenAICompatClient, search_llm_from_settings
 from papercrush.logging_setup import configure_logging, request_id_var
 from papercrush.models import Paper, PaperProfile
-from papercrush.profiles.jobs import enqueue_profiles, latest_profiles
+from papercrush.profiles.jobs import enqueue_profiles, latest_profiles, request_facts
 from papercrush.profiles.llm import provider_identity
 from papercrush.recommend.service import RecommendationService
 from papercrush.schemas import (
@@ -77,7 +77,13 @@ def create_app(
         app.state.openalex = client
         embed = embedder or embedder_from_settings(settings)
         llm_owned = search_llm is None
-        llm: ChatClient | None = search_llm or search_llm_from_settings(settings)
+        # The search agent and judge wait out a short per-minute limit (and retry once)
+        # rather than build the deck without them.
+        llm: ChatClient | None = search_llm or search_llm_from_settings(
+            settings, max_inline_wait_s=settings.search_llm_max_wait_s
+        )
+        # Same rule as the worker: fact sheets are written when a model and LLM are set.
+        app.state.facts_enabled = bool(settings.profile_facts_model) and llm is not None
         app.state.recommend = RecommendationService(
             client,
             embed,
@@ -219,6 +225,8 @@ def create_app(
             if enqueue_profiles(session, [paper], provider, model):
                 session.commit()
             found = latest_profiles(session, [paper.id]).get(paper.id)
+        elif request.app.state.facts_enabled and request_facts(found):
+            session.commit()
         return found
 
     @app.get("/v1/papers/{paper_id}", response_model=PaperOut)

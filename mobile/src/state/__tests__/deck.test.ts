@@ -44,3 +44,14 @@ test('the next deck is prefetched only when the stack is nearly done', () => {
   const small = deckReducer(emptyDeck, { type: 'load', ids: ['a', 'b'] });
   expect(shouldPrefetch(small)).toBe(true); // short decks prefetch straight away
 });
+
+test('drop: unfinishable cards leave, ranked order is kept, swiped cards untouched', () => {
+  let s = deckReducer(emptyDeck, { type: 'load', ids: ['a', 'b', 'c', 'd', 'e'] });
+  s = deckReducer(s, { type: 'decide', decision: 'pass' });
+  s = deckReducer(s, { type: 'drop', ids: ['a', 'c'] });
+  expect(s.ids).toEqual(['a', 'b', 'd', 'e']);
+  expect(currentId(s)).toBe('b');
+  expect(deckReducer(s, { type: 'drop', ids: ['zzz'] })).toBe(s);
+  s = deckReducer(s, { type: 'undo' });
+  expect(currentId(s)).toBe('a');
+});

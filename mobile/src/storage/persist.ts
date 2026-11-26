@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { hasIntent } from '@/lib/intent';
 import type { Topic } from '@/models/paper';
 import { emptyLibrary, parseLibrary, type Library } from '@/state/library';
 
@@ -22,26 +23,20 @@ export async function loadAll(): Promise<{ library: Library; prefs: Prefs }> {
       AsyncStorage.getItem(PREFS_KEY),
     ]);
     const parsed = prefs ? (JSON.parse(prefs) as Partial<Record<keyof Prefs, unknown>>) : {};
-    const interests = parseTopics(parsed.interests);
+    const lookingFor = typeof parsed.lookingFor === 'string' ? parsed.lookingFor : '';
     return {
       library: parseLibrary(lib),
       prefs: {
-        // Older versions stored hard-coded interest keys; those users pick real topics again.
-        onboarded: parsed.onboarded === true && interests.length > 0,
-        interests,
-        lookingFor: typeof parsed.lookingFor === 'string' ? parsed.lookingFor : '',
+        // Decks are built from what the user says they're looking for (topic picking was
+        // removed); users without that text are asked for it again.
+        onboarded: parsed.onboarded === true && hasIntent(lookingFor),
+        interests: [],
+        lookingFor,
       },
     };
   } catch {
     return { library: emptyLibrary, prefs: defaultPrefs };
   }
-}
-
-function parseTopics(raw: unknown): Topic[] {
-  if (!Array.isArray(raw)) return [];
-  return raw
-    .filter((t): t is Topic => !!t && typeof t === 'object' && typeof t.id === 'string' && typeof t.name === 'string')
-    .map((t) => ({ ...t, keywords: Array.isArray(t.keywords) ? t.keywords.filter((k) => typeof k === 'string') : [] }));
 }
 
 export const saveLibrary = (lib: Library) => AsyncStorage.setItem(LIBRARY_KEY, JSON.stringify(lib));

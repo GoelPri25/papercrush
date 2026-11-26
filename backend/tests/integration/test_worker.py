@@ -334,3 +334,32 @@ def test_metadata_only_cards_from_before_get_one_rescue_attempt(
         assert jobs.requeue_metadata_only(s, 3) == 0  # not found: don't ask again
         row = s.scalars(select(AbstractRescue)).one()
         assert row.status == "not_found" and row.report["notes"] == ["s2: not_found"]
+
+
+def test_a_card_the_app_asks_about_gets_its_fact_sheet_first(
+    client: TestClient, database: Database
+) -> None:
+    ids = seed(client, work(1), work(2, title="Second paper"))
+    Worker(database, ProfileGenerator(ExtractiveProfileClient()), SETTINGS).run_once()
+    with database.session() as s:  # one card already queued, one never queued
+        rows = {str(r.paper_id): r for r in s.scalars(select(PaperProfile))}
+        rows[ids[0]].content = {**(rows[ids[0]].content or {}), "facts_status": "pending"}
+        assert (rows[ids[1]].content or {})["facts_status"] == "disabled"
+        s.commit()
+    client.app.state.facts_enabled = True  # type: ignore[attr-defined]
+    p = client.get(f"/v1/papers/{ids[1]}/profile").json()
+    assert p["personality"]["facts_status"] == "pending"
+    with database.session() as s:
+        first = jobs.claim_facts(s, 1, 300)
+        assert [str(r.paper_id) for r in first] == [ids[1]]  # the card on screen goes first
+        s.rollback()
+    client.app.state.facts_enabled = False  # type: ignore[attr-defined]
+    client.get(f"/v1/papers/{ids[0]}/profile")  # nothing to write with: left as is
+
+
+def test_running_out_of_llm_quota_never_gives_up_on_a_fact_sheet() -> None:
+    row = PaperProfile(content={"facts_status": "running", "facts_attempts": 2})
+    for _ in range(5):
+        status = jobs.finish_facts(row, "retry", None, {"notes": ["rate_limited"]}, 3)
+        assert status == "pending"
+    assert jobs.finish_facts(row, "retry", None, {"notes": ["invalid_json"]}, 3) == "unavailable"

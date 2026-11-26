@@ -110,8 +110,10 @@ class OpenAICompatClient:
         max_retries: int = 1,
         http_client: httpx.Client | None = None,
         sleep: Any = time.sleep,
+        max_inline_wait_s: float = MAX_INLINE_WAIT_S,
     ) -> None:
         self.model = model
+        self._max_wait = max_inline_wait_s
         self._url = base_url.rstrip("/") + "/chat/completions"
         self._retries = max_retries
         self._reasoning_effort = reasoning_effort
@@ -166,7 +168,7 @@ class OpenAICompatClient:
                 # 413 on free tiers = "this request exceeds the tokens left this minute".
                 if resp.status_code in (413, 429):
                     wait = _seconds(resp.headers.get("retry-after"))
-                    if wait is None or wait > MAX_INLINE_WAIT_S or attempt == self._retries:
+                    if wait is None or wait > self._max_wait or attempt == self._retries:
                         raise LLMRateLimited(wait)
                     self._sleep(wait)
                     continue
@@ -213,7 +215,9 @@ class OpenAICompatClient:
         )
 
 
-def search_llm_from_settings(settings: Settings) -> OpenAICompatClient | None:
+def search_llm_from_settings(
+    settings: Settings, *, max_inline_wait_s: float = MAX_INLINE_WAIT_S
+) -> OpenAICompatClient | None:
     if not settings.search_llm_base_url:
         return None
     key = settings.search_llm_api_key.get_secret_value() if settings.search_llm_api_key else None
@@ -223,4 +227,5 @@ def search_llm_from_settings(settings: Settings) -> OpenAICompatClient | None:
         api_key=key,
         timeout_s=settings.search_llm_timeout_s,
         reasoning_effort=settings.search_llm_reasoning_effort,
+        max_inline_wait_s=max_inline_wait_s,
     )

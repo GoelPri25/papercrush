@@ -6,19 +6,18 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-test('old hard-coded interest keys are dropped and the user re-picks real topics', async () => {
+test('topic picks from older versions are dropped; the deck comes from the looking-for text', async () => {
+  const topic = { id: 'T10064', name: 'Graph Neural Network Models', keywords: ['GNN'] };
   await AsyncStorage.setItem(
     'papercrush:prefs:v1',
-    JSON.stringify({ onboarded: true, interests: ['graphs', 'vision'], lookingFor: 'gnns' }),
+    JSON.stringify({ onboarded: true, interests: [topic], lookingFor: 'graph neural networks' }),
   );
   const { prefs } = await loadAll();
-  expect(prefs).toEqual({ onboarded: false, interests: [], lookingFor: 'gnns' });
+  expect(prefs).toEqual({ onboarded: true, interests: [], lookingFor: 'graph neural networks' });
 });
 
-test('topic interests round-trip', async () => {
-  const topic = { id: 'T10064', name: 'Graph Neural Network Models', keywords: ['GNN', 3] };
-  await AsyncStorage.setItem('papercrush:prefs:v1', JSON.stringify({ onboarded: true, interests: [topic] }));
+test('without a looking-for text the user is asked for one again', async () => {
+  await AsyncStorage.setItem('papercrush:prefs:v1', JSON.stringify({ onboarded: true, interests: ['graphs'] }));
   const { prefs } = await loadAll();
-  expect(prefs.onboarded).toBe(true);
-  expect(prefs.interests).toEqual([{ ...topic, keywords: ['GNN'] }]);
+  expect(prefs).toEqual({ onboarded: false, interests: [], lookingFor: '' });
 });

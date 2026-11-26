@@ -87,6 +87,20 @@ def test_quota_errors_fail_fast_as_rate_limited(status: int) -> None:
 
 
 @respx.mock
+def test_the_search_llm_waits_out_a_short_limit_once() -> None:
+    ok = httpx.Response(
+        200, json={"choices": [{"message": {"content": "{}"}}], "usage": {"prompt_tokens": 1}}
+    )
+    route = respx.post(f"{URL}/chat/completions").mock(
+        side_effect=[httpx.Response(429, headers={"retry-after": "7"}), ok]
+    )
+    slept: list[float] = []
+    client = OpenAICompatClient(URL, "m", sleep=slept.append, max_inline_wait_s=20)
+    assert client.chat([]).content == "{}"
+    assert slept == [7.0] and route.call_count == 2
+
+
+@respx.mock
 def test_server_errors_retry_then_raise_unavailable() -> None:
     route = respx.post(f"{URL}/chat/completions").mock(return_value=httpx.Response(503))
     with pytest.raises(LLMUnavailable):

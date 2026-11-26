@@ -59,6 +59,10 @@ class Settings(BaseSettings):
     profile_facts_model: str | None = "openai/gpt-oss-20b"
     profile_facts_reasoning_effort: str | None = "low"
     profile_facts_per_minute: float = 9.0
+    # Longest "rate limited, retry in N s" the search agent / judge will wait out once.
+    search_llm_max_wait_s: float = 20.0
+    # Used in turn when the model above is over its free daily quota (same checks).
+    profile_facts_fallback_models: list[str] = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"]
     profile_facts_max_attempts: int = 3
     # Missing abstracts: look them up on Semantic Scholar (free, no account; a free key
     # raises the shared rate limit) or read them from the open-access PDF.

@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Section } from '@/components/CardBody';
-import { Banner, Button, Chip } from '@/components/ui';
+import { Banner, Button } from '@/components/ui';
 import { useApp } from '@/state/AppStore';
 import { radius, space, type } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -14,7 +14,7 @@ export default function Profile() {
   const recent = [...interactions].reverse().slice(0, 30);
 
   const confirmClear = () =>
-    Alert.alert('Clear all data?', 'This deletes your matches, swipe history and interests from this device.', [
+    Alert.alert('Clear all data?', 'This deletes your matches, swipe history and search from this device.', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Clear everything',
@@ -28,17 +28,8 @@ export default function Profile() {
 
   return (
     <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={styles.wrap}>
-      <Section title="My interests">
-        <View style={styles.chips}>
-          {app.prefs.interests.map((t) => (
-            <Chip key={t.id} label={t.name} />
-          ))}
-        </View>
-        <Button label="Edit interests" variant="ghost" onPress={() => router.push('/interests?edit=1')} />
-      </Section>
-
       <Section title="Looking for">
-        <Text style={[type.body, { color: c.text }]}>{app.prefs.lookingFor || 'Just browsing'}</Text>
+        <Text style={[type.body, { color: c.text }]}>{app.prefs.lookingFor}</Text>
         <Button label="Change" variant="ghost" onPress={() => router.push('/looking-for?edit=1')} />
       </Section>
 
@@ -78,6 +69,5 @@ export default function Profile() {
 
 const styles = StyleSheet.create({
   wrap: { padding: space.lg, gap: space.xl },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
   item: { flexDirection: 'row', alignItems: 'center', gap: space.sm, borderRadius: radius.md, paddingLeft: space.md },
 });
