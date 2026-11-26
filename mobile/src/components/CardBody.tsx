@@ -8,7 +8,7 @@
  * against verbatim abstract quotes. Until the fact sheet arrives, the card falls back to
  * the grounded profile sentences.
  */
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { cardFlex } from '@/lib/flex';
 import { compactCount, tidyClaim } from '@/lib/stats';
@@ -54,6 +54,8 @@ export function factRows(f: PaperFacts | null | undefined): FactRow[] {
 
 export function CardBody({ paper }: { paper: Paper }) {
   const { c } = useTheme();
+  // Phones: a shorter cover and tighter type so the card's content fits without scrolling.
+  const compact = useWindowDimensions().height < 820;
   const p = paper.profile.personality;
   const interests = p?.interests.length ? p.interests : paper.topics.slice(0, 5);
   const { stat: headline, text: flexText } = cardFlex(paper);
@@ -71,10 +73,12 @@ export function CardBody({ paper }: { paper: Paper }) {
         contentContainerStyle={{ flexGrow: 1 }}
         showsVerticalScrollIndicator
         nestedScrollEnabled>
-        <PaperGraphic paper={paper} height={88} />
-        <View style={styles.body}>
+        <PaperGraphic paper={paper} height={compact ? 52 : 88} />
+        <View style={[styles.body, compact && styles.bodyCompact]}>
           <View style={{ gap: 4 }}>
-            <Text style={[styles.title, { color: c.text }]}>{paper.title}</Text>
+            <Text style={[styles.title, compact && styles.titleCompact, { color: c.text }]} numberOfLines={3}>
+              {paper.title}
+            </Text>
             <View style={styles.metaRow}>
               <Text style={[type.small, { color: c.textMuted, flex: 1 }]} numberOfLines={1}>
                 {authorLine(paper, 2)}
@@ -86,7 +90,7 @@ export function CardBody({ paper }: { paper: Paper }) {
           {flexText ? <StatSticker stat={headline} text={flexText} numberOfLines={headline ? 3 : 0} /> : null}
 
           {tldr ? (
-            <Text style={[styles.tldr, { color: c.text }]}>
+            <Text style={[styles.tldr, compact && styles.tldrCompact, { color: c.text }]}>
               <Text style={{ color: c.secondary, fontFamily: font.bold }}>TL;DR </Text>
               {tldr}
             </Text>
@@ -129,7 +133,10 @@ export function CardBody({ paper }: { paper: Paper }) {
 const styles = StyleSheet.create({
   card: { flex: 1, borderRadius: radius.lg, overflow: 'hidden' },
   body: { paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.md, gap: space.md, flex: 1 },
+  bodyCompact: { paddingHorizontal: space.md, paddingTop: space.sm, gap: space.sm },
   title: { fontSize: 21, fontFamily: font.display, lineHeight: 26 },
+  titleCompact: { fontSize: 18, lineHeight: 22 },
+  tldrCompact: { fontSize: 14, lineHeight: 19 },
   tldr: { fontSize: 15, lineHeight: 20, fontFamily: font.medium },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   side: { fontSize: 12, fontFamily: font.semibold },

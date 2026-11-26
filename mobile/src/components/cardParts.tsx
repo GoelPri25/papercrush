@@ -45,7 +45,7 @@ export function Bubble({ text, accent, numberOfLines, muted }: {
   );
 }
 
-/** Long values ("80.7%", "414×") shrink so they fit the 80px circle on every platform. */
+/** Long values ("80.7%", "414×") shrink so they fit the 68px circle on every platform. */
 function valueSize(v: string): number {
   return v.length <= 4 ? 28 : v.length === 5 ? 23 : 19;
 }
@@ -80,13 +80,9 @@ export function StatSticker({ stat, text, numberOfLines = 3 }: { stat: Stat | nu
             </Text>
           ) : null}
         </View>
-      ) : (
-        <View style={[styles.circle, { backgroundColor: c.secondary }]}>
-          <Text style={[styles.circleValue, { color: c.secondaryText }]}>★</Text>
-        </View>
-      )}
+      ) : null}
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={[styles.sectionTitle, { color: c.secondary }]}>My biggest flex</Text>
+        <Text style={[styles.sectionTitle, { color: c.secondary }]}>{stat ? 'My biggest flex' : '★ My biggest flex'}</Text>
         <Text style={[styles.stickerText, { color: c.text }]} numberOfLines={numberOfLines}>
           {text}
         </Text>
@@ -273,10 +269,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
-  sticker: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 18, paddingVertical: 12, paddingHorizontal: 14 },
-  circle: { width: 80, height: 80, borderRadius: 40, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
+  sticker: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 16, paddingVertical: 10, paddingHorizontal: 12 },
+  circle: { width: 68, height: 68, borderRadius: 34, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   factSheet: { borderWidth: 1, borderRadius: 14, paddingHorizontal: 12 },
-  factRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingVertical: 8 },
+  factRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingVertical: 6 },
   factIcon: { fontSize: 14, width: 20, textAlign: 'center', lineHeight: 19 },
   factLabel: { fontSize: 11, fontFamily: font.bold, width: 56, textTransform: 'uppercase', letterSpacing: 0.4, lineHeight: 19 },
   factValue: { flex: 1, fontSize: 14, lineHeight: 19, fontFamily: font.semibold },
